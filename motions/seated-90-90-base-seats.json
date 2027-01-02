@@ -1,0 +1,870 @@
+{
+  "id": "seated-90-90-base-seats",
+  "name": "Seated 90/90 Base Seat Comparison",
+  "description": "Compares three ways to sit in a 90/90 so one can be chosen as the base for the other exercises. The figure holds A, square and level, then B, weighted to the front hip, then C, a narrow shin box, and returns through B.",
+  "fps": 30,
+  "duration_s": 22,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "prop": "none",
+  "teaching": {
+    "status": "draft",
+    "goal": "Compare three 90/90 seats and pick the one to build the other exercises on.",
+    "why": "The seat decides how every 90/90 exercise looks and feels. Seeing the three side by side, from any angle, shows which one rests on the floor most honestly.",
+    "setup": "Sit in a 90/90 with the front shin across you, the rear shin pointing back and the hands resting on the thighs.",
+    "watch_for": [
+      "Where the sit bones and thighs meet the floor in each seat.",
+      "Whether the shoulders stay level."
+    ]
+  },
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prototype",
+    "90-90",
+    "hold",
+    "seated"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "back",
+    "top"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "abdominals",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "A: square and level",
+      "cue": "First of three seats to compare. Pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": 0,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": 0,
+        "thoracic_lateral_flexion_left": 0,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 87,
+        "hip_abduction_L": 0,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6.3,
+        "hip_abduction_R": 85,
+        "hip_external_rotation_R": 3.4,
+        "knee_flexion_R": 92.3,
+        "ankle_dorsiflexion_R": -44.1,
+        "ankle_inversion_R": -22.3,
+        "tibial_external_rotation_R": -7.2,
+        "shoulder_flexion_L": -0.5,
+        "shoulder_abduction_L": -7.3,
+        "shoulder_external_rotation_L": -22.6,
+        "elbow_flexion_L": 41.5,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -29.4,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -25.7,
+        "shoulder_abduction_R": -11,
+        "shoulder_external_rotation_R": 22.1,
+        "elbow_flexion_R": 49.1,
+        "forearm_pronation_R": 73.4,
+        "wrist_flexion_R": -55.3,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -21.7,
+        "wrist_radial_deviation_R": -16.1
+      },
+      "floor_pins": [
+        "shin_L",
+        "shin_R"
+      ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1633,
+            0.0522,
+            0.1489
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.0349,
+            0.0472,
+            0.2152
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 3,
+      "label": "Shift to B",
+      "cue": "Lean onto the front hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": 0,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": 0,
+        "thoracic_lateral_flexion_left": 0,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 87,
+        "hip_abduction_L": 0,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6.3,
+        "hip_abduction_R": 85,
+        "hip_external_rotation_R": 3.4,
+        "knee_flexion_R": 92.3,
+        "ankle_dorsiflexion_R": -44.1,
+        "ankle_inversion_R": -22.3,
+        "tibial_external_rotation_R": -7.2,
+        "shoulder_flexion_L": -0.5,
+        "shoulder_abduction_L": -7.3,
+        "shoulder_external_rotation_L": -22.6,
+        "elbow_flexion_L": 41.5,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -29.4,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -25.7,
+        "shoulder_abduction_R": -11,
+        "shoulder_external_rotation_R": 22.1,
+        "elbow_flexion_R": 49.1,
+        "forearm_pronation_R": 73.4,
+        "wrist_flexion_R": -55.3,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -21.7,
+        "wrist_radial_deviation_R": -16.1
+      },
+      "floor_pins": [
+        "shin_L",
+        "shin_R"
+      ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1633,
+            0.0522,
+            0.1489
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.0349,
+            0.0472,
+            0.2152
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 5.5,
+      "label": "B: weighted to the front hip",
+      "cue": "Pelvis tipped toward the front hip. Shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -9,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -6,
+        "thoracic_lateral_flexion_left": -3,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 91.5,
+        "hip_abduction_L": 5.3,
+        "hip_external_rotation_L": 78.9,
+        "knee_flexion_L": 90.1,
+        "ankle_dorsiflexion_L": -35.3,
+        "ankle_inversion_L": -10.8,
+        "hip_flexion_R": 0.8,
+        "hip_abduction_R": 74.9,
+        "hip_external_rotation_R": 2.1,
+        "knee_flexion_R": 88.4,
+        "ankle_dorsiflexion_R": -42.5,
+        "ankle_inversion_R": -17.8,
+        "shoulder_flexion_L": 0.9,
+        "shoulder_abduction_L": -9,
+        "shoulder_external_rotation_L": -23.9,
+        "elbow_flexion_L": 37.8,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -33.7,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -30.3,
+        "shoulder_abduction_R": -4.1,
+        "shoulder_external_rotation_R": 13.9,
+        "elbow_flexion_R": 53.3,
+        "forearm_pronation_R": 64.1,
+        "wrist_flexion_R": -54,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -28.1,
+        "wrist_radial_deviation_R": -18.4,
+        "tibial_external_rotation_L": -8.7,
+        "tibial_external_rotation_R": -0.9
+      },
+      "floor_pins": [],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1631,
+            0.0485,
+            0.1422
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.035,
+            0.0469,
+            0.2184
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 8.5,
+      "label": "Shift to C",
+      "cue": "Bring the knees closer together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -9,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -6,
+        "thoracic_lateral_flexion_left": -3,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 91.5,
+        "hip_abduction_L": 5.3,
+        "hip_external_rotation_L": 78.9,
+        "knee_flexion_L": 90.1,
+        "ankle_dorsiflexion_L": -35.3,
+        "ankle_inversion_L": -10.8,
+        "hip_flexion_R": 0.8,
+        "hip_abduction_R": 74.9,
+        "hip_external_rotation_R": 2.1,
+        "knee_flexion_R": 88.4,
+        "ankle_dorsiflexion_R": -42.5,
+        "ankle_inversion_R": -17.8,
+        "shoulder_flexion_L": 0.9,
+        "shoulder_abduction_L": -9,
+        "shoulder_external_rotation_L": -23.9,
+        "elbow_flexion_L": 37.8,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -33.7,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -30.3,
+        "shoulder_abduction_R": -4.1,
+        "shoulder_external_rotation_R": 13.9,
+        "elbow_flexion_R": 53.3,
+        "forearm_pronation_R": 64.1,
+        "wrist_flexion_R": -54,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -28.1,
+        "wrist_radial_deviation_R": -18.4,
+        "tibial_external_rotation_L": -8.7,
+        "tibial_external_rotation_R": -0.9
+      },
+      "floor_pins": [],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1631,
+            0.0485,
+            0.1422
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.035,
+            0.0469,
+            0.2184
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 11,
+      "label": "C: narrow shin box",
+      "cue": "Knees closer together and bent a little more.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -4,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -4,
+        "thoracic_lateral_flexion_left": 0,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 84,
+        "hip_abduction_L": -12,
+        "hip_external_rotation_L": 74,
+        "knee_flexion_L": 95,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 57.1,
+        "hip_abduction_R": 66.9,
+        "hip_external_rotation_R": -45.8,
+        "knee_flexion_R": 110.6,
+        "ankle_dorsiflexion_R": -43.1,
+        "ankle_inversion_R": -17.6,
+        "tibial_external_rotation_R": -2.4,
+        "shoulder_flexion_L": 3.4,
+        "shoulder_abduction_L": -12.1,
+        "shoulder_external_rotation_L": -30.6,
+        "elbow_flexion_L": 31.1,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -31.6,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -21.3,
+        "shoulder_abduction_R": -4.3,
+        "shoulder_external_rotation_R": 11.4,
+        "elbow_flexion_R": 44.3,
+        "forearm_pronation_R": 78.3,
+        "wrist_flexion_R": -58.9,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -19.1,
+        "wrist_radial_deviation_R": -13.7
+      },
+      "floor_pins": [
+        "shin_L",
+        "shin_R"
+      ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1641,
+            0.0516,
+            0.151
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.0336,
+            0.0441,
+            0.2199
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 14,
+      "label": "Shift to B",
+      "cue": "Open the knees to a right angle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -4,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -4,
+        "thoracic_lateral_flexion_left": 0,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 84,
+        "hip_abduction_L": -12,
+        "hip_external_rotation_L": 74,
+        "knee_flexion_L": 95,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 57.1,
+        "hip_abduction_R": 66.9,
+        "hip_external_rotation_R": -45.8,
+        "knee_flexion_R": 110.6,
+        "ankle_dorsiflexion_R": -43.1,
+        "ankle_inversion_R": -17.6,
+        "tibial_external_rotation_R": -2.4,
+        "shoulder_flexion_L": 3.4,
+        "shoulder_abduction_L": -12.1,
+        "shoulder_external_rotation_L": -30.6,
+        "elbow_flexion_L": 31.1,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -31.6,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -21.3,
+        "shoulder_abduction_R": -4.3,
+        "shoulder_external_rotation_R": 11.4,
+        "elbow_flexion_R": 44.3,
+        "forearm_pronation_R": 78.3,
+        "wrist_flexion_R": -58.9,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -19.1,
+        "wrist_radial_deviation_R": -13.7
+      },
+      "floor_pins": [
+        "shin_L",
+        "shin_R"
+      ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1641,
+            0.0516,
+            0.151
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.0336,
+            0.0441,
+            0.2199
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 16.5,
+      "label": "B: weighted to the front hip",
+      "cue": "Pelvis tipped toward the front hip. Shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -9,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -6,
+        "thoracic_lateral_flexion_left": -3,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 91.5,
+        "hip_abduction_L": 5.3,
+        "hip_external_rotation_L": 78.9,
+        "knee_flexion_L": 90.1,
+        "ankle_dorsiflexion_L": -35.3,
+        "ankle_inversion_L": -10.8,
+        "hip_flexion_R": 0.8,
+        "hip_abduction_R": 74.9,
+        "hip_external_rotation_R": 2.1,
+        "knee_flexion_R": 88.4,
+        "ankle_dorsiflexion_R": -42.5,
+        "ankle_inversion_R": -17.8,
+        "shoulder_flexion_L": 0.9,
+        "shoulder_abduction_L": -9,
+        "shoulder_external_rotation_L": -23.9,
+        "elbow_flexion_L": 37.8,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -33.7,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -30.3,
+        "shoulder_abduction_R": -4.1,
+        "shoulder_external_rotation_R": 13.9,
+        "elbow_flexion_R": 53.3,
+        "forearm_pronation_R": 64.1,
+        "wrist_flexion_R": -54,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -28.1,
+        "wrist_radial_deviation_R": -18.4,
+        "tibial_external_rotation_L": -8.7,
+        "tibial_external_rotation_R": -0.9
+      },
+      "floor_pins": [],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1631,
+            0.0485,
+            0.1422
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.035,
+            0.0469,
+            0.2184
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 19.5,
+      "label": "Shift to A",
+      "cue": "Level the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": -9,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": -6,
+        "thoracic_lateral_flexion_left": -3,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 91.5,
+        "hip_abduction_L": 5.3,
+        "hip_external_rotation_L": 78.9,
+        "knee_flexion_L": 90.1,
+        "ankle_dorsiflexion_L": -35.3,
+        "ankle_inversion_L": -10.8,
+        "hip_flexion_R": 0.8,
+        "hip_abduction_R": 74.9,
+        "hip_external_rotation_R": 2.1,
+        "knee_flexion_R": 88.4,
+        "ankle_dorsiflexion_R": -42.5,
+        "ankle_inversion_R": -17.8,
+        "shoulder_flexion_L": 0.9,
+        "shoulder_abduction_L": -9,
+        "shoulder_external_rotation_L": -23.9,
+        "elbow_flexion_L": 37.8,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -33.7,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -30.3,
+        "shoulder_abduction_R": -4.1,
+        "shoulder_external_rotation_R": 13.9,
+        "elbow_flexion_R": 53.3,
+        "forearm_pronation_R": 64.1,
+        "wrist_flexion_R": -54,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -28.1,
+        "wrist_radial_deviation_R": -18.4,
+        "tibial_external_rotation_L": -8.7,
+        "tibial_external_rotation_R": -0.9
+      },
+      "floor_pins": [],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1631,
+            0.0485,
+            0.1422
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.035,
+            0.0469,
+            0.2184
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    },
+    {
+      "t": 22,
+      "label": "A: square and level",
+      "cue": "First of three seats to compare. Pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": 0,
+        "pelvis_rotation_left": 0,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "lumbar_lateral_flexion_left": 0,
+        "thoracic_lateral_flexion_left": 0,
+        "lumbar_rotation_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "hip_flexion_L": 87,
+        "hip_abduction_L": 0,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6.3,
+        "hip_abduction_R": 85,
+        "hip_external_rotation_R": 3.4,
+        "knee_flexion_R": 92.3,
+        "ankle_dorsiflexion_R": -44.1,
+        "ankle_inversion_R": -22.3,
+        "tibial_external_rotation_R": -7.2,
+        "shoulder_flexion_L": -0.5,
+        "shoulder_abduction_L": -7.3,
+        "shoulder_external_rotation_L": -22.6,
+        "elbow_flexion_L": 41.5,
+        "forearm_pronation_L": 85,
+        "wrist_flexion_L": -29.4,
+        "hand_grip_L": 0,
+        "hand_fist_L": 0,
+        "hand_spread_L": 0,
+        "clavicle_elevation_L": 0,
+        "clavicle_protraction_L": 0,
+        "scapula_protraction_L": 0,
+        "shoulder_flexion_R": -25.7,
+        "shoulder_abduction_R": -11,
+        "shoulder_external_rotation_R": 22.1,
+        "elbow_flexion_R": 49.1,
+        "forearm_pronation_R": 73.4,
+        "wrist_flexion_R": -55.3,
+        "hand_grip_R": 0,
+        "hand_fist_R": 0,
+        "hand_spread_R": 0,
+        "clavicle_elevation_R": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_R": 0,
+        "wrist_radial_deviation_L": -21.7,
+        "wrist_radial_deviation_R": -16.1
+      },
+      "floor_pins": [
+        "shin_L",
+        "shin_R"
+      ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "thigh_L",
+          "mode": "touch",
+          "offset_m": [
+            -0.1633,
+            0.0522,
+            0.1489
+          ],
+          "weight": 1
+        },
+        {
+          "effector": "hand_R",
+          "target": "thigh_R",
+          "mode": "touch",
+          "offset_m": [
+            -0.0349,
+            0.0472,
+            0.2152
+          ],
+          "weight": 1
+        }
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.8296
+      ]
+    }
+  ]
+}

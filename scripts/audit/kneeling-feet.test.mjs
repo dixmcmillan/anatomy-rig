@@ -7,12 +7,14 @@ import { timeline } from "./scan.mjs";
 // Kneeling clips pin a shin to the bare floor. Seated clips fold the leg under
 // a resting pelvis, and a knee on a pad keeps its own fitted height.
 const padded = ["bench-shoulder-flexion-pails-rails", "half-kneeling-dowel-paddle"];
+// These two sit on the floor with their legs posed to fit it, and use no seat pin.
+const seatedByPose = ["seated-90-90-forward-hinge", "seated-90-90-liftoff"];
 const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
 const kneeling = entries.flatMap(entry => {
   const source = JSON.parse(readFileSync(`motions/${entry.id}.json`));
   const pins = source.keyframes.map(k => k.floor_pins ?? source.floor_pins ?? []);
   const sides = ["L", "R"].filter(s => pins.every(p => p.includes("shin_" + s)));
-  const seated = pins.flat().includes("sit_bones");
+  const seated = pins.flat().includes("sit_bones") || seatedByPose.includes(entry.id);
   return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides }] : [];
 });
 
