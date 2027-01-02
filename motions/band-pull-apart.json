@@ -85,10 +85,100 @@
       }
     },
     {
+      "t": 0.83,
+      "label": "Pull apart",
+      "cue": "Pull your hands apart at shoulder height.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 39.4,
+        "shoulder_abduction_R": 39.4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 82.4,
+        "shoulder_flexion_R": 82.4,
+        "scapula_protraction_L": -4.5,
+        "scapula_protraction_R": -4.5
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.24,
+      "label": "Pull apart",
+      "cue": "Pull your hands apart at shoulder height.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 55.8,
+        "shoulder_abduction_R": 55.8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 78.3,
+        "shoulder_flexion_R": 78.3,
+        "scapula_protraction_L": -6.8,
+        "scapula_protraction_R": -6.8
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.53,
+      "label": "Pull apart",
+      "cue": "Pull your hands apart at shoulder height.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 65.9,
+        "shoulder_abduction_R": 65.9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 71.7,
+        "shoulder_flexion_R": 71.7,
+        "scapula_protraction_L": -8.1,
+        "scapula_protraction_R": -8.1
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
       "t": 2,
       "label": "Return",
       "cue": "Slowly bring your hands back in front.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
@@ -115,10 +205,100 @@
       }
     },
     {
+      "t": 2.42,
+      "label": "Return",
+      "cue": "Slowly bring your hands back in front.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 65.9,
+        "shoulder_abduction_R": 65.9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 71.7,
+        "shoulder_flexion_R": 71.7,
+        "scapula_protraction_L": -8.1,
+        "scapula_protraction_R": -8.1
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2.84,
+      "label": "Return",
+      "cue": "Slowly bring your hands back in front.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 55.8,
+        "shoulder_abduction_R": 55.8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 78.3,
+        "shoulder_flexion_R": 78.3,
+        "scapula_protraction_L": -6.8,
+        "scapula_protraction_R": -6.8
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 3.34,
+      "label": "Return",
+      "cue": "Slowly bring your hands back in front.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 39.4,
+        "shoulder_abduction_R": 39.4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 82.4,
+        "shoulder_flexion_R": 82.4,
+        "scapula_protraction_L": -4.5,
+        "scapula_protraction_R": -4.5
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
       "t": 5,
       "label": "Pull apart",
       "cue": "Pull your hands apart at shoulder height.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,

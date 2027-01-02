@@ -43,6 +43,12 @@ test("band-pull-apart keeps the band in front of the chest and finishes against 
     }
     assert.ok(gap > 0, `the band is ${(-gap).toFixed(1)} mm inside the chest at ${t.toFixed(3)} s`);
     closest = Math.min(closest, gap);
+    // The hands travel out level. Halfway through the pull they used to sink 57 mm below the shoulder joints.
+    for (const hand of [a, b]) {
+      const shoulder = clip.scene.getObjectByName(hand.x > 0 ? "upper_arm_L" : "upper_arm_R").getWorldPosition(p);
+      const below = 1000*(shoulder.y - hand.y);
+      assert.ok(Math.abs(below) < 20, `a hand is ${below.toFixed(1)} mm below its shoulder at ${t.toFixed(3)} s`);
+    }
   }
   assert.ok(closest < 10, `the band stops ${closest.toFixed(1)} mm short of the chest`);
 });
