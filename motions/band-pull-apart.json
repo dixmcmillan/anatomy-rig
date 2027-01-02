@@ -1,9 +1,9 @@
 {
   "id": "band-pull-apart",
   "name": "Band Pull Apart",
-  "description": "Hold a band in front of you at shoulder height. Pull your hands apart, then slowly bring them back to where they started.",
+  "description": "Hold a band in front of you at shoulder height. Pull your hands apart, finish with a small outward turn of your arms, then slowly bring them back to where they started.",
   "fps": 24,
-  "duration_s": 5,
+  "duration_s": 6.25,
   "loop": true,
   "ground_contact": "both_feet",
   "category": "strength",
@@ -40,6 +40,7 @@
     "setup": "Use a band without cracks or tears. Stand tall and hold it in front of you at shoulder height, with your hands slightly wider than your shoulders and your thumbs up. Bend your elbows slightly.",
     "watch_for": [
       "Both hands move out evenly and stay near shoulder height.",
+      "At the end, your arms turn out a little and your thumbs point slightly back.",
       "You feel your shoulder blades move toward each other.",
       "Your body stays still as your arms move."
     ],
@@ -71,7 +72,9 @@
         "hand_grip_L": 66,
         "hand_grip_R": 66,
         "shoulder_flexion_L": 85,
-        "shoulder_flexion_R": 85
+        "shoulder_flexion_R": 85,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -101,7 +104,9 @@
         "shoulder_flexion_L": 82.4,
         "shoulder_flexion_R": 82.4,
         "scapula_protraction_L": -4.5,
-        "scapula_protraction_R": -4.5
+        "scapula_protraction_R": -4.5,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -131,7 +136,9 @@
         "shoulder_flexion_L": 78.3,
         "shoulder_flexion_R": 78.3,
         "scapula_protraction_L": -6.8,
-        "scapula_protraction_R": -6.8
+        "scapula_protraction_R": -6.8,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -161,7 +168,9 @@
         "shoulder_flexion_L": 71.7,
         "shoulder_flexion_R": 71.7,
         "scapula_protraction_L": -8.1,
-        "scapula_protraction_R": -8.1
+        "scapula_protraction_R": -8.1,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -176,8 +185,8 @@
     },
     {
       "t": 2,
-      "label": "Return",
-      "cue": "Slowly bring your hands back in front.",
+      "label": "Turn out",
+      "cue": "Turn your thumbs back slightly.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 5,
@@ -191,7 +200,9 @@
         "shoulder_flexion_L": 60,
         "shoulder_flexion_R": 60,
         "scapula_protraction_L": -9,
-        "scapula_protraction_R": -9
+        "scapula_protraction_R": -9,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -205,7 +216,71 @@
       }
     },
     {
-      "t": 2.42,
+      "t": 2.625,
+      "label": "Turn out",
+      "cue": "Turn your thumbs back slightly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 71.2,
+        "shoulder_abduction_R": 71.2,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 59.8,
+        "shoulder_flexion_R": 59.8,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9,
+        "shoulder_axial_rotation_L": 20,
+        "shoulder_axial_rotation_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Return",
+      "cue": "Slowly bring your hands back in front.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 71.2,
+        "shoulder_abduction_R": 71.2,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 59.8,
+        "shoulder_flexion_R": 59.8,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9,
+        "shoulder_axial_rotation_L": 20,
+        "shoulder_axial_rotation_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 3.67,
       "label": "Return",
       "cue": "Slowly bring your hands back in front.",
       "easing": "ease_in",
@@ -221,7 +296,9 @@
         "shoulder_flexion_L": 71.7,
         "shoulder_flexion_R": 71.7,
         "scapula_protraction_L": -8.1,
-        "scapula_protraction_R": -8.1
+        "scapula_protraction_R": -8.1,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -235,7 +312,7 @@
       }
     },
     {
-      "t": 2.84,
+      "t": 4.09,
       "label": "Return",
       "cue": "Slowly bring your hands back in front.",
       "easing": "linear",
@@ -251,7 +328,9 @@
         "shoulder_flexion_L": 78.3,
         "shoulder_flexion_R": 78.3,
         "scapula_protraction_L": -6.8,
-        "scapula_protraction_R": -6.8
+        "scapula_protraction_R": -6.8,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -265,7 +344,7 @@
       }
     },
     {
-      "t": 3.34,
+      "t": 4.59,
       "label": "Return",
       "cue": "Slowly bring your hands back in front.",
       "easing": "linear",
@@ -281,7 +360,9 @@
         "shoulder_flexion_L": 82.4,
         "shoulder_flexion_R": 82.4,
         "scapula_protraction_L": -4.5,
-        "scapula_protraction_R": -4.5
+        "scapula_protraction_R": -4.5,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -295,7 +376,7 @@
       }
     },
     {
-      "t": 5,
+      "t": 6.25,
       "label": "Pull apart",
       "cue": "Pull your hands apart at shoulder height.",
       "easing": "ease_out",
@@ -309,7 +390,9 @@
         "hand_grip_L": 66,
         "hand_grip_R": 66,
         "shoulder_flexion_L": 85,
-        "shoulder_flexion_R": 85
+        "shoulder_flexion_R": 85,
+        "shoulder_axial_rotation_L": 0,
+        "shoulder_axial_rotation_R": 0
       },
       "active_muscles": {
         "primary": [
