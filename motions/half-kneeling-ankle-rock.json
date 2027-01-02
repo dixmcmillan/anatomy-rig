@@ -55,7 +55,7 @@
         "ankle_dorsiflexion_L": 5,
         "hip_flexion_R": -4,
         "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -48,
+        "ankle_dorsiflexion_R": -46,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "shoulder_flexion_L": 10,
@@ -63,7 +63,10 @@
         "shoulder_abduction_L": 24,
         "shoulder_abduction_R": 24,
         "elbow_flexion_L": 18,
-        "elbow_flexion_R": 18
+        "elbow_flexion_R": 18,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5
       },
       "active_muscles": {
         "primary": [
@@ -86,7 +89,7 @@
         "ankle_dorsiflexion_L": 24,
         "hip_flexion_R": -16,
         "knee_flexion_R": 79,
-        "ankle_dorsiflexion_R": -48,
+        "ankle_dorsiflexion_R": -46,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "shoulder_flexion_L": 10,
@@ -94,7 +97,10 @@
         "shoulder_abduction_L": 24,
         "shoulder_abduction_R": 24,
         "elbow_flexion_L": 18,
-        "elbow_flexion_R": 18
+        "elbow_flexion_R": 18,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5
       },
       "active_muscles": {
         "primary": [
@@ -117,7 +123,7 @@
         "ankle_dorsiflexion_L": 5,
         "hip_flexion_R": -4,
         "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -48,
+        "ankle_dorsiflexion_R": -46,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "shoulder_flexion_L": 10,
@@ -125,7 +131,10 @@
         "shoulder_abduction_L": 24,
         "shoulder_abduction_R": 24,
         "elbow_flexion_L": 18,
-        "elbow_flexion_R": 18
+        "elbow_flexion_R": 18,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5
       },
       "active_muscles": {
         "primary": [

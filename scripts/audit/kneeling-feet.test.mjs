@@ -13,9 +13,7 @@ const kneeling = entries.flatMap(entry => {
   const pins = source.keyframes.map(k => k.floor_pins ?? source.floor_pins ?? []);
   const sides = ["L", "R"].filter(s => pins.every(p => p.includes("shin_" + s)));
   const seated = pins.flat().includes("sit_bones");
-  // Half kneeling has the other foot planted. Its foot has not been laid down yet.
-  const arch = pins.flat().some(p => /^foot_/.test(p)) ? 17 : 5;
-  return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides, arch }] : [];
+  return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides }] : [];
 });
 
 test("the library has kneeling clips to check", () => assert.ok(kneeling.length >= 20));
@@ -40,12 +38,13 @@ async function holds(entry, parts) {
 }
 
 // The toes used to hang 29 to 46 mm up and the foot 42 to 64 mm, then 14 mm.
-for (const { entry, sides, arch } of kneeling) test(entry.id + " rests the shins and feet", () =>
+// Half kneeling kept that last 11 to 14 mm until its foot took the same shape.
+for (const { entry, sides } of kneeling) test(entry.id + " rests the shins and feet", () =>
   holds(entry, sides.flatMap(s => [
     ["shin_" + s, RegExp(`^(shin|patella|thigh_twist)_${s}$`), -3, 3],
     ["toes_" + s, RegExp(`^toe_.*_${s}$`), -3, 3],
     // The midfoot bends to close the arch that a pointed ankle leaves.
-    ["foot_" + s, RegExp(`^(midfoot|forefoot)_${s}$`), -3, arch],
+    ["foot_" + s, RegExp(`^(midfoot|forefoot)_${s}$`), -3, 5],
   ])));
 
 // The ball of the foot is the sole just behind the toe knuckles. Most of its

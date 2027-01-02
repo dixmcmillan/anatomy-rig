@@ -92,7 +92,7 @@ Four clips that already flagged grew a little, all after reviewed fixes:
 
 | Batch | State | When found | Now | What is left |
 | --- | --- | --- | --- | --- |
-| T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 23 clips that pin a shin | The foot, not the toes, is 11 to 14 up in four [half-kneeling clips](kneeling-feet.md#still-open) |
+| T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 23 clips that pin a shin | Nothing. The foot was 11 to 14 up in four half-kneeling clips, [since laid down](kneeling-feet.md#half-kneeling) |
 | T2. Hitches seen in playback | **Fixed**, [write-up](playback-review/README.md) | Six clips. `hip-flexion-twist-bridge` foot jumps 26 in one frame, seat 9 under the floor. `kickstand-hip-hinge` jolts 886 | Jolts: `hip-flexion-twist-bridge` 106 with the seat level with the floor, `kickstand-hip-hinge` 61, `dumbbell-suitcase-march` 398, `hip-hinge-reverse-lunge` 259, `prone-press-up` 84, `seated-shin-grab-stretch` 296 | Nothing |
 | T3. Head and arms up between reps | **Fixed**, [write-up](crunch-head-rest/README.md) | `thoracic-twist-crunch` 136 off balance, head 66 up. `knees-up-cross-crunch` 132 and 67 | Both 0 off balance. Heads 1 and 2 up | The maintainer has not reviewed the option applied |
 | T4. Beside a narrow base | **Half fixed**, [write-up](regressions-balance/README.md#half-kneeling-hamstring-curl) | `bulgarian-split-squat` 66 off balance, `half-kneeling-hamstring-curl` 63 | `half-kneeling-hamstring-curl` is 0 off balance, with the knee on a yoga block. `bulgarian-split-squat` is 66, unchanged | `bulgarian-split-squat` and its two dumbbell siblings. **Pick first.** Shift the pelvis toward the line between the two supports. Mild: it looks steady in playback |
@@ -150,7 +150,7 @@ This is the survey as it was found. [All 28 clips now rest their toes.](kneeling
 ### What to fix next
 
 1. **The rest of T4.** `bulgarian-split-squat` and its dumbbell siblings, about where the pelvis sits over the base. Show options first.
-2. **The [feet still left](kneeling-feet.md#still-open).** Four half-kneeling clips, and the free leg at the start of two hands-and-knees clips.
+2. **The feet still left. Since settled.** The four half-kneeling feet are [laid down](kneeling-feet.md#half-kneeling), and the free knee in the two hands-and-knees clips is [meant to hover](kneeling-feet.md#left-as-they-are).
 
 ## Fixed and confirmed clean
 
