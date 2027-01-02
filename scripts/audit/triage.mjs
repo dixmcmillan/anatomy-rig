@@ -143,7 +143,7 @@ const equipment = {
   "hip-ir-blocks": [
     ["seated-hip-ir-liftoff", [0,1,4.6], [0,1.09,0.27,0,0.475,0.39]],
     ["side-lying-hip-ir-isometric", [0,1.4,4.6], [-0.68,0.21,0.67,0.14,0.21,0.36]],
-    ["seated-hip-ir-liftoff", [5.533,0,1.6], [-0.525,1.19,0.81,-0.03,1.17,0.51]],
+    ["seated-hip-ir-liftoff", [5.533,0,1.6], [-0.8,0.8,0.5,-0.27,0.56,0.1]],
   ],
   "equipment-gaps": [
     ["wall-sit-hamstring-tuck", [3,0,1.5], [0,1.39,0.18,0,0.47,0.01]],
@@ -155,7 +155,7 @@ const equipment = {
     ["heel-dig-with-block", [0,1.17,3.4], kneeGap],
   ],
   "equipment-hands": [
-    ["seated-hip-ir-liftoff", [0,3.083,5.533], [-0.43,1.13,0.73,-0.03,1.17,0.49]],
+    ["seated-hip-ir-liftoff", [0,3.083,5.533], [-0.8,0.8,0.5,-0.27,0.56,0.1]],
     ["seated-scapular-depression", [0,2,3.5], [0.85,1.03,0.83,0.25,1,0.56]],
     ["prone-shoulder-abduction-pails", [0,5.05,5.6], [-1,0.11,0.91,-0.44,0.07,0.78]],
     ["prone-block-swimmer", [6.6,6.733,6.9], [-0.89,0.085,1.06,-0.3,0.06,1.05]],

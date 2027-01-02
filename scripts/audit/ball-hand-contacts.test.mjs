@@ -58,16 +58,20 @@ test("prone shoulder circle keeps the chest and hugging hand on the fixed ball",
   });
 });
 
-test("the lower palm presses the dowel and the other rests on its back", async () => {
-  await contacts("seated-hip-ir-liftoff", "tension_dowel", ["hand_R"], (gap, _, skin, t) => {
-    assert.ok(gap.hand_R < 2, `lower palm at ${t} s`);
-    const { hand_L: upper, hand_R: lower } = skin.groups;
-    const palm = side => skin.vertices.filter(v => v.bone === "hand_" + side);
-    const right = palm("R");
-    assert.ok(upper.low > lower.low && palm("L").some(a =>
-      right.some(b => a.p.distanceToSquared(b.p) < 0.004 ** 2)), `stack at ${t} s`);
-    assert.equal(insideCount(upper, lower) + insideCount(lower, upper), 0, `hands intersect at ${t} s`);
-  });
+// The seated lift braces both arms at the sides. The trunk rises a few millimetres as the hip turns, so the palms must follow.
+test("both palms press the blocks beside the hips through the seated lift", async t => {
+  for (const side of ["L", "R"]) {
+    const hand = "hand_" + side, peak = { gap: -Infinity, depth: 0 };
+    await contacts("seated-hip-ir-liftoff", "hand_block_" + side.toLowerCase(), [hand], (gap, depth, skin, at) => {
+      peak.gap = Math.max(peak.gap, gap[hand]);
+      peak.depth = Math.max(peak.depth, depth);
+      assert.ok(gap[hand] < 2, `${side} palm ${gap[hand].toFixed(1)} mm off its block at ${at} s`);
+      assert.ok(depth < 3, `${side} palm ${depth.toFixed(1)} mm into its block at ${at} s`);
+      const arm = skin.groups["elbow_" + side], hip = skin.groups.sit_bones;
+      assert.equal(insideCount(arm, hip), 0, `${side} forearm inside the hip at ${at} s`);
+    });
+    t.diagnostic(`${side} palm at most ${peak.gap.toFixed(1)} mm off and ${peak.depth.toFixed(1)} mm into its block`);
+  }
 });
 
 test("the prone press stays on top of the pad including during the sustained effort", async () => {

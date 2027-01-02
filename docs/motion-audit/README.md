@@ -10,6 +10,8 @@
 
 **[A crawl that travels, a finishing turn and a band row](review-fixes-0102b/README.md)** makes the planted hand and knee carry the trunk forward and back in the crawl, adds a small outward turn to the end of the band pull-apart and builds a one-arm band row from a wall, a short pole and a band.
 
+**[A still knee block, a visible tuck, a pole to press on and a resting hand](review-fixes-0102/README.md)** braces the seated hip rotation lift-off on a block under each palm and keeps the block between the knees still, gives the pelvic tuck its own beat in the half-kneeling hip extension, turns the pole shoulder opener into a press down with a forward lean, and wraps the hand round the thigh in the supine straight-knee hold.
+
 **Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
 
 **Start with the two seated turns and the slider plank.** In one turn the foot disappears below the floor entirely between two good foot positions. In the plank both hands leave the floor as a foot separates from its slider.

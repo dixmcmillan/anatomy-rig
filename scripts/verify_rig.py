@@ -1514,7 +1514,7 @@ def _verify_phase8_hip_brief_motions(
         "suitcase-carry": [("kettlebell", "hand_L")],
     }
     expected_apparatus: dict[str, list[str]] = {
-        "seated-hip-ir-liftoff": ["bench", "pole"],
+        "seated-hip-ir-liftoff": ["bench", "yoga_block", "yoga_block"],
         "two-pole-single-leg-hip-opener": ["pole", "pole"],
         "single-hip-step-bridge": ["box"],
         "side-lying-adduction-extension": ["box", "yoga_block", "yoga_block"],
@@ -1553,7 +1553,7 @@ def _verify_phase8_hip_brief_motions(
         base_len = arm_len_l if side == "L" else arm_len_r
         return (hand - ua).length / base_len
 
-    # 1. Seated hip IR lift-off (bench + dowel palm stack + block between knees)
+    # 1. Seated hip IR lift-off (bench + a palm on a block beside each hip + block between knees)
     m = by_id["seated-hip-ir-liftoff"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     hf_r_0 = hf_r_top = None
@@ -1561,13 +1561,17 @@ def _verify_phase8_hip_brief_motions(
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         str_l, str_r = _arm_stretch(arm_obj, "L"), _arm_stretch(arm_obj, "R")
-        assert str_l < 0.96 and str_r < 0.96, (
+        # The arms brace nearly straight at the sides, so they sit closer to full reach than the 0.96 the dowel allowed.
+        assert str_l < 0.99 and str_r < 0.99, (
             f"seated-hip-ir-liftoff t={t_s}: arm stretch too high L={str_l:.3f} R={str_r:.3f}"
         )
         hl = _bone_head_world(arm_obj, "hand_L")
         hr = _bone_head_world(arm_obj, "hand_R")
-        assert abs(hr.z - 1.185) < 0.03 and abs(hl.z - 1.220) < 0.03, (
-            f"seated-hip-ir-liftoff t={t_s}: dowel palm heights off L={hl.z:.3f}m R={hr.z:.3f}m"
+        assert abs(hr.z - 0.575) < 0.01 and abs(hl.z - 0.575) < 0.01, (
+            f"seated-hip-ir-liftoff t={t_s}: block palm heights off L={hl.z:.3f}m R={hr.z:.3f}m"
+        )
+        assert hl.x > 0.22 and hr.x < -0.22, (
+            f"seated-hip-ir-liftoff t={t_s}: palms not beside the hips L={hl.x:.3f}m R={hr.x:.3f}m"
         )
         hf_r = _bone_head_world(arm_obj, "hindfoot_R")
         if abs(t_s - 0.0) < 1e-3:
