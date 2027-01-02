@@ -1,6 +1,6 @@
 import {
   ACCESSORY_VALID_ATTACHES, MOTION_PROPS, SHAPE_NAMES, isCameraPreset, isShapeWeights,
-  heldByEnds, readCaneTip, readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
+  heldByEnds, readCaneTip, readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights, type TravelAxis,
 } from "./registry.js";
 import { sampleGazeTarget } from "./gaze.js";
 import { bindTabs } from "./tabs";
@@ -537,6 +537,7 @@ function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
     ...(item.slope_deg !== undefined ? { slope_deg: item.slope_deg } : {}),
     ...(item.look ? { look: item.look } : {}),
     ...(item.travel ? { travel: item.travel.map(key => ({ ...key })) } : {}),
+    ...(item.travel_axis ? { travel_axis: item.travel_axis } : {}),
   }));
 }
 
@@ -758,6 +759,7 @@ export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] 
     }
     if (item.look) out.look = item.look;
     if (item.travel) out.travel = item.travel.map(key => ({ ...key }));
+    if (item.travel_axis) out.travel_axis = item.travel_axis;
     return out;
   });
 }
@@ -1693,6 +1695,7 @@ export function validateImportedMotion(
       const spec: ApparatusSpec = { id: item.id, kind: item.kind as ApparatusKind };
       const travel = readRollerTravel(item, durationNum, aCtx, errors);
       if (travel) spec.travel = travel.map(key => ({ ...key }));
+      if (travel && item.travel_axis !== undefined) spec.travel_axis = item.travel_axis as TravelAxis;
       if (item.position_m !== undefined) {
         if (!Array.isArray(item.position_m) || item.position_m.length !== 3 || !item.position_m.every((x) => Number.isFinite(Number(x)))) {
           errors.push(`${aCtx}: position_m must be 3 finite numbers`);
@@ -1809,7 +1812,7 @@ export function validateImportedMotion(
         return;
       }
       if (docApparatus?.some(app => app.id === p.surface && app.travel)) {
-        errors.push(`${pCtx}: cannot pin to a moving roller`);
+        errors.push(`${pCtx}: cannot pin to a moving roller or ball`);
         return;
       }
       const eff = p.effector as SurfacePinEffector;
@@ -3571,7 +3574,7 @@ export class MotionStudio {
     const rollers = (this.activeDraft.apparatus ?? []).flatMap(a => a.travel ? [a.travel] : []);
     if (rollers.some(keys => keys[keys.length - 2].t >= newDur)) {
       this.inputDuration.value = String(oldDur);
-      this.callbacks.onToast("Move earlier roller keys inside the new duration first", "warn");
+      this.callbacks.onToast("Move earlier travel keys inside the new duration first", "warn");
       return;
     }
     const tips = (this.activeDraft.accessories ?? []).flatMap(a => a.tip_track && a.tip_track.length > 1 ? [a.tip_track] : []);
@@ -5331,10 +5334,14 @@ export class MotionStudio {
 
   private renderRollerTravel(card: HTMLElement, doc: MotionDocument, app: ApparatusSpec): void {
     const track = app.travel;
+    const ball = app.kind === "stability_ball", name = ball ? "ball" : "roller";
     const commit = (next: ApparatusSpec["travel"]) => {
       this.pushUndoSnapshot();
       if (next) app.travel = next;
-      else delete app.travel;
+      else {
+        delete app.travel;
+        delete app.travel_axis;
+      }
       this.commitDraftUpdate({ recomputeAnchors: false });
     };
     const row = document.createElement("div");
@@ -5348,20 +5355,36 @@ export class MotionStudio {
       if (!toggle.checked) return commit(undefined);
       if ([doc, ...doc.keyframes].some(k => k.surface_pins?.some(p => p.surface === app.id))) {
         toggle.checked = false;
-        this.callbacks.onToast("Remove this roller’s surface pins before adding travel", "warn");
+        this.callbacks.onToast(`Remove this ${name}’s surface pins before adding travel`, "warn");
         return;
       }
-      if (app.size_m && app.size_m[1] !== app.size_m[2]) {
+      if (app.size_m && (app.size_m[1] !== app.size_m[2] || (ball && app.size_m[0] !== app.size_m[1]))) {
         toggle.checked = false;
-        this.callbacks.onToast("Set equal roller depth and height before adding travel", "warn");
+        this.callbacks.onToast(ball ? "Set three equal ball sizes before adding travel" : "Set equal roller depth and height before adding travel", "warn");
         return;
       }
       commit([{ t: 0, distance_m: 0 }, { t: doc.duration_s, distance_m: 0 }]);
     });
-    label.append(toggle, "Roller travel");
+    label.append(toggle, ball ? "Ball travel" : "Roller travel");
     row.append(label);
     card.append(row);
     if (!track) return;
+
+    if (ball) {
+      const axis = document.createElement("select");
+      axis.className = "studio-select compact";
+      axis.setAttribute("aria-label", "Ball travel direction");
+      axis.add(new Option("Along the floor", "forward"));
+      axis.add(new Option("Up a wall behind it", "up"));
+      axis.value = app.travel_axis ?? "forward";
+      axis.addEventListener("change", () => {
+        this.pushUndoSnapshot();
+        if (axis.value === "up") app.travel_axis = "up";
+        else delete app.travel_axis;
+        this.commitDraftUpdate({ recomputeAnchors: false });
+      });
+      row.append(axis);
+    }
 
     const add = document.createElement("button");
     add.type = "button";
@@ -5370,7 +5393,7 @@ export class MotionStudio {
     add.addEventListener("click", () => {
       const t = roundNum(this.viewer.getFrameState()?.time ?? 0, 3);
       if (track.some(k => k.t === t)) {
-        this.callbacks.onToast("A roller key already exists here. Scrub to another time.", "info");
+        this.callbacks.onToast(`A ${name} key already exists here. Scrub to another time.`, "info");
         return;
       }
       const key = { t, distance_m: roundNum(sampleTravel(track, t), 4) };
@@ -5512,6 +5535,7 @@ export class MotionStudio {
         const defs = APPARATUS_NEW_DEFAULTS[nextKind];
         item.kind = nextKind;
         delete item.travel;
+        delete item.travel_axis;
         delete item.look;
         item.size_m = [...defs.size_m] as [number, number, number];
         if (nextKind === "slant_board") {
@@ -5610,7 +5634,8 @@ export class MotionStudio {
         const baseSz = item.size_m ?? defs.size_m;
         const nextSz: [number, number, number] = [baseSz[0], baseSz[1], baseSz[2]];
         nextSz[axIdx] = roundNum(val, pad && axIdx === 2 ? 5 : 4);
-        if (item.travel && axIdx !== 0) nextSz[1] = nextSz[2] = nextSz[axIdx];
+        if (item.travel && item.kind === "stability_ball") nextSz.fill(nextSz[axIdx]);
+        else if (item.travel && axIdx !== 0) nextSz[1] = nextSz[2] = nextSz[axIdx];
         item.size_m = nextSz;
         this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
       });
@@ -5670,7 +5695,7 @@ export class MotionStudio {
       }
 
       card.append(top, posRow, sizeRow, anglesRow);
-      if (app.kind === "foam_roller") this.renderRollerTravel(card, doc, app);
+      if (app.kind === "foam_roller" || app.kind === "stability_ball") this.renderRollerTravel(card, doc, app);
       host.appendChild(card);
       this.apparatusCardRefs.push({
         index,
@@ -5688,7 +5713,7 @@ export class MotionStudio {
     const doc = this.activeDraft;
     if (!doc || !this.apparatusListHostEl) return;
     const list = doc.apparatus ?? [];
-    const sig = JSON.stringify(list.map(a => [a.id, a.kind, a.look, a.travel?.length, a.travel && doc.duration_s]));
+    const sig = JSON.stringify(list.map(a => [a.id, a.kind, a.look, a.travel?.length, a.travel_axis, a.travel && doc.duration_s]));
     if (sig !== this.apparatusSignature) {
       this.apparatusSignature = sig;
       this.renderApparatusCards();

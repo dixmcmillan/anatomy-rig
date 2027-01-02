@@ -86,7 +86,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
       - For a [one-arm swing](../motions/one-arm-kettlebell-swing.json), tag the motion `swing` to keep the bell following the forearm through the float. Check that the handle and iron both pass between the legs. These tags select the grip for the whole clip. A change of grip within a lift would need a separate transition. Two-hand attachments ignore both tags.
     - `"yoga_block"` (`"hand_L"`, `"hand_R"`, `"both_hands"`, `"between_hands"`, `"between_knees"`) — for weight-bearing palm/foot support on blocks, author `"apparatus"` with `"kind": "yoga_block"` + `"surface_pins"`
     - `"indian_club"` (`"hand_L"`, `"hand_R"`, `"both_hands"` for single or double weighted clubs)
-    - `"stability_ball"` (`"between_hands"` or `"between_knees"`) follows the midpoint of both grips or knees. Use a fixed `stability_ball` apparatus when one limb leaves the ball. Position its base at `position_m` and give the diameter on each axis of `size_m`. A fixed ball does not roll or travel. In the [wall ball squat](../motions/stability-ball-hover-squat.json) it stays in place and the back slides down it. Between the hands, the ball is drawn to fit the gap, so **a changing hand spacing changes its size**. Lock the spacing with two `touch` self pins, `hand_L` to `hand_R` and `hand_R` to `hand_L`, with mirrored offsets. One pin alone also holds the size, but lets the ball drift sideways between keys. Cupped hands touch it with the fingertips and thumb. For open hands laid flat on it, as in the [scapular circle](../motions/standing-ball-scapular-cars.json), add the `flat-palms` tag to bring the ball up to the palms. For a squeeze between the knees, as in [seated adduction](../motions/seated-ball-adduction.json), the `soft-ball` tag makes the ball bulge as it narrows. It assumes a ball 414 mm across at rest.
+    - `"stability_ball"` (`"between_hands"` or `"between_knees"`) follows the midpoint of both grips or knees. Use a fixed `stability_ball` apparatus when one limb leaves the ball. Position its base at `position_m` and give the diameter on each axis of `size_m`. A fixed ball stays where it is put unless it has [`travel`](#traveling-stability-ball). In the [wall ball squat](../motions/stability-ball-hover-squat.json) it rolls down the wall as the hips lower. Between the hands, the ball is drawn to fit the gap, so **a changing hand spacing changes its size**. Lock the spacing with two `touch` self pins, `hand_L` to `hand_R` and `hand_R` to `hand_L`, with mirrored offsets. One pin alone also holds the size, but lets the ball drift sideways between keys. Cupped hands touch it with the fingertips and thumb. For open hands laid flat on it, as in the [scapular circle](../motions/standing-ball-scapular-cars.json), add the `flat-palms` tag to bring the ball up to the palms. For a squeeze between the knees, as in [seated adduction](../motions/seated-ball-adduction.json), the `soft-ball` tag makes the ball bulge as it narrows. It assumes a ball 414 mm across at rest.
     - `"slider"` (`"foot_L"`, `"foot_R"` or `"both_feet"`) tracks each forefoot along the floor. Use `"heel_L"`, `"heel_R"` or `"both_heels"` to center the discs under the heel pads instead. Author the slide explicitly. In the [eccentric curl](../motions/eccentric-slider-hamstring-curl.json) the heels stay 12 mm above the floor (disc thickness) while the knees open, then the hips lower before the heels slide back. A fixed heel pin would prevent travel.
     - `"resistance_band"` spans `"between_hands"`, `"between_toes"`, or a toe and the same-side hand (`"toe_R"` or `"toe_L"`). A single hand attachment (`"hand_L"` or `"hand_R"`) runs to the top of the first pole apparatus.
     - `"resistance_band"` with `"ankle_to_pole_R"` or `"ankle_to_pole_L"` requires a pole. The cuff follows the shin about 80 mm above the ankle. Place the first pole low beyond the foot, slightly outside the heel so the band clears it. The arrow points from the cuff toward the tie.
@@ -317,6 +317,26 @@ In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Foam Roller
 - Use at least two keys. Start at zero seconds and increase time up to `duration_s`. The destination key sets the easing (`smooth` by default, `linear`, `ease_in` or `ease_out`). The last value holds until the clip ends. Match the first and last distances for a loop.
 - Each distance is relative to the original footprint. Positive travel follows local −Y after yaw. Spin around local +X equals distance divided by radius in radians. Use the same diameter for depth and height.
 - Fit the leg to the roller through the full stroke. Both solvers use fixed planes for surface pins, so remove all pins targeting the roller before enabling travel. Check the [full-radius gap and sliding](research/r1-foam-roller.md#repeat-the-comparison) after editing the pose, timing or supports. The viewer reads travel from the manifest. The standalone GLB contains only the figure.
+
+### Traveling stability ball
+
+A fixed `stability_ball` takes the same `travel` keys as a roller. Without `travel` it stays in place, as in the [dead bug](../motions/stability-ball-dead-bug.json).
+
+- **Along the floor.** With no `travel_axis`, or `"forward"`, the ball rolls toward local −Y like the roller.
+- **Up a wall.** With `"travel_axis": "up"`, positive travel is up and the ball rolls on a wall on its local +Y side, which is behind the figure at `"yaw_deg": 0`. Put the rear of the ball on the face of the wall.
+- The ball turns by distance divided by radius, so it never slips on the surface it rolls on. Its seam rings show the turn. Give it three equal sizes, and remove any surface pins that target it.
+
+A ball between a wall and a back rolls on both, so its centre moves half as far as the back does. In the [wall ball squat](../motions/stability-ball-hover-squat.json) the ball has one travel key for each pose key, each half the hip drop at that key, with `linear` easing to match the pose keys.
+
+```json
+{ "kind": "stability_ball", "id": "stability_ball", "position_m": [0, 0.68, 0.625], "size_m": [0.55, 0.55, 0.55],
+  "travel_axis": "up",
+  "travel": [{ "t": 0, "distance_m": 0 }, { "t": 2, "distance_m": -0.1445, "easing": "linear" }] }
+```
+
+In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Stability Ball**, enable **Ball travel** and pick **Up a wall behind it**. Nothing moves the figure to the ball. Fit the pose to the ball at every key, then run `node --test scripts/audit/balls-domes-straps.test.mjs`, which checks the back, the wall and the half-as-far rule between keys too. See the [before and after](motion-audit/wall-ball-distraction/README.md#the-ball-rolls).
+
+Viewers up to 0.9.0 reject a whole manifest that holds a ball with `travel`, so [release the package first](publishing.md#which-release-a-change-needs). An accessory ball between the hands or knees follows the body and takes no `travel`.
 
 ### Forward sled drag
 

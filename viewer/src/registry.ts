@@ -163,8 +163,9 @@ export interface TravelKey {
   easing?: EasingMode;
 }
 
-/** Roller distances are relative to the footprint along local -Y. */
+/** Roller and ball distances are relative to the footprint, along local -Y unless `travel_axis` is `up`. */
 export type RollerTravelKey = TravelKey;
+export type TravelAxis = "forward" | "up";
 
 export interface ApparatusSpec {
   id: string;
@@ -176,6 +177,8 @@ export interface ApparatusSpec {
   /** Draw a `yoga_block` as a folded towel of the same size. Viewers that do not know a look draw the plain part. */
   look?: "towel";
   travel?: RollerTravelKey[];
+  /** A `stability_ball` with `up` rolls up a wall on its local +Y side. The default rolls along the floor. */
+  travel_axis?: TravelAxis;
 }
 
 export type SurfacePinEffector =
@@ -441,10 +444,14 @@ function isFiniteNumber(value: unknown): value is number {
 export function readRollerTravel(
   app: Record<string, unknown>, duration: unknown, ctx: string, errors: string[]
 ): RollerTravelKey[] | undefined {
+  const ball = app.kind === "stability_ball";
+  if (app.travel_axis !== undefined && !(ball && app.travel !== undefined && ["forward", "up"].includes(app.travel_axis as string))) {
+    errors.push(`${ctx}.travel_axis: must be forward or up, on a stability_ball with travel`);
+  }
   if (app.travel === undefined) return;
-  if (app.kind !== "foam_roller") errors.push(`${ctx}.travel: requires a foam_roller`);
-  if (Array.isArray(app.size_m) && app.size_m[1] !== app.size_m[2]) {
-    errors.push(`${ctx}.travel: roller depth and height must be the same diameter`);
+  if (app.kind !== "foam_roller" && !ball) errors.push(`${ctx}.travel: requires a foam_roller or stability_ball`);
+  if (Array.isArray(app.size_m) && (app.size_m[1] !== app.size_m[2] || (ball && app.size_m[0] !== app.size_m[1]))) {
+    errors.push(`${ctx}.travel: roller depth and height must be the same diameter, and a ball round`);
   }
   return readTrack(app.travel, "distance_m", duration, `${ctx}.travel`, errors) as RollerTravelKey[] | undefined;
 }
@@ -746,7 +753,7 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
       const moving = new Set<string>();
       const checkMovingPins = (pins: unknown, where: string) => {
         if (Array.isArray(pins) && pins.some(p => isPlainObject(p) && typeof p.surface === "string" && moving.has(p.surface))) {
-          errors.push(`${where}.surface_pins: cannot pin to a moving roller`);
+          errors.push(`${where}.surface_pins: cannot pin to a moving roller or ball`);
         }
       };
       if (motion.apparatus !== undefined) {

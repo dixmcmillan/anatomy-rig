@@ -22,17 +22,24 @@ async function* poses(id) {
   };
   const low = points => 1000*Math.min(...points.map(p => p.y));
   // Measure to the round shell the viewer draws, which is narrower than a dome's base.
-  let shell;
+  // A ball with travel moves, so read where it is drawn at every pose.
+  let shell, ball;
   if (entry.apparatus?.some(a => /^(stability_ball|balance_dome)$/.test(a.kind))) {
-    const viewer = equipment(entry, clip);
-    viewer.updateProps();
-    viewer.propGroup.updateMatrixWorld(true);
-    viewer.apparatusGroup.traverse(o => { if (o.isMesh && o.geometry.type === "SphereGeometry" && o.scale.x > 0.1) shell ??= o; });
-    const center = shell.getWorldPosition(new Vector3()), { x: wide, y: tall } = shell.getWorldScale(new Vector3());
+    const viewer = equipment(entry, clip), center = new Vector3(), size = new Vector3();
+    let mesh;
+    ball = () => {
+      viewer.updateProps();
+      viewer.propGroup.updateMatrixWorld(true);
+      viewer.apparatusGroup.traverse(o => { if (o.isMesh && o.geometry.type === "SphereGeometry" && o.scale.x > 0.1) mesh ??= o; });
+      mesh.getWorldPosition(center);
+      mesh.getWorldScale(size);
+      return { center, radius: size.y, turn: mesh.parent.rotation.x };
+    };
     const dome = entry.apparatus[0].kind === "balance_dome";
     shell = points => 1000*Math.min(...points.filter(p => !dome || p.y > center.y)
-      .map(p => ellipseDistance(Math.hypot(p.x-center.x, p.z-center.z), Math.abs(p.y-center.y), wide, tall)));
+      .map(p => ellipseDistance(Math.hypot(p.x-center.x, p.z-center.z), Math.abs(p.y-center.y), size.x, size.y)));
   }
+  const height = bone => 1000*clip.scene.getObjectByName(bone).getWorldPosition(new Vector3()).y;
   for (const [t] of timeline(entry)) {
     clip.action.time = t;
     clip.mixer.update(0);
@@ -40,17 +47,20 @@ async function* poses(id) {
     skin.read();
     mass(com);
     const off = 1000*outsideHull(skin.vertices.filter(v => v.p.y < 0.015).map(v => v.p), com);
-    yield { t, off, pick, low, shell };
+    yield { t, off, pick, low, shell, height, ball: ball?.() };
   }
 }
 
-test("the wall ball squat keeps the ball between the back and the wall on planted feet", async () => {
-  const [ball, wall] = entries.find(m => m.id === "stability-ball-hover-squat").apparatus;
-  const rear = ball.position_m[1] + ball.size_m[1]/2, face = wall.position_m[1] - wall.size_m[1]/2;
-  assert.ok(Math.abs(rear - face) < 0.001, "the ball is off the wall");
-  let top = -Infinity, bottom = Infinity;
-  const slips = {};
-  for await (const { t, pick, low, shell } of poses("stability-ball-hover-squat")) {
+// A ball between a back and a wall rolls on both, so its centre moves half as far as the back does.
+// The trunk keeps its angle here, so the back moves as far as the hips.
+test("the wall ball squat rolls the ball down the wall and back up, between the back and the wall on planted feet", async context => {
+  const [, wall] = entries.find(m => m.id === "stability-ball-hover-squat").apparatus;
+  const face = -(wall.position_m[1] - wall.size_m[1]/2);
+  const slips = {}, seen = { back: [], wall: [], half: [] };
+  let start, lowest = 0, last;
+  for await (const { t, pick, low, shell, height, ball } of poses("stability-ball-hover-squat")) {
+    const onWall = 1000*(ball.center.z - ball.radius - face);
+    assert.ok(Math.abs(onWall) < 0.5, `the ball is ${onWall} off the wall at ${t}`);
     const back = shell(pick(/^(pelvis|spine|scapula|clavicle)/));
     assert.ok(back > -12 && back < 0, `back ${back} from the ball at ${t}`);
     assert.ok(shell(pick(/^(head|neck|upper_arm|forearm|hand|thigh_twist|shin)/)) > 60, "head, arm or leg near the ball at " + t);
@@ -60,12 +70,21 @@ test("the wall ball squat keeps the ball between the back and the wall on plante
       const { slip } = (slips[side] ??= slipReader(foot, p => p.y)).read();
       assert.ok(slip < 0.002, `foot ${side} slides at ${t}`);
     }
-    const hips = low(pick(/^pelvis$/));
-    top = Math.max(top, hips);
-    bottom = Math.min(bottom, hips);
+    start ??= { hips: height("pelvis"), ball: ball.center.y };
+    const drop = start.hips - height("pelvis"), travel = 1000*(ball.center.y - start.ball);
+    assert.ok(Math.abs(travel + drop/2) < 1, `the ball moved ${travel} while the hips lowered ${drop} at ${t}`);
+    assert.ok(Math.abs(ball.turn + travel/1000/ball.radius) < 1e-9, "the ball slips on the wall at " + t);
+    lowest = Math.min(lowest, travel);
+    last = travel;
+    seen.back.push(back);
+    seen.wall.push(onWall);
+    seen.half.push(travel + drop/2);
   }
-  // The ball stays put, so the hips' drop is how far it travels up the back.
-  assert.ok(top - bottom > 250, `the hips only lower ${top - bottom}`);
+  assert.ok(lowest < -125, `the ball only comes down ${-lowest}`);
+  assert.ok(Math.abs(last) < 0.1, "the ball ends where it started");
+  const range = list => Math.min(...list).toFixed(2) + " to " + Math.max(...list).toFixed(2);
+  context.diagnostic(`back to ball ${range(seen.back)} mm, ball to wall ${range(seen.wall)} mm, ` +
+    `ball travel minus half the hip drop ${range(seen.half)} mm, ball comes down ${(-lowest).toFixed(1)} mm`);
 });
 
 // The seat is on the floor with the top of the pelvis at the base of the dome,
