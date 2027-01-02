@@ -215,7 +215,85 @@ def segment_distance(point: Vector, start: Vector, end: Vector) -> tuple[float, 
     return (point - start - span * along).length, along
 
 
-SCULPT_REGIONS = ()
+HAND_BONES = ("hand_", "palm_pinky_", "thumb_", "index_", "middle_", "ring_", "pinky_")
+FINGERS = ("index", "middle", "ring", "pinky")
+
+
+def sculpt_hands(surface: Surface) -> dict[int, Vector]:
+    """Knuckles, finger joints and softer nails on the back of the hand.
+
+    Only skin that faces away from the palm moves, so grips, pinches and
+    weight-bearing palms keep their fit. Each joint keeps its height and the
+    skin around it sinks.
+    """
+    outward = Vector((1.0, 0.0, 0.0))
+    # Each joint: centre, finger axis, back-of-hand direction, height, length, width.
+    joints = []
+    knuckles = []
+    for finger in FINGERS + ("thumb",):
+        back = Vector((0.35, -0.9, 0.25)) if finger == "thumb" else outward
+        sizes = ((0.0014, 0.0085, 0.0080), (0.0016, 0.0062, 0.0075), (0.0009, 0.0048, 0.0065))
+        if finger == "thumb":
+            sizes = ((0.0, 0.0, 0.0), (0.0020, 0.0080, 0.0090), (0.0010, 0.0055, 0.0075))
+        for segment, (height, length, width) in zip(("01", "02", "03"), sizes):
+            head, tail = surface.bones[f"{finger}_{segment}_L"]
+            axis = (tail - head).normalized()
+            dorsal = (back - axis * back.dot(axis)).normalized()
+            # The index knuckle rests on the floor and on the other hand in
+            # side-lying clips, so it and the skin around it stay put.
+            if height and (finger, segment) != ("index", "01"):
+                joints.append((head, axis, dorsal, height, length, width))
+            if segment == "01" and finger != "thumb":
+                knuckles.append((head, axis, dorsal))
+    # A shallow valley between neighbouring knuckles, just past the joint line.
+    valleys = [((a + b) / 2 + axis * 0.004, axis, dorsal) for (a, axis, dorsal), (b, _, _) in zip(knuckles, knuckles[1:])]
+
+    index_knuckle = surface.bones["index_01_L"][0]
+    offsets: dict[int, Vector] = {}
+    nails: dict[int, float] = {}
+    for index in range(len(surface.co)):
+        hand = surface.weight(index, HAND_BONES)
+        if hand <= 0.0:
+            continue
+        co, normal, side = surface.left(index)
+        offset = Vector()
+        for centre, axis, dorsal, height, length, width in joints:
+            rel = co - centre
+            if rel.dot(dorsal) < 0.0:
+                continue
+            along, across = rel.dot(axis), rel.dot(axis.cross(dorsal))
+            facing = smoothstep((normal.dot(dorsal) - 0.1) / 0.5)
+            ring = bell(along / length) * bell(across / width) - bell(along / (1.8 * length)) * bell(across / (1.8 * width))
+            offset += dorsal * (height * facing * ring)
+        for centre, axis, dorsal in valleys:
+            rel = co - centre
+            if rel.dot(dorsal) >= 0.0:
+                facing = smoothstep((normal.dot(dorsal) - 0.1) / 0.5)
+                offset -= dorsal * (0.0010 * facing * bell(rel.dot(axis) / 0.0080) * bell(rel.dot(axis.cross(dorsal)) / 0.0045))
+        # Head of the ulna on the little-finger side of the wrist.
+        offset += normal * (0.0020 * moat((co - Vector((0.2745, 0.0005, 0.958))).length / 0.010))
+        offset *= smoothstep(((co - index_knuckle).length - 0.012) / 0.008)
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset * hand, side)
+        tip = max(surface.weight(index, (f"{f}_03_",)) for f in FINGERS + ("thumb",))
+        if tip > 0.5:
+            finger = max(FINGERS + ("thumb",), key=lambda f: surface.weight(index, (f"{f}_03_",)))
+            head, tail = surface.bones[f"{finger}_03_L"]
+            back = Vector((0.35, -0.9, 0.25)) if finger == "thumb" else outward
+            axis = (tail - head).normalized()
+            dorsal = (back - axis * back.dot(axis)).normalized()
+            facing = smoothstep((normal.dot(dorsal) + 0.25) / 0.6)
+            reach = smoothstep(((co - head).dot(axis) / (tail - head).length - 0.15) / 0.3)
+            if facing * reach > 0.02:
+                nails[index] = facing * reach * (0.5 if finger == "thumb" else 1.0)
+    # The source mesh has flat nail plates with hard rims. Soften them into
+    # a rounded fingertip that still hints at the nail.
+    for index, offset in surface.relax(nails, 5).items():
+        offsets[index] = offsets.get(index, Vector()) + offset
+    return offsets
+
+
+SCULPT_REGIONS = (sculpt_hands,)
 
 
 def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
