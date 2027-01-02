@@ -72,7 +72,7 @@
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Bend your left knee. Lower your right heel.",
+      "cue": "Bend your left knee. Tap your right heel.",
       "easing": "smooth",
       "dofs": {
         "spine_lateral_flexion_left": 3,
@@ -112,7 +112,7 @@
     {
       "t": 2,
       "label": "Heel tap",
-      "cue": "Touch.",
+      "cue": "Bend your left knee. Tap your right heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -234,7 +234,7 @@
     {
       "t": 4.5,
       "label": "Lower",
-      "cue": "Bend your left knee. Lower your right heel.",
+      "cue": "Bend your left knee. Tap your right heel.",
       "easing": "smooth",
       "dofs": {
         "spine_lateral_flexion_left": 3,

@@ -79,7 +79,7 @@
     {
       "t": 0.875,
       "label": "Lower",
-      "cue": "Lower index finger.",
+      "cue": "Lower index finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -119,7 +119,7 @@
     {
       "t": 1.75,
       "label": "Rest",
-      "cue": "Rest.",
+      "cue": "Lower index finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -199,7 +199,7 @@
     {
       "t": 2.875,
       "label": "Lower",
-      "cue": "Lower middle finger.",
+      "cue": "Lower middle finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -239,7 +239,7 @@
     {
       "t": 3.75,
       "label": "Rest",
-      "cue": "Rest.",
+      "cue": "Lower middle finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -319,7 +319,7 @@
     {
       "t": 4.875,
       "label": "Lower",
-      "cue": "Lower ring finger.",
+      "cue": "Lower ring finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -359,7 +359,7 @@
     {
       "t": 5.75,
       "label": "Rest",
-      "cue": "Rest.",
+      "cue": "Lower ring finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -439,7 +439,7 @@
     {
       "t": 6.875,
       "label": "Lower",
-      "cue": "Lower little finger.",
+      "cue": "Lower little finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -479,7 +479,7 @@
     {
       "t": 7.75,
       "label": "Rest",
-      "cue": "Rest.",
+      "cue": "Lower little finger. Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

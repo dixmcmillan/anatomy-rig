@@ -64,7 +64,7 @@
     {
       "t": 0,
       "label": "Lean in",
-      "cue": "Bend your elbows to lean in.",
+      "cue": "Bend your elbows to lean in, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -90,7 +90,7 @@
     {
       "t": 1.9,
       "label": "Hold",
-      "cue": "Pause.",
+      "cue": "Bend your elbows to lean in, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -142,7 +142,7 @@
     {
       "t": 4.2,
       "label": "Lean in",
-      "cue": "Bend your elbows to lean in.",
+      "cue": "Bend your elbows to lean in, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,

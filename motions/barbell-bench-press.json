@@ -612,7 +612,7 @@
     {
       "t": 1.4,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.163,
@@ -668,7 +668,7 @@
     {
       "t": 1.5,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.132,
@@ -724,7 +724,7 @@
     {
       "t": 1.6,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.103,
@@ -780,7 +780,7 @@
     {
       "t": 1.7,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.078,
@@ -836,7 +836,7 @@
     {
       "t": 1.8,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.058,
@@ -892,7 +892,7 @@
     {
       "t": 1.9,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.043,
@@ -948,7 +948,7 @@
     {
       "t": 2.0,
       "label": "Approach the chest",
-      "cue": "Wrists steady.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.033,
@@ -1004,7 +1004,7 @@
     {
       "t": 2.1,
       "label": "Pause",
-      "cue": "Hold.",
+      "cue": "Wrists steady, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.03,

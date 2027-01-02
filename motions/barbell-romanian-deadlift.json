@@ -63,7 +63,7 @@
     {
       "t": 1.4,
       "label": "Hinge",
-      "cue": "Keep lowering.",
+      "cue": "Keep lowering, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 42,
@@ -101,7 +101,7 @@
     {
       "t": 2.0,
       "label": "Pause",
-      "cue": "Pause.",
+      "cue": "Keep lowering, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 64,

@@ -591,7 +591,7 @@
     {
       "t": 1.3,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 50.219,
@@ -650,7 +650,7 @@
     {
       "t": 1.4,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45.198,
@@ -709,7 +709,7 @@
     {
       "t": 1.5,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 38.986,
@@ -768,7 +768,7 @@
     {
       "t": 1.6,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32.381,
@@ -827,7 +827,7 @@
     {
       "t": 1.7,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26.408,
@@ -886,7 +886,7 @@
     {
       "t": 1.8,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20.829,
@@ -945,7 +945,7 @@
     {
       "t": 1.9,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15.701,
@@ -1004,7 +1004,7 @@
     {
       "t": 2.0,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11.133,
@@ -1063,7 +1063,7 @@
     {
       "t": 2.1,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 7.247,
@@ -1122,7 +1122,7 @@
     {
       "t": 2.2,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 4.13,
@@ -1181,7 +1181,7 @@
     {
       "t": 2.3,
       "label": "Extend the hips",
-      "cue": "Bring your hips forward.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 1.853,
@@ -1240,7 +1240,7 @@
     {
       "t": 2.4,
       "label": "Stand tall",
-      "cue": "Steady.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0.466,
@@ -1299,7 +1299,7 @@
     {
       "t": 2.5,
       "label": "Stand tall",
-      "cue": "Steady.",
+      "cue": "Bring your hips forward. Stand steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0,

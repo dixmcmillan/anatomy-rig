@@ -854,7 +854,7 @@
     {
       "t": 6.0,
       "label": "Lower",
-      "cue": "Lower your hips.",
+      "cue": "Lower your hips, then rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -98.24,
@@ -901,7 +901,7 @@
     {
       "t": 6.225,
       "label": "Lower",
-      "cue": "Lower your hips.",
+      "cue": "Lower your hips, then rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -96.95,
@@ -948,7 +948,7 @@
     {
       "t": 6.45,
       "label": "Lower",
-      "cue": "Lower your hips.",
+      "cue": "Lower your hips, then rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.12,
@@ -995,7 +995,7 @@
     {
       "t": 6.675,
       "label": "Lower",
-      "cue": "Lower your hips.",
+      "cue": "Lower your hips, then rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.29,
@@ -1042,7 +1042,7 @@
     {
       "t": 6.9,
       "label": "Rest",
-      "cue": "Rest.",
+      "cue": "Lower your hips, then rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
