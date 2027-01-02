@@ -73,31 +73,31 @@ test("turkish-get-up rolls on its seat with a long left leg and plants the heel 
   };
   let home, last, planted, sit;
   await play("turkish-get-up", ["sit_bones", "foot_L", "foot_R"], ({ t, low, slid, at, restart, where }) => {
-    const near = Math.min(t, 26.25 - t), heel = at("hindfoot_L");
+    const near = Math.min(t, 33.083333 - t), heel = at("hindfoot_L");
     home ??= last = { heel, near, hips: at("pelvis"), bend: bend(at) };
     still(slid, "foot_R", 6, where);
-    if (near < 5.03) assert.ok(low.foot_L < 2, `${where}: left foot is ${low.foot_L.toFixed(1)} mm up`);
-    // The hips start to lift at 3.833 s.
-    if (near < 3.84) {
+    if (near < 7.03) assert.ok(low.foot_L < 2, `${where}: left foot is ${low.foot_L.toFixed(1)} mm up`);
+    // The hips start to lift at 5.833 s.
+    if (near < 5.84) {
       assert.ok(low.sit_bones < 4, `${where}: seat is ${low.sit_bones.toFixed(1)} mm up`);
       still(slid, "sit_bones", 20, where);
       assert.ok(bend(at) < home.bend + 5, `${where}: left knee bends to ${bend(at).toFixed(1)} deg`);
     }
     // The heel slides straight out with the hips, and straight back on the way down.
-    if (near < 3.5) {
-      const out = (heel.z - last.heel.z)*(t < 13 ? 1 : -1);
-      if (last.near < 3.6) assert.ok(out > -0.5, `${where}: left heel turns back ${(-out).toFixed(1)} mm`);
+    if (near < 4.833) {
+      const out = (heel.z - last.heel.z)*(t < 16.5 ? 1 : -1);
+      if (last.near < 4.93) assert.ok(out > -0.5, `${where}: left heel turns back ${(-out).toFixed(1)} mm`);
       assert.ok(Math.abs(heel.x - home.heel.x) < 3, where + " left heel drifts sideways");
-    } else if (near < 5.03) {
-      if (last.near < 3.5 || last.near >= 5.03) restart("foot_L");
+    } else if (near < 7.03) {
+      if (last.near < 4.833 || last.near >= 7.03) restart("foot_L");
       else still(slid, "foot_L", 8, where);
       planted ??= heel;
       assert.ok(heel.distanceTo(planted) < 2, where + " left heel holds");
     }
     // It leaves the floor before it sweeps.
-    if (near > 5.17 && near < 7) assert.ok(low.foot_L > 8, `${where}: left foot is ${low.foot_L.toFixed(1)} mm up`);
+    if (near > 7.17 && near < 9) assert.ok(low.foot_L > 8, `${where}: left foot is ${low.foot_L.toFixed(1)} mm up`);
     if (near < 0.3) assert.ok(heel.distanceTo(home.heel) < 2, where + " left heel starts and ends in one place");
-    if (t === 3.5) sit = { heel, hips: at("pelvis") };
+    if (t === 4.833333) sit = { heel, hips: at("pelvis") };
     last = { heel, near };
   });
   const hips = sit.hips.z - home.hips.z, heel = sit.heel.z - home.heel.z;

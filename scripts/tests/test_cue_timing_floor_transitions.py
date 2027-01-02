@@ -30,13 +30,15 @@ class FloorTransitionTimingTests(unittest.TestCase):
     def test_turkish_get_up_pauses_match_on_the_way_down(self):
         at = {k["t"]: k for k in keys("turkish-get-up")}
         for ascent, descent, resume in (
-            (10.166667, 15.708333, 16.083333),
-            (7.5, 18.416667, 18.75),
-            (3.5, 22.416667, 22.75),
-            (2, 23.916667, 24.25),
+            (12.833333, 19.25, 20.25),
+            (9.5, 22.583333, 23.583333),
+            (4.833333, 27.25, 28.25),
+            (2.666667, 29.416667, 30.416667),
         ):
             with self.subTest(descent=descent):
                 self.assertEqual(at[descent]["dofs"], at[resume]["dofs"])
+                # Long enough to read the position's name.
+                self.assertGreaterEqual(resume - descent, 0.5)
                 self.assertNotEqual(at[descent]["label"], at[resume]["label"])
                 for field in ("label", "cue", "active_muscles"):
                     self.assertEqual(at[ascent][field], at[descent][field])
