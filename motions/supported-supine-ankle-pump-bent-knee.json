@@ -1,0 +1,192 @@
+{
+  "id": "supported-supine-ankle-pump-bent-knee",
+  "name": "Supported Supine Ankle Pump with Bent Knee",
+  "description": "Lie on your back with the left leg long and hold behind the right thigh with both hands. Keep the right knee bent so the shin is about level. Keep the thigh and knee still while the foot draws up toward the shin and points away. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 3,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prototype",
+    "supine",
+    "foot-control",
+    "ankle-pump"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "front",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R",
+      "calves_R"
+    ],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw up",
+      "cue": "Pull your toes toward your shin.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "hip_flexion_R": 105,
+        "tibial_external_rotation_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 1.35,
+        "hip_abduction_L": 7,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "shoulder_flexion_L": 4.26,
+        "shoulder_abduction_L": -9.08,
+        "shoulder_external_rotation_L": -59.66,
+        "elbow_flexion_L": 36.31,
+        "forearm_pronation_L": -56.74,
+        "wrist_flexion_L": 17.5,
+        "wrist_radial_deviation_L": -1.74,
+        "hand_grip_L": -3.88,
+        "clavicle_protraction_L": 13.65,
+        "clavicle_elevation_L": -3.17,
+        "clavicle_posterior_rotation_L": 21.26,
+        "thumb_cmc_flexion_L": -11.47,
+        "thumb_cmc_abduction_L": 11.7,
+        "shoulder_flexion_R": -0.03,
+        "shoulder_abduction_R": 3.56,
+        "shoulder_external_rotation_R": -23.46,
+        "elbow_flexion_R": 32.96,
+        "forearm_pronation_R": -35.95,
+        "wrist_flexion_R": 40.91,
+        "wrist_radial_deviation_R": -4.3,
+        "hand_grip_R": -2.84,
+        "clavicle_protraction_R": 15.68,
+        "thumb_cmc_flexion_R": -3.95,
+        "thumb_cmc_abduction_R": 15.41,
+        "ankle_dorsiflexion_R": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Point",
+      "cue": "Point the foot away.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "hip_flexion_R": 105,
+        "tibial_external_rotation_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 1.35,
+        "hip_abduction_L": 7,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "shoulder_flexion_L": 4.26,
+        "shoulder_abduction_L": -9.08,
+        "shoulder_external_rotation_L": -59.66,
+        "elbow_flexion_L": 36.31,
+        "forearm_pronation_L": -56.74,
+        "wrist_flexion_L": 17.5,
+        "wrist_radial_deviation_L": -1.74,
+        "hand_grip_L": -3.88,
+        "clavicle_protraction_L": 13.65,
+        "clavicle_elevation_L": -3.17,
+        "clavicle_posterior_rotation_L": 21.26,
+        "thumb_cmc_flexion_L": -11.47,
+        "thumb_cmc_abduction_L": 11.7,
+        "shoulder_flexion_R": -0.03,
+        "shoulder_abduction_R": 3.56,
+        "shoulder_external_rotation_R": -23.46,
+        "elbow_flexion_R": 32.96,
+        "forearm_pronation_R": -35.95,
+        "wrist_flexion_R": 40.91,
+        "wrist_radial_deviation_R": -4.3,
+        "hand_grip_R": -2.84,
+        "clavicle_protraction_R": 15.68,
+        "thumb_cmc_flexion_R": -3.95,
+        "thumb_cmc_abduction_R": 15.41,
+        "ankle_dorsiflexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 3,
+      "label": "Draw up",
+      "cue": "Pull your toes toward your shin.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "hip_flexion_R": 105,
+        "tibial_external_rotation_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 1.35,
+        "hip_abduction_L": 7,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "shoulder_flexion_L": 4.26,
+        "shoulder_abduction_L": -9.08,
+        "shoulder_external_rotation_L": -59.66,
+        "elbow_flexion_L": 36.31,
+        "forearm_pronation_L": -56.74,
+        "wrist_flexion_L": 17.5,
+        "wrist_radial_deviation_L": -1.74,
+        "hand_grip_L": -3.88,
+        "clavicle_protraction_L": 13.65,
+        "clavicle_elevation_L": -3.17,
+        "clavicle_posterior_rotation_L": 21.26,
+        "thumb_cmc_flexion_L": -11.47,
+        "thumb_cmc_abduction_L": 11.7,
+        "shoulder_flexion_R": -0.03,
+        "shoulder_abduction_R": 3.56,
+        "shoulder_external_rotation_R": -23.46,
+        "elbow_flexion_R": 32.96,
+        "forearm_pronation_R": -35.95,
+        "wrist_flexion_R": 40.91,
+        "wrist_radial_deviation_R": -4.3,
+        "hand_grip_R": -2.84,
+        "clavicle_protraction_R": 15.68,
+        "thumb_cmc_flexion_R": -3.95,
+        "thumb_cmc_abduction_R": 15.41,
+        "ankle_dorsiflexion_R": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    }
+  ]
+}
