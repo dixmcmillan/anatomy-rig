@@ -1,6 +1,6 @@
 # Cue timing across the motion library
 
-> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the last squat and step corrections. The [641-motion addendum](#addendum-641-motions) corrects the thigh cuff pauses. The [last addendum](#addendum-short-captions-and-lunge-ends) has the current status.
+> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the last squat and step corrections. The [641-motion addendum](#addendum-641-motions) corrects the thigh cuff pauses. The [short caption addendum](#addendum-short-captions-and-lunge-ends) merges the very short movement cues. The [652-motion addendum](#addendum-652-motions) has the current status.
 
 **Correct 249 of the 620 motions, starting with squats, bridges and hinges.** In 175 the text is late whenever the body moves. In 74 it is late for part of the clip. 370 are fine and 1 is unclear. The highlights are late too in 87 of the 249.
 
@@ -1193,3 +1193,77 @@ A longer cue cannot be read in a third of a second, and the timing stays. So eac
 ### Limits
 
 Playback ran in headless Chromium with drawing turned off, so it proves which text shows and when. Still images of the eight thigh cuff clips and seven others were compared with their text by eye. Nobody has judged reading comfort at normal speed.
+
+## Addendum: 652 motions
+
+**Twenty short pause cues in 16 clips now share the cue before them. That leaves 28 cues in 15 clips on screen for under half a second, and each of those needs a longer hold or a person's reading.** This addendum covers `main` at [`68ecd1b`](https://github.com/dixmcmillan/anatomy-rig/tree/68ecd1b) for [#222](https://github.com/dixmcmillan/anatomy-rig/issues/222). Only cues changed. Every label, key time, joint angle and highlight is the same.
+
+### Status at 652
+
+All 641 earlier IDs survive, and 11 were added. Each cell gives count / distinct clips. The short cue row leaves out the final text of one-shot clips, which stays on screen when the clip stops. The [last addendum](#addendum-short-captions-and-lunge-ends) counted five of those, so its 52 in 32 clips is 47 in 30 here.
+
+| Measure | After the last addendum | Today, before | After |
+| --- | ---: | ---: | ---: |
+| Cue on screen for under half a second | 47 / 30 | 48 / 31 | 28 / 15 |
+| Cue too long to read | 2 / 1 | 2 / 1 | 2 / 1 |
+| Intentional moving setup | 4 / 4 | 4 / 4 | 4 / 4 |
+| Final text skipped by a loop | 0 / 0 | 0 / 0 | 0 / 0 |
+| Moving hold | 0 / 0 | 0 / 0 | 0 / 0 |
+
+**Earlier corrections still hold.** The five lunges end on their opening text. `boxing-lead-foot-pivot` and `two-leg-snap-down-to-stick` keep their shared cues. No cue merged in the last addendum has dropped back under half a second.
+
+**Clips changed since the last addendum.** 79 clips changed. Eight have new text and 13 have new key times. None gained a timing warning or a short cue.
+
+**New clips.** The 11 added clips name the movement that starts at each key. One has a short cue: `kettlebell-windmill-to-block` opens on "Brace." like the windmill it copies. All 11 are now in the [audit script](../../scripts/audit_cue_timing.py), under families 1, 3, 4, 5 and 17.
+
+### Pauses that share the cue before them
+
+The last addendum left one-word cues over a still figure alone. Twenty of them sit in a pause of 0.25 to 0.45 s in the middle of a repetition, so the cue line changed twice in under half a second. Each now shares one cue with the movement that leads into it, which says the pause is coming. Both labels stay, so the phase buttons, phase loops and tests that look up labels are unchanged. Where "then" would break the limit of four words a second, the cue uses two sentences.
+
+| Clip | Seconds | Before | After |
+| --- | --- | --- | --- |
+| `barbell-back-squat` | 1.3 to 2.43 | **Lower the hips**: Keep heels down. (0.8 s)<br>**Bottom**: Pause. (0.33 s) | **Lower the hips** and **Bottom**: Heels down, then pause. (1.13 s) |
+| `barbell-bench-press` | 1.4 to 2.43 | **Approach the chest**: Wrists steady. (0.7 s)<br>**Pause**: Hold. (0.33 s) | **Approach the chest** and **Pause**: Wrists steady, then hold. (1.03 s) |
+| `barbell-front-squat` | 0.5 to 2.43 | **Lower**: Sit down between your feet. (1.6 s)<br>**Bottom hold**: Pause. (0.33 s) | **Lower** and **Bottom hold**: Sit down between your feet, then pause. (1.93 s) |
+| `barbell-romanian-deadlift` | 1.4 to 2.45 | **Hinge**: Keep lowering. (0.6 s)<br>**Pause**: Pause. (0.45 s) | **Hinge** and **Pause**: Keep lowering, then pause. (1.05 s) |
+| `bodyweight-squat` | 0 to 2.3 | **Lower**: Bend your knees and hips. (1.85 s)<br>**Bottom hold**: Pause. (0.45 s) | **Lower** and **Bottom hold**: Bend your knees and hips, then pause. (2.3 s) |
+| `conventional-barbell-deadlift` | 1.3 to 2.83 | **Extend the hips**: Bring your hips forward. (1.1 s)<br>**Stand tall**: Steady. (0.43 s) | **Extend the hips** and **Stand tall**: Bring your hips forward. Stand steady. (1.53 s) |
+| `eccentric-slider-hamstring-curl` | 6 to 7.25 | **Lower**: Lower your hips. (0.9 s)<br>**Rest**: Rest. (0.35 s) | **Lower** and **Rest**: Lower your hips, then rest. (1.25 s) |
+| `incline-barbell-bench-press` | 0.5 to 2.43 | **Lower**: Lower toward the upper chest. (1.6 s)<br>**Pause**: Pause. (0.33 s) | **Lower** and **Pause**: Lower toward the upper chest, then pause. (1.93 s) |
+| `incline-push-up` | 1.1 to 2.7 | **Stay aligned**: Lower in one piece. (1.2 s)<br>**Pause**: Hold. (0.4 s) | **Stay aligned** and **Pause**: Lower in one piece, then hold. (1.6 s) |
+| `individual-finger-lifts` | 0.88 to 2 | **Lower**: Lower index finger. (0.88 s)<br>**Rest**: Rest. (0.25 s) | **Lower** and **Rest**: Lower index finger. Rest. (1.12 s) |
+|  | 2.88 to 4 | **Lower**: Lower middle finger. (0.88 s)<br>**Rest**: Rest. (0.25 s) | **Lower** and **Rest**: Lower middle finger. Rest. (1.12 s) |
+|  | 4.88 to 6 | **Lower**: Lower ring finger. (0.88 s)<br>**Rest**: Rest. (0.25 s) | **Lower** and **Rest**: Lower ring finger. Rest. (1.12 s) |
+|  | 6.88 to 8 | **Lower**: Lower little finger. (0.88 s)<br>**Rest**: Rest. (0.25 s) | **Lower** and **Rest**: Lower little finger. Rest. (1.12 s) |
+| `lateral-step-down` | 0 to 2.38 | **Lower**: Bend your left knee. Lower your right heel. (2 s)<br>**Heel tap**: Touch. (0.38 s) | **Lower** and **Heel tap**: Bend your left knee. Tap your right heel. (2.38 s) |
+| `loaded-eccentric-step-down` | 0 to 4.1 | **Lower slowly**: Bend your left knee. Lower your right heel beside the step. (3.7 s)<br>**Pause**: Balance. (0.4 s) | **Lower slowly** and **Pause**: Bend your left knee. Lower your right heel beside the step, then balance. (4.1 s) |
+| `overhead-press` | 0.8 to 2 | **Reach**: Straighten both elbows. (0.8 s)<br>**Lockout**: Hold. (0.4 s) | **Reach** and **Lockout**: Straighten both elbows. Hold. (1.2 s) |
+| `pike-push-up` | 0 to 2.33 | **Lower**: Bend your elbows. Move forward and down. (1.92 s)<br>**Hover**: Pause. (0.41 s) | **Lower** and **Hover**: Bend your elbows. Move forward and down, then pause. (2.33 s) |
+|  | 2.33 to 4.25 | **Press**: Push back up through both palms. (1.5 s)<br>**Pike**: Hold. (0.42 s) | **Press** and **Pike**: Push back up through both palms. Hold. (1.92 s) |
+| `split-squat` | 0 to 2.4 | **Hinge**: Hips back. Keep the front shin upright. (1.95 s)<br>**Pause**: Balance. (0.45 s) | **Hinge** and **Pause**: Hips back. Keep the front shin upright, then balance. (2.4 s) |
+| `wall-push-up` | 0 to 2.3 | **Lean in**: Bend your elbows to lean in. (1.9 s)<br>**Hold**: Pause. (0.4 s) | **Lean in** and **Hold**: Bend your elbows to lean in, then pause. (2.3 s) |
+
+In six loops the final key repeats the opening cue, so it changed with it: `bodyweight-squat`, `lateral-step-down`, `loaded-eccentric-step-down`, `pike-push-up`, `split-squat` and `wall-push-up`.
+
+`lateral-step-down` now says "Tap your right heel" where it said "Lower your right heel" and then "Touch." The longer form does not fit the 2.375 s.
+
+Today's hinge clips, such as `kickstand-hip-hinge`, keep a separate "Pause here." because their pauses last half a second or more. A longer pause would allow the same in these 16 clips, but that changes key times.
+
+### Still under half a second
+
+None of these can be made longer with text alone.
+
+| Clips | Cues | Why they stay |
+| --- | ---: | --- |
+| `turkish-get-up` | 9 | The opening "Steady." and the eight "Pause." or "Balance." cues on the named positions last 0.33 to 0.38 s. A [test](../../scripts/tests/test_cue_timing_floor_transitions.py) keeps each position's text the same on the way up and the way down, so it cannot share the cue of two different movements. Longer pauses would fix it. |
+| `dumbbell-front-rack-carry`, `farmers-walk`, `mixed-overhead-and-suitcase-carry`, `single-arm-overhead-walk`, `suitcase-carry`, `kettlebell-windmill`, `kettlebell-windmill-to-block`, `kettlebell-get-up-to-elbow`, `boxing-lead-foot-pivot`, `boxing-step-and-drag` | 10 | Opening position of a one-shot clip: Brace, Grip, Reach, Steady or Guard. It shows while the clip waits at its start and for about a third of a second after Play. |
+| `boxing-jab`, `boxing-rear-cross`, `pilates-single-straight-leg-stretch` | 6 | The same text ends the loop and starts it, so it stays up for 0.5 to 0.76 s across the restart. Only the first pass is short. |
+| `standing-hamstring-sweep` | 1 | "Steady." opens each loop for 0.33 s. Sharing the cue before it would put "Lower both arms" on the opening position. |
+| `boxing-jab` | 2 | "Straight out." and "Straight back." for 0.44 s each. The [rendered playback check](short-cue-playback.md) recommends keeping them apart until a first-time viewer has tried them. |
+
+### Verification at 652
+
+- **Poses.** The 16 clips were compiled with Blender from the sources before and after the edits. All 16 files match byte for byte. The two manifests differ only in the `cue` of 112 phases. A script confirmed that nothing but `cue` differs in the 16 source files.
+- **Playback.** Headless Chromium played 24 clips in the viewer with drawing on and compared the label and cue on screen with the source: these 16 and the eight thigh cuff clips from [#366](https://github.com/dixmcmillan/anatomy-rig/pull/366). Each got one full pass at 1x (3,035 frames), both paused ends, every key and midpoint forward and in reverse plus 0.02 s either side of each text change (1,812 positions), the phase arrows forward and back (119 steps each way) and two laps of every phase loop (121 loops, 6,248 frames). All 24 pass. Stills of each pause show the shared cue under a still figure.
+- **One viewer quirk, not from these edits.** In 11 of the 6,248 loop frames, across 8 clips, the last frame of a lap showed the next phase's text. The clock had landed within 0.1 ms of the loop end, where the phase lookup already names the next phase and the loop has not yet wrapped. Slow rendering made every step exactly 0.05 s, which makes that landing likely here and rare at a normal frame rate.
+- **Limits.** Playback used software rendering and took 3 to 12 times as long as the clip. It shows which text appears and when. It cannot say whether a person can read it in time.
