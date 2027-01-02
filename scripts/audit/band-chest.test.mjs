@@ -53,31 +53,40 @@ test("band-pull-apart keeps the band in front of the chest and finishes against 
   assert.ok(closest < 10, `the band stops ${closest.toFixed(1)} mm short of the chest`);
 });
 
-// The pull finishes with a small outward turn of each upper arm about its own length,
-// then the hands hold still before they come back in.
-test("band-pull-apart finishes with a small outward turn and the hands stay where they were", async t => {
+// The arms turn out from the moment the hands separate, not only at full width, and the
+// shoulders stay low. Before, each fist rolled 18° thumb-forward on the way out and turned
+// back at the end, while the shoulder joints rose 5 mm toward the neck.
+test("band-pull-apart turns the arms out from the start of the pull and keeps the shoulders low", async t => {
   const entry = JSON.parse(readFileSync("dist/motions/manifest.json")).motions.find(m => m.id === "band-pull-apart");
   const clip = await loadClip(entry);
   const at = name => clip.scene.getObjectByName(name).getWorldPosition(new Vector3());
-  const start = entry.phases.find(p => p.label === "Turn out").t, end = entry.phases.find(p => p.t > start && p.label === "Return").t;
-  function pose(time) {
+  const end = entry.phases.find(p => p.label === "Return").t;
+  const rows = [];
+  for (const [time] of timeline(entry)) {
+    if (time > end) break;
     clip.action.time = time;
     clip.mixer.update(0);
     clip.scene.updateMatrixWorld(true);
-    return ["L", "R"].map(side => {
-      const shoulder = at("upper_arm_" + side), elbow = at("forearm_" + side), hand = at("hand_" + side);
-      const axis = elbow.clone().sub(shoulder).normalize(), forearm = hand.clone().sub(elbow);
-      // The bent forearm points away from the upper arm's line, so it shows the turn.
-      return { axis, hand, across: forearm.addScaledVector(axis, -forearm.dot(axis)).normalize() };
-    });
+    rows.push({ time, span: at("hand_L").distanceTo(at("hand_R")), sides: ["L", "R"].map(side => {
+      // The line across the knuckles from the little finger to the index finger points up in a thumbs-up fist.
+      const knuckles = at("index_01_" + side).sub(at("pinky_01_" + side));
+      return { back: Math.atan2(-knuckles.z, knuckles.y)*180/Math.PI, drop: 1000*(at("neck_lower").y - at("upper_arm_" + side).y) };
+    }) });
   }
-  const before = pose(start), after = pose(end);
+  const first = rows[0], last = rows.at(-1), halfway = rows.find(r => r.span >= (first.span + last.span)/2);
   for (const [i, side] of ["left", "right"].entries()) {
-    const turn = Math.atan2(before[i].across.clone().cross(after[i].across).dot(before[i].axis), before[i].across.dot(after[i].across))*180/Math.PI;
-    // The forearm points forward, and turning out lifts it: clockwise about the left arm's line, counterclockwise about the right.
-    const outward = i ? turn : -turn, moved = 1000*before[i].hand.distanceTo(after[i].hand);
-    t.diagnostic(side + " arm turns out " + outward.toFixed(1) + "°, wrist moves " + moved.toFixed(1) + " mm");
-    assert.ok(outward > 10 && outward < 30, side + " arm turns " + outward.toFixed(1) + "°");
-    assert.ok(moved < 15, side + " wrist moves " + moved.toFixed(1) + " mm during the turn");
+    const turn = last.sides[i].back - first.sides[i].back, early = halfway.sides[i].back - first.sides[i].back;
+    const lower = last.sides[i].drop - first.sides[i].drop;
+    t.diagnostic(side + " fist turns out " + turn.toFixed(1) + "°, " + early.toFixed(1) + "° of it by the time the hands are halfway apart. " +
+      "The shoulder ends " + lower.toFixed(1) + " mm lower against the neck than it starts.");
+    assert.ok(turn > 5 && turn < 20, side + " fist turns " + turn.toFixed(1) + "°");
+    assert.ok(early > 0.4*turn, side + " fist has turned " + early.toFixed(1) + "° of " + turn.toFixed(1) + "° halfway out");
+    assert.ok(lower > 4, side + " shoulder ends " + lower.toFixed(1) + " mm lower");
+    for (const [j, row] of rows.entries()) {
+      if (!j) continue;
+      const was = rows[j - 1].sides[i], now = row.sides[i];
+      assert.ok(now.back > was.back - 0.2, side + " fist turns back in at " + row.time.toFixed(3) + " s");
+      assert.ok(now.drop > first.sides[i].drop - 0.5, side + " shoulder rises at " + row.time.toFixed(3) + " s");
+    }
   }
 });

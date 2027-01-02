@@ -12,50 +12,76 @@ const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
 const stand = motions.find(m => m.id === "seated-pick-up-to-stand");
 const position = obj => obj.getWorldPosition(new Vector3());
 
-test("crawl keeps the opposite palm and knee planted as they carry the trunk forward and back", async t => {
+// Each diagonal takes 130 frames: a step forward onto the floor, a step back past the start onto
+// the floor, then a return. The other hand and knee stay planted and carry the trunk.
+test("crawl plants the stepping hand and knee ahead of and behind the start while the other pair stays down", async t => {
   const crawl = motions.find(m => m.id === "crawl-in-place");
-  const anchors = {}, palms = {}, home = {}, reach = {};
-  const forward = name => (reach[name] - home[name])*1000;
-  await measureSupports(crawl, [], (t, { groups, vertices }, scene) => {
-    // The trunk travels over the planted pair. The free hand and knee go with it, ahead of their places.
-    const free = t < 1.6 ? ["hand_R", "shin_L"] : ["hand_L", "shin_R"];
-    for (const name of ["pelvis", "head", ...free]) {
+  const half = crawl.duration_s/2, f = n => n/crawl.fps, near = (a, b) => Math.abs(a - b) < 1e-6;
+  const anchors = {}, palms = {}, home = {}, most = {}, least = {}, held = {};
+  const down = (side, at) => {
+    palms[side] ??= ({ vertices }) => vertices.filter(v => /^(hand|palm)/.test(v.bone) && v.bone.endsWith(side));
+    return skin => {
+      assert.ok(palms[side](skin).filter(v => Math.abs(v.p.y) < 0.005).length >= 3, at);
+      assert.ok(skin.groups["hand_" + side].low > -0.002, "hand through floor " + at);
+    };
+  };
+  await measureSupports(crawl, [], (t, skin, scene) => {
+    const { groups } = skin, second = t > half + 1e-6, local = second ? t - half : t;
+    // The trunk travels ahead of the start and then as far behind it.
+    for (const name of ["pelvis", "head"]) {
       const { z } = position(scene.getObjectByName(name));
       home[name] ??= z;
-      reach[name] = Math.max(reach[name] ?? z, z);
-      if ([0, 1.6, 3.2].includes(t)) assert.ok(Math.abs(z - home[name]) < 0.001, name + " back in place at " + t);
+      most[name] = Math.max(most[name] ?? z, z);
+      least[name] = Math.min(least[name] ?? z, z);
+      if ([0, half, crawl.duration_s].some(x => near(t, x))) assert.ok(Math.abs(z - home[name]) < 0.001, name + " back in place at " + t);
     }
-    for (const [hand, knee, peak] of [["L", "R", 0.8], ["R", "L", 2.4]]) {
+    for (const [hand, knee] of [["L", "R"], ["R", "L"]]) {
       // Include both pairs at each handoff and on both sides of the seam.
-      if (t > 0 && t < 1.6 && hand === "R") continue;
-      if (t > 1.6 && t < crawl.duration_s && hand === "L") continue;
-      const at = hand + " palm and " + knee + " knee at " + t;
-      palms[hand] ??= vertices.filter(v => /^(hand|palm)/.test(v.bone) && v.bone.endsWith(hand));
-      assert.ok(palms[hand].filter(v => Math.abs(v.p.y) < 0.005).length >= 3, at);
-      assert.ok(groups["hand_" + hand].low > -0.002, "hand through floor " + at);
+      const planted = hand === "L" ? t <= half + 1e-6 || near(t, crawl.duration_s) : t >= half - 1e-6 || t === 0;
+      const at = hand + " palm and " + knee + " knee at " + t.toFixed(3);
       const shin = groups["shin_" + knee];
-      assert.ok(Math.abs(shin.low) < 0.003, at);
-      for (const name of ["hand_" + hand, "shin_" + knee]) {
-        const joint = position(scene.getObjectByName(name));
-        anchors[name] ??= joint;
-        assert.ok(joint.distanceTo(anchors[name]) < 0.003, "drift " + at);
+      for (const name of ["hand_" + hand, "shin_" + knee]) home[name] ??= position(scene.getObjectByName(name));
+      if (planted) {
+        down(hand, at)(skin);
+        assert.ok(Math.abs(shin.low) < 0.003, at);
+        for (const name of ["hand_" + hand, "shin_" + knee]) {
+          const joint = position(scene.getObjectByName(name));
+          anchors[name] ??= joint;
+          assert.ok(joint.distanceTo(anchors[name]) < 0.003, "drift " + at);
+        }
+        assert.ok(shin.bottom.p.distanceTo(anchors["shin_" + knee]) < 0.05, "contact near knee " + at);
+        continue;
       }
-      assert.ok(shin.bottom.p.distanceTo(anchors["shin_" + knee]) < 0.05, "contact near knee " + at);
-      // The other foot must not take over as the opposite diagonal lifts.
-      if (Math.abs(t - peak) <= 0.4) {
-        for (const part of ["hand_" + knee, "shin_" + hand, "foot_" + hand])
-          assert.ok(groups[part].low > 0.015, part + " clearance at " + t);
+      // This pair is stepping. It holds the floor ahead of the start, then behind it.
+      for (const [name, from, to, sign] of [["forward", f(28), f(40), 1], ["back", f(80), f(92), -1]]) {
+        if (local < from - 1e-6 || local > to + 1e-6) continue;
+        down(hand, "stepping " + at)(skin);
+        assert.ok(Math.abs(shin.low) < 0.003, "stepping " + at);
+        for (const part of ["hand_" + hand, "shin_" + knee]) {
+          const joint = position(scene.getObjectByName(part)), key = part + name;
+          held[key] ??= joint;
+          assert.ok(joint.distanceTo(held[key]) < 0.001, part + " moves while planted " + name + " at " + t.toFixed(3));
+          const step = sign*(joint.z - home[part].z);
+          assert.ok(step > 0.19 && step < 0.21, part + " steps " + (step*1000).toFixed(1) + " mm " + name);
+        }
+      }
+      // Between the plants it clears the floor, so the planted pair carries the weight.
+      for (const [mid, clear] of [[f(14), 0.02], [f(60), 0.012], [f(106), 0.012]]) {
+        if (Math.abs(local - mid) > 0.1 + 1e-6) continue;
+        assert.ok(groups["hand_" + hand].low > 0.015, "hand_" + hand + " clearance at " + t.toFixed(3));
+        assert.ok(shin.low > clear, "shin_" + knee + " clearance at " + t.toFixed(3));
+        assert.ok(groups["foot_" + knee].low > 0.015, "foot_" + knee + " clearance at " + t.toFixed(3));
       }
     }
   });
-  t.diagnostic("forward, mm: pelvis " + forward("pelvis").toFixed(1) + ", head " + forward("head").toFixed(1) +
-    ", hands " + forward("hand_L").toFixed(1) + " and " + forward("hand_R").toFixed(1) +
-    ", knees " + forward("shin_L").toFixed(1) + " and " + forward("shin_R").toFixed(1));
-  for (const name of ["pelvis", "head"]) assert.ok(forward(name) > 90 && forward(name) < 110, name + " travels " + forward(name));
-  for (const side of ["L", "R"]) {
-    assert.ok(forward("hand_" + side) > 240, side + " hand reaches " + forward("hand_" + side));
-    assert.ok(forward("shin_" + side) > 290, side + " knee comes " + forward("shin_" + side));
+  const ahead = name => (most[name] - home[name])*1000, behind = name => (home[name] - least[name])*1000;
+  t.diagnostic("trunk travel, mm: pelvis " + ahead("pelvis").toFixed(1) + " ahead and " + behind("pelvis").toFixed(1) +
+    " behind, head " + ahead("head").toFixed(1) + " ahead and " + behind("head").toFixed(1) + " behind");
+  for (const name of ["pelvis", "head"]) {
+    assert.ok(ahead(name) > 90 && ahead(name) < 110, name + " travels " + ahead(name) + " ahead");
+    assert.ok(behind(name) > 90 && behind(name) < 110, name + " travels " + behind(name) + " behind");
   }
+  assert.equal(Object.keys(held).length, 8, "both pairs planted ahead and behind");
 });
 
 test("both seated hinges stay on the pad and both feet stay down through the stand", async () => {
