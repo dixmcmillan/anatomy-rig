@@ -2,7 +2,7 @@
 
 **Two clips showed a different exercise from the one their names describe. Both are re-authored.** `stability-ball-hover-squat` is now a squat against a ball on a wall. `lunge-lateral-hip-distraction` is now a kneeling lunge in which the hand guides the banded knee in and out.
 
-One part is not done: [the ball does not travel down the wall](#the-ball-does-not-travel). That needs a schema and viewer change.
+The squat's ball was fixed in place at first. It now [rolls down the wall and back up](#the-ball-rolls). The squat sizes in the first table are from the fixed ball, and the later section gives the current ones.
 
 Sizes are in mm over every key, frame and half frame unless a time is given.
 
@@ -28,13 +28,46 @@ Before, the ball sat on the floor behind the heels and the hips hovered above it
 
 The hips also move up to 30 toward the wall and back on the way down, because the ball passes over the curve of the low back.
 
-### The ball does not travel
+### The ball rolls
 
-A real ball rolls between the wall and the back, so its centre comes down the wall half as far as the hips do. That is about 137 here. A `stability_ball` apparatus is fixed in place. Only a `foam_roller` has `travel`, and that runs along the floor.
+![Before and after from the right side, an oblique view and close on the ball, at the start, half way down and in the hold](stability-ball-hover-squat-rolling-before-after.jpg)
 
-So the ball stays where it starts and the back slides down it. The contact climbs 315 up the back where rolling would give about 137. The start is right and the ball ends about 137 too high on the back, behind the lower shoulder blades. Its stripes do not turn.
+At first the ball was fixed, because only a `foam_roller` could `travel`. The back slid down a still ball, which ended behind the lower shoulder blades, about 137 too high. The maintainer picked a ball that rolls.
 
-Showing the roll needs `travel` to accept a `stability_ball` and to run up and down, in the schema, the validator and the viewer. The pose would then need one more fit, because the ball would meet a lower part of the back at the bottom.
+**What a real ball does.** The wall holds the back of the ball still and the back carries the front of it down. So the centre comes down half as far as the back does, and the ball turns as it goes. The trunk keeps its angle in this clip, so the back comes down as far as the hips.
+
+**What the clip does now.** A `stability_ball` takes the same `travel` keys as a roller, and `"travel_axis": "up"` runs them up and down the wall behind it. The ball has one travel key for every pose key. Each is half the hip drop at that key, to the nearest 0.1.
+
+| | Fixed ball | Rolling ball |
+| --- | ---: | ---: |
+| Hips lower | 275 | 289 |
+| Ball centre comes down | 0 | 144.5 |
+| Ball centre above the hip joints, start to bottom | 54 to 329 | 54 to 199 |
+| Ball turns | 0° | 30° |
+| Back to the ball | 4 to 9 pressed in | 8 to 9 pressed in |
+| Ball to the wall | touching | touching |
+| Ball travel against half the hip drop | 137 apart at the bottom | 0.3 apart at most |
+| Nearest arm, head or leg to the ball | upper arm 116 | thigh 141 |
+| Knee bend at the bottom | 90° | 90° |
+| Shins forward of upright at the bottom | 14° | 12° |
+| Hip bend at the bottom | 74° | 76° |
+| Ankles ahead of the hips, start and bottom | 319, 326 | 319, 347 |
+| Hold | 2 s | 2 s |
+
+- **The pose is the one that was approved.** The start is unchanged. The knees follow the same path to 90° and the hold is the same 2 s. The ankle and hip angles of the other keys moved by up to 2.5° to keep the back on the ball where it now sits, because the ball meets a lower part of the back.
+- **The hips sit 21 closer to the wall at the bottom.** They move 32 toward the wall by 1.7 s and finish 28 closer than they started. With the fixed ball they moved 30 and came most of the way back.
+- **The ball visibly turns.** It has no logo or valve, but its eleven seam rings tip 30° with it. The close row of the picture shows them level at the start and tipped in the hold.
+- **The ball does not slip on the wall.** Its turn is its travel divided by its radius at every sample. Against the back it is within 0.6 of rolling without slipping.
+
+![One loop played at normal speed in a 1366 by 768 desktop window, paused for each still](stability-ball-hover-squat-rolling-desktop.jpg)
+
+![One loop played at normal speed in a 390 by 844 phone window, paused for each still](stability-ball-hover-squat-rolling-phone.jpg)
+
+Both sheets are the viewer app in headless Chromium with software rendering. The clip was played at 1× from the right side and paused for each still, so each label is the viewer's own clock. A second, uninterrupted loop drew 126 frames on the desktop size and 134 on the phone size, and the clip clock never advanced more than 0.05 s between two frames. Software rendering ran slower than real time (24 s and 17 s for the 6 s loop), so this shows the order and the framing of what is drawn. It does not show how smooth it looks on a real device.
+
+**What this does not model.** The ball stays a rigid sphere, so it does not squash where the back presses 8 to 9 into it. The nearest skin to the ball jumps from the low back to the ribs late in the lowering, because the ball spans the hollow of the low back. The half-as-far rule assumes the back is upright where it touches the ball.
+
+To look for yourself, open the viewer at `?motion=stability-ball-hover-squat&t=0&view=side_right`, `?motion=stability-ball-hover-squat&t=1&view=side_right`, `?motion=stability-ball-hover-squat&t=3&view=side_right` and `?motion=stability-ball-hover-squat&t=3&view=three_quarter`.
 
 ## lunge-lateral-hip-distraction
 
@@ -85,7 +118,7 @@ A pinned foot keeps the knee over it, so the left foot is posed and not pinned. 
 - `make validate` passes with no cue warnings on either clip.
 - The main scan (`node scripts/audit/run.mjs` with both IDs) raises no flags.
 - `node scripts/audit/arm-depth.mjs --distal-trunk` reads 0 for the squat and 4 for the lunge, where the upper arm meets the ribs.
-- [`balls-domes-straps.test.mjs`](../../../scripts/audit/balls-domes-straps.test.mjs) now checks the back on the ball, the ball on the wall and both feet. [`half-kneeling-stretches.test.mjs`](../../../scripts/audit/half-kneeling-stretches.test.mjs) checks the lead foot and the knee's travel. `kneeling-feet.test.mjs` covers the rear shin and foot.
+- [`balls-domes-straps.test.mjs`](../../../scripts/audit/balls-domes-straps.test.mjs) now checks the back on the ball, the ball on the wall and both feet. Since the ball rolls, it reads where the viewer draws the ball at every key, frame and half frame, and also checks that the ball comes down half as far as the hips and turns without slipping on the wall. [`half-kneeling-stretches.test.mjs`](../../../scripts/audit/half-kneeling-stretches.test.mjs) checks the lead foot and the knee's travel. `kneeling-feet.test.mjs` covers the rear shin and foot.
 - Each clip was played once at normal speed in the viewer and read frame by frame.
 - Not run: a rebuild of the whole library. Only these two clips and the other clips in the ball tests were compiled, so the audit tests for the rest of the library did not run here.
 
@@ -97,5 +130,5 @@ A pinned foot keeps the knee over it, so the left foot is posed and not pinned. 
 
 1. **Lunge position and movement.** Applied: kneeling, knee in and out. The other options are the forward rock, which repeats the half-kneeling clip, or the old standing lunge with a fuller stance and depth.
 2. **Lunge library position.** Its entry in the catalog moves from Standing to Half kneeling.
-3. **Squat ball.** Applied: a fixed ball that is right at the start. The other options are to place it right for the hold, 137 lower, or to wait for a ball that travels.
+3. **Squat ball.** First applied: a fixed ball that is right at the start. Picked since: a ball that travels, [now built](#the-ball-rolls).
 4. **Squat depth and hold.** Applied: knees to 90° and a 2 s hold.
