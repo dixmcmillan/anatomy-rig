@@ -1,6 +1,6 @@
 # Fourth pass: three picks about where the body rests
 
-**Only the first section is applied.** The Bulgarian split squat pick was made and is [in the shipped clips](../equipment-balance/picks/README.md). The other two sections are still open and their clips are unchanged. Each section shows the current clip beside two options, because the fix changes stance or where a limb rests, and that is a coaching choice. Pick one per section, or say "leave it".
+**All three picks are made and applied.** The Bulgarian split squat is [in the shipped clips](../equipment-balance/picks/README.md). The long sitting hands and the shin rotation hand are in [the applied picks](../pose-picks/README.md). Each section shows the clip as it was beside two options, because the fix changes stance or where a limb rests, and that is a coaching choice.
 
 These came out of rebuilding the [library audit](../library-coverage.md) findings against today's 652 clips. The mechanical faults from the same pass (kneeling feet that stopped short of the floor, feet and hands that slid before lifting) are fixed in their own pull requests.
 
@@ -39,6 +39,8 @@ This pick is already open as [pick 2 of the balance scan with equipment](../equi
 
 ## long-sitting-block-hover
 
+**Picked: A, fingertips on the floor.** It is [applied](../pose-picks/README.md#long-sitting-block-hover). The rest of this section is the record of the choice.
+
 The figure sits tall with both legs straight and carries the right leg over a low block. Both arms reach back and out with the hands in the air, 56 to 59 above the floor, for the whole clip. The text does not say where the hands go.
 
 ![Current clip and two options at four moments](long-sitting-block-hover.jpg)
@@ -58,6 +60,8 @@ The figure sits tall with both legs straight and carries the right leg over a lo
 Candidates: [`long-sitting-block-hover-fingertips-down.json`](candidates/long-sitting-block-hover-fingertips-down.json), [`long-sitting-block-hover-hands-on-thighs.json`](candidates/long-sitting-block-hover-hands-on-thighs.json).
 
 ## tibial-external-rotation-pails-rails
+
+**Picked: B, hand on the left thigh.** It is [applied to both clips](../pose-picks/README.md#tibial-external-rotation-pails-rails-and-tibial-internal-rotation-pails-rails), with the arm fitted again because the candidate's fingers sank into the thigh. The rest of this section is the record of the choice.
 
 The right hand guides the right shin. The left arm has no job, and its hand stops 35 above the floor beside the left thigh. `tibial-internal-rotation-pails-rails` holds the same pose with the same gap, so one pick covers both.
 

@@ -1,6 +1,6 @@
 # Fifth pass: one pick about how the legs sit
 
-**Nothing here is applied.** The shipped clip is unchanged. Resting the feet means re-posing both legs, and that changes how the exercise looks, so it is a coaching choice. Pick A, B or C, or say "leave it".
+**Since applied: A.** It is written up in [the applied picks](../pose-picks/README.md). The rest of this page is as it was offered, when nothing was applied and the shipped clip was unchanged. Resting the feet means re-posing both legs, and that changes how the exercise looks, so it is a coaching choice. Pick A, B or C, or say "leave it".
 
 This came out of the [library audit](../library-coverage.md). The faults from the same pass that could be fixed without changing a pose (heels that floated when lying down, feet and hands that slid before they lifted) are fixed in their own pull request.
 
@@ -11,6 +11,8 @@ This came out of the [library audit](../library-coverage.md). The faults from th
 The three candidate files are in [`candidates/`](candidates/). They are tagged `prototype`, are not in `motions/`, and are not built or shipped. Each is the shipped clip with only the listed angles changed. Phases, cues, times and the arm movement are the same. Sizes are in mm, read at every key, frame and half frame. Left and right are the figure's.
 
 ## seated-shoulder-extension-pails-rails
+
+**Since applied: A, crossed with the feet down.** See [the applied picks](../pose-picks/README.md#seated-shoulder-extension-pails-rails). This section is as it was offered.
 
 The figure sits cross-legged on the floor with both hands on a low bench behind it, presses down, then lifts the arms. Only the seat is pinned to the floor. The thighs point 24° and 27° up from level, which carries both shins and both feet clear of the floor. Nothing about the exercise needs the feet up, and the legs never move.
 
