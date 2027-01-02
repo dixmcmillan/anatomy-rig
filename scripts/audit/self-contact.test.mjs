@@ -326,6 +326,26 @@ for (const side of ["internal", "external"]) {
   });
 }
 
+// The free left hand hung 35 mm above the floor beside the thigh.
+for (const side of ["internal", "external"]) {
+  const id = `tibial-${side}-rotation-pails-rails`;
+  test(id + " rests the free left hand on the left thigh", async () => {
+    const { groups, points, frames } = await clip(id);
+    const heel = points(/^hand_L$/), fingers = points(/^(middle|ring)_03_L$/);
+    // The thigh's skin is split between the seat and the knee groups.
+    const thigh = [groups.sit_bones, groups.shin_L];
+    const against = part => Math.min(...thigh.map(target => gap(part, target)));
+    for (const t of frames()) {
+      for (const [name, part] of Object.entries({ heel, fingers })) {
+        const d = against(part);
+        assert.ok(Math.abs(d) < 3, `${name} of the hand ${d} mm from the thigh at ${t} s`);
+      }
+      const deepest = against(groups.hand_L.points);
+      assert.ok(deepest > -2, `hand ${-deepest} mm inside the thigh at ${t} s`);
+    }
+  });
+}
+
 test("the supine sciatic glide keeps the left heel down while the right knee moves", async () => {
   const { groups, points, frames } = await clip("supine-sciatic-knee-glide");
   const heel = points(/^hindfoot_L$/);
