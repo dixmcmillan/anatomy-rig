@@ -8,6 +8,7 @@ const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
 const { indexMovement, isHeldEffort, isPrototype, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
+const { featuresFor } = await vite.ssrLoadModule("/src/features.ts");
 const { readShare, shareUrl } = await vite.ssrLoadModule("/src/share.ts");
 const { catalog } = await vite.ssrLoadModule("/src/catalog.ts");
 const { reviewBatches, nextPending } = await vite.ssrLoadModule("/src/review-batches.ts");
@@ -17,7 +18,7 @@ await vite.close();
 
 const dir = new URL("../../motions/", import.meta.url);
 const entries = readdirSync(dir).filter(file => file.endsWith(".json")).sort()
-  .map(file => JSON.parse(readFileSync(new URL(file, dir)))).filter(m => !isPrototype(m)).map(m => indexMovement(m));
+  .map(file => JSON.parse(readFileSync(new URL(file, dir)))).filter(m => !isPrototype(m)).map(m => indexMovement(m, { features: featuresFor(m) }));
 const find = (...args) => search(entries, ...args);
 const ids = result => result.results.map(row => row.entry.motion.id);
 
@@ -58,7 +59,8 @@ test("movement options distinguish supported builds, teaching text and the share
     assert.ok(guided.includes(id), id);
   }
   assert.deepEqual(ids(find("", { feature: "learn" })), entries.filter(e => e.motion.teaching).map(e => e.motion.id));
-  const draft = indexMovement({ id: "custom", name: "Custom", teaching: { status: "draft" } }, { customDraft: true });
+  const custom = { id: "custom", name: "Custom", teaching: { status: "draft" } };
+  const draft = indexMovement(custom, { features: featuresFor(custom, true) });
   assert.deepEqual(draft.features, ["anatomy"]);
 });
 

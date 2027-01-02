@@ -153,6 +153,7 @@ assets and npm packages. Studio hides the review controls.
 
 - **Three.js / Browser / WebView Library (`anatomy-rig-viewer`)**: [`viewer/src/index.ts`](viewer/src/index.ts) exports `MovementViewer`, `mountMovementViewer`, `attachPostMessageBridge`, and `RigSolver` (built to `viewer/dist-lib/index.js` + `index.d.ts` via `make viewer-lib`, with `three` as a peer dependency). Supports the Style A2 light theme preset (`theme: "style-a2"` / `"light"`) alongside the default dark studio preset, safe frame snapshots (`captureSnapshot()` / `captureSnapshotDataUrl()` even with `preserveDrawingBuffer: false`), and explicit `allowedOrigins` filtering on `attachPostMessageBridge`.
 - **Three-Free SSR Registry (`anatomy-rig-viewer/registry`)**: [`viewer/src/registry.ts`](viewer/src/registry.ts) exports pure manifest types, schema validators, theme palettes, and asset URL helpers with zero `three` or browser globals for server-side rendering and route validation.
+- **Movement finder and clip picker**: `createMovementFinder` in `anatomy-rig-viewer/registry` ranks the best clips for an exercise name and combines search with filters that carry counts. `mountMovementPicker` in `anatomy-rig-viewer` is the picker a host embeds. See [the finder guide](docs/movement-finder.md).
 - **Fable 4**: [`integrations/fable/README.md`](integrations/fable/README.md) (`AnatomyRigViewer.fs` bindings).
 - **Godot 4**: [`integrations/godot/README.md`](integrations/godot/README.md) (`GLTFDocument` loader + lossless `muscle_highlight.gdshader`).
 

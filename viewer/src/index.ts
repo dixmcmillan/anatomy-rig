@@ -34,7 +34,10 @@ export {
   MOTION_PROPS,
   MOTION_SLUG_PATTERN,
   VIEWER_THEME_PALETTES,
+  FINDER_FACETS,
+  FINDER_FACET_LABELS,
   createMotionRegistry,
+  createMovementFinder,
   fetchMotionManifest,
   isCameraPreset,
   isMotionSlug,
@@ -43,8 +46,20 @@ export {
   resolveAssetUrl,
   resolveViewerThemePalette,
   validateMotionManifest,
+  type FinderConfidence,
+  type FinderFacet,
+  type FinderFacetKey,
+  type FinderFacetOption,
+  type FinderFilters,
+  type FinderMatch,
+  type FinderRequest,
+  type FinderResult,
+  type FinderSearch,
+  type FinderSuggestion,
+  type FinderSummary,
   type GazeKey,
   type ManifestValidationResult,
+  type MovementFinder,
   type MotionRegistry,
   type MotionTeaching,
   type RollerTravelKey,
@@ -62,6 +77,16 @@ export {
   type ViewerCommand,
   type ViewerEvent,
 } from "./embed.js";
+
+export {
+  MOVEMENT_PICKER_CLOSE_EVENT,
+  MOVEMENT_PICKER_EVENT,
+  MOVEMENT_PICKER_SPEEDS,
+  mountMovementPicker,
+  type MountedMovementPicker,
+  type MovementPickerChoice,
+  type MovementPickerOptions,
+} from "./picker.js";
 
 export {
   RigSolver,

@@ -3,7 +3,7 @@ import type { MotionDocument } from "./solver";
 import { catalog } from "./catalog";
 import { methodsFor, trainingMethods } from "./methods";
 import { relationships, type Relation } from "./relationships";
-import { featuresFor, type Feature } from "./features";
+import type { Feature } from "./features";
 
 export const CATEGORY_LABELS: Record<MotionCategory, string> = {
   strength: "Strength",
@@ -119,7 +119,9 @@ const focusAreas: Record<string, string> = {
 export const isPrototype = ({ tags }: Movement) => tags?.includes("prototype") ?? false;
 
 // Use whole-exercise targets, never an incidental highlight from a setup phase.
-export function indexMovement<T extends Movement>(motion: T, { customDraft = false } = {}) {
+// The caller supplies `features` (see `featuresFor`), which keeps this module free of Three.js
+// so the shared finder in the registry entry point can use the same index and search.
+export function indexMovement<T extends Movement>(motion: T, { features = [] as Feature[] } = {}) {
   const { id, name, category = "mobility", tags = [], equipment = ["bodyweight"], focus = [] } = motion;
   const [area, position, pattern, goal, technique] = Object.hasOwn(catalog, id) ? catalog[id] : [];
   const areas = new Set([area, ...focus.map(f => focusAreas[f])].filter(Boolean));
@@ -136,7 +138,7 @@ export function indexMovement<T extends Movement>(motion: T, { customDraft = fal
   const title = normalize(name);
   return {
     motion, title, slug: normalize(id), category, equipment, areas,
-    features: featuresFor(motion, customDraft),
+    features,
     // Some ball and band setups draw a wall or anchor pole without listing it as equipment.
     gear: new Set([...equipment, ...(motion.apparatus ?? []).map(a => a.kind).filter(k => k === "wall" || k === "pole")]),
     goals, position, pattern, technique, methods,
@@ -198,7 +200,7 @@ const refinements: Record<string, Choice[]> = {
   balance: [["One leg", "single leg balance"], ["Narrow stance", "stance balance"]],
 };
 
-function simplify(text: string) {
+export function simplify(text: string) {
   return text
     // Match the numbered tags before dropping "I" as filler or matching "II" inside "III".
     .replace(/\bwarrior (i|one)\b/g, "warrior 1")
