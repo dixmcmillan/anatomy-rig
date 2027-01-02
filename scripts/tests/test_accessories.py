@@ -1,7 +1,8 @@
 import json
 import unittest
 
-from scripts.validate import RIG_SCHEMA_PATH, validate_motion_data
+from scripts.manifest_utils import build_runtime_manifest_entry
+from scripts.validate import MOTIONS_DIR, RIG_SCHEMA_PATH, validate_motion_data
 
 
 class AccessoryTests(unittest.TestCase):
@@ -28,3 +29,14 @@ class AccessoryTests(unittest.TestCase):
             self.assertIn("requires a pole", str(validate_motion_data(doc, rig)))
             doc["apparatus"] = [{"id": "anchor", "kind": "pole"}]
             self.assertEqual(validate_motion_data(doc, rig), [])
+
+    def test_dumbbell_end_hold(self):
+        rig = json.loads(RIG_SCHEMA_PATH.read_text())
+        motion = json.loads((MOTIONS_DIR / "alternating-loaded-hip-hinges.json").read_text())
+        held = motion["accessories"][0]
+        self.assertEqual(held, {"kind": "dumbbell", "attach": "both_hands", "hold": "ends"})
+        self.assertEqual(validate_motion_data(motion, rig), [])
+        self.assertEqual(build_runtime_manifest_entry(motion)["accessories"], [held])
+        for bad in ({"hold": "goblet"}, {"hold": None}, {"attach": "hand_R"}, {"kind": "kettlebell"}):
+            doc = dict(motion, accessories=[dict(held, **bad)])
+            self.assertIn("hold must be 'ends'", str(validate_motion_data(doc, rig)))

@@ -1,7 +1,7 @@
 import { Box3, Group, Line3, Matrix4, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { MovementViewer } from "../../viewer/dist-lib/index.js";
 import { bandReader, wrapGap } from "./bands.mjs";
-import { cylinderDepth, solid } from "./solids.mjs";
+import { convex, cylinderDepth, solid } from "./solids.mjs";
 
 // Use the production prop builders and attachment updates without starting a
 // renderer for every clip. Keep the dependency on viewer internals here.
@@ -39,6 +39,7 @@ export function freeWeightReader(entry, clip) {
     }
     const { spec, objs } = v.accessoryBindings[0];
     if (spec.kind !== "dumbbell") throw Error("Expected dumbbell in " + entry.id);
+    if (spec.hold === "ends") return [{ pieces: objs[0].children, hands: ["L", "R"] }];
     return objs.map((obj, i) => ({
       pieces: obj.children,
       hands: [i || spec.attach === "hand_R" ? "R" : "L"],
@@ -271,6 +272,12 @@ export function propReader(entry, clip, skin) {
           const part = (spec.kind === "slider" ? "foot_" : "shin_") + side;
           measure("attachment", name + "/" + part, wrapGap(obj, skin.groups[part].points));
         }
+        continue;
+      }
+      if (spec.kind === "dumbbell" && spec.hold === "ends") {
+        // One dumbbell between the palms. Each hand holds the head on its own side, not the handle.
+        for (const [side, head] of [["R", objs[0].children[1]], ["L", objs[0].children[3]]])
+          measure("grip", name + "/hand_" + side, convex(head).distance(skin.groups["hand_" + side].points));
         continue;
       }
       if (spec.kind === "dowel") inspectDowel(v.accessoryBindings[i], name, skin.parts, checked, unknown, record);

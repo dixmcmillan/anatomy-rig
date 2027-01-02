@@ -31,7 +31,6 @@ function grip(skin, side) {
 }
 
 for (const id of [
-  "alternating-loaded-hip-hinges",
   "banded-farmer-side-steps",
   "banded-single-leg-carry-hip-thrust",
   "bench-fly-stretch-rotations",

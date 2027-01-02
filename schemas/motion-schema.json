@@ -159,6 +159,7 @@
       "type": "object",
       "required": ["kind", "attach"],
       "additionalProperties": false,
+      "dependentSchemas": { "hold": { "properties": { "kind": { "const": "dumbbell" }, "attach": { "const": "both_hands" } } } },
       "properties": {
         "kind": {
           "type": "string",
@@ -171,6 +172,10 @@
             "ankle_R", "ankle_L", "ankle_to_pole_R", "ankle_to_pole_L", "ankle_glide_to_pole_R", "ankle_glide_to_pole_L",
             "wrist_to_pole_R", "wrist_to_pole_L", "foot_over_shoulder_R", "foot_over_shoulder_L",
             "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L", "between_forefeet", "behind_shins", "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L"]
+        },
+        "hold": {
+          "description": "How both hands share one dumbbell. \"ends\" draws a single dumbbell midway between the palms, along the line joining them, for a hand on the outer face of each head. Viewers that do not know a hold draw a dumbbell in each hand.",
+          "enum": ["ends"]
         },
         "tip_track": {
           "description": "World positions of the lowest point of a cane's rounded tip in Blender metres. Start at zero and increase time through at most duration_s. Repeat a position to keep the tip planted.",
