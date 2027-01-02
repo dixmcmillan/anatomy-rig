@@ -59,9 +59,9 @@ progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and 
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
 progress("adductor-twist-squat", "banded-twist-squat", "Add outward band tension during the turn.", "Take off the band.");
 progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a bench.", "Return the back foot to the floor.");
-progress("bulgarian-split-squat", "bulgarian-split-squat-one-dumbbell", "Hold one dumbbell on the back-leg side.", "Put the dumbbell down and let the arms move freely.");
+progress("bulgarian-split-squat", "bulgarian-split-squat-one-dumbbell", "Hold one dumbbell on the front-leg side.", "Put the dumbbell down and let the arms move freely.");
 progress("bulgarian-split-squat", "bulgarian-split-squat-two-dumbbells", "Hold a dumbbell in each hand.", "Put the dumbbells down and let the arms move freely.");
-progress("bulgarian-split-squat-one-dumbbell", "bulgarian-split-squat-two-dumbbells", "Add a second dumbbell so each hand holds one.", "Hold a single dumbbell on the back-leg side.");
+progress("bulgarian-split-squat-one-dumbbell", "bulgarian-split-squat-two-dumbbells", "Add a second dumbbell so each hand holds one.", "Hold a single dumbbell on the front-leg side.");
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
 progress("hip-hinge-reverse-lunge", "reverse-lunge", "Bend both knees and lower the back knee toward the floor.", "Tip forward and reach the back leg long for a light toe tap.");
 progress("split-squat", "reverse-lunge", "Step back and return to standing between lunges.", "Keep both feet in a fixed split stance.");
