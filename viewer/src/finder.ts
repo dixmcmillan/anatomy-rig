@@ -100,8 +100,17 @@ export interface MovementFinder {
 }
 
 type Entry = ReturnType<typeof indexMovement<MotionEntry>>;
-/** What the filters read from an indexed clip. A Studio draft has these too. */
-type FacetEntry = Pick<Entry, "areas" | "goals" | "position" | "equipment"> & { motion: { difficulty?: string } };
+/**
+ * What the filters read from an indexed clip. A Studio draft has these too. Spelled out, not derived
+ * from the index, so the published types do not pull in the viewer's internal modules.
+ */
+export type FacetEntry = {
+  areas: Iterable<string | undefined>;
+  goals: Iterable<string | undefined>;
+  position?: string;
+  equipment: readonly string[];
+  motion: { difficulty?: string };
+};
 
 const DIFFICULTY_ORDER = ["foundational", "intermediate", "advanced"];
 
