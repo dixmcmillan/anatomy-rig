@@ -1,169 +1,622 @@
 {
   "id": "half-kneeling-pole-shoulder-opener",
   "name": "Half-Kneeling Stick Shoulder Stretch",
-  "description": "From half kneeling, turn the chest away from the right hand while keeping the same grip on the pole.",
+  "description": "From half kneeling, press the right hand straight down into a free-standing pole and lean the chest forward under it to open the shoulder.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
-  "floor_pins": ["foot_L", "shin_R"],
+  "floor_pins": [
+    "foot_L",
+    "shin_R"
+  ],
   "apparatus": [
     {
       "kind": "pole",
       "id": "pole",
-      "position_m": [-0.624, -0.174, 0],
-      "size_m": [0.028, 0.028, 1.65]
+      "position_m": [
+        -0.25,
+        -0.59,
+        0
+      ],
+      "size_m": [
+        0.028,
+        0.028,
+        1.16
+      ]
     }
   ],
   "surface_pins": [
     {
       "effector": "hand_R",
       "surface": "pole",
-      "contact": "grip",
-      "offset_m": [0, 0, 1.04]
+      "contact": "palm",
+      "offset_m": [
+        0,
+        0.05,
+        1.141
+      ]
+    }
+  ],
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "thigh_L",
+      "mode": "palm"
     }
   ],
   "category": "mobility",
-  "equipment": ["pole"],
-  "focus": ["shoulder"],
+  "equipment": [
+    "pole"
+  ],
+  "focus": [
+    "shoulder"
+  ],
   "difficulty": "foundational",
-  "tags": ["half-kneeling-pole-shoulder-opener"],
-  "recommended_views": ["three_quarter", "side_right", "front"],
+  "tags": [
+    "half-kneeling-pole-shoulder-opener"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
   "muscles": {
-    "primary": ["deltoid_R"],
-    "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
+    "primary": [
+      "latissimus_R"
+    ],
+    "secondary": [
+      "triceps_R",
+      "pectoralis_R"
+    ]
   },
-  "duration_s": 3.8,
+  "duration_s": 6.8,
   "teaching": {
     "status": "draft",
-    "setup": "Start in half kneeling with your left foot forward and right knee down. Grip the pole out to your right at shoulder height.",
+    "goal": "Open the shoulder overhead by pressing down into a free-standing pole and leaning the chest forward under the hand.",
+    "why": "A pole that only stands on the floor can take weight straight down and nothing else. Pressing down through it sets the shoulder, and the stretch comes from the chest moving forward and down under the arm.",
+    "setup": "Start in half kneeling with your left foot forward and right knee down. Stand the pole on the floor ahead of your right shoulder and rest your right palm on top of it.",
     "watch_for": [
-      "Your chest turns away from your right hand.",
-      "The hand stays at the same height as you turn back."
+      "The pole stays upright because you press straight down through it.",
+      "Your chest moves forward and down under the hand while the arm stays long."
+    ],
+    "mistakes": [
+      {
+        "mistake": "You lean or turn away from the pole and pull on it.",
+        "fix": "Press straight down and bring your chest forward instead. The pole cannot hold a sideways pull."
+      }
     ]
   },
   "keyframes": [
     {
-      "t": 0,
-      "label": "Open",
-      "cue": "Turn your chest left.",
-      "easing": "smooth",
+      "t": 0.0,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
       "dofs": {
-        "hip_flexion_L": 87,
-        "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
-        "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -46,
-        "hip_abduction_L": 33,
+        "pelvis_anterior_tilt": 10,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 100.2,
+        "knee_flexion_L": 88.84,
+        "ankle_dorsiflexion_L": -1.36,
+        "hip_abduction_L": 12,
         "hip_abduction_R": 6,
-        "hip_external_rotation_L": 30,
-        "shoulder_flexion_R": 21,
-        "shoulder_abduction_R": 56,
-        "hand_grip_R": 78,
-        "elbow_flexion_R": 43,
-        "shoulder_flexion_L": 15,
-        "elbow_flexion_L": 55,
+        "hip_flexion_R": 14,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_R": -46,
         "ankle_inversion_R": -6,
         "midfoot_arch_flexion_R": 18,
-        "forefoot_dorsiflexion_R": 5
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 125,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 22,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
       },
       "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
       }
     },
     {
-      "t": 1.4,
-      "label": "Pause",
-      "cue": "Grip steady.",
-      "easing": "smooth",
+      "t": 0.4,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
       "dofs": {
-        "hip_flexion_L": 87,
-        "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
-        "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -46,
-        "hip_abduction_L": 33,
+        "pelvis_anterior_tilt": 11.11,
+        "lumbar_flexion": 0.59,
+        "thoracic_flexion": -0.3,
+        "neck_flexion": -0.59,
+        "hip_flexion_L": 101.36,
+        "knee_flexion_L": 87.6,
+        "ankle_dorsiflexion_L": -2.65,
+        "hip_abduction_L": 12,
         "hip_abduction_R": 6,
-        "hip_external_rotation_L": 30,
-        "shoulder_flexion_R": 21,
-        "shoulder_abduction_R": 81,
-        "hand_grip_R": 78,
-        "elbow_flexion_R": 8,
-        "shoulder_flexion_L": 15,
-        "elbow_flexion_L": 55,
-        "spine_rotation_left": 21,
-        "clavicle_protraction_R": -10,
+        "hip_flexion_R": 16.3,
+        "knee_flexion_R": 95.19,
+        "ankle_dorsiflexion_R": -46,
         "ankle_inversion_R": -6,
         "midfoot_arch_flexion_R": 18,
-        "forefoot_dorsiflexion_R": 5
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 127.7,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 21.3,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
       },
       "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 13.89,
+        "lumbar_flexion": 2.07,
+        "thoracic_flexion": -1.04,
+        "neck_flexion": -2.07,
+        "hip_flexion_L": 104.27,
+        "knee_flexion_L": 84.51,
+        "ankle_dorsiflexion_L": -5.87,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 22.04,
+        "knee_flexion_R": 98.15,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 134.6,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 19.4,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 17.5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "neck_flexion": -4,
+        "hip_flexion_L": 108.02,
+        "knee_flexion_L": 80.48,
+        "ankle_dorsiflexion_L": -10.04,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 29.5,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 143.5,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 17,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 21.11,
+        "lumbar_flexion": 5.93,
+        "thoracic_flexion": -2.96,
+        "neck_flexion": -5.93,
+        "hip_flexion_L": 111.75,
+        "knee_flexion_L": 76.43,
+        "ankle_dorsiflexion_L": -14.21,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 36.96,
+        "knee_flexion_R": 105.85,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 152.4,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 14.6,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
       }
     },
     {
       "t": 2.0,
-      "label": "Return",
-      "cue": "Unwind to face forward.",
-      "easing": "smooth",
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
       "dofs": {
-        "hip_flexion_L": 87,
-        "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
-        "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -46,
-        "hip_abduction_L": 33,
+        "pelvis_anterior_tilt": 23.89,
+        "lumbar_flexion": 7.41,
+        "thoracic_flexion": -3.7,
+        "neck_flexion": -7.41,
+        "hip_flexion_L": 114.61,
+        "knee_flexion_L": 73.31,
+        "ankle_dorsiflexion_L": -17.41,
+        "hip_abduction_L": 12,
         "hip_abduction_R": 6,
-        "hip_external_rotation_L": 30,
-        "shoulder_flexion_R": 21,
-        "shoulder_abduction_R": 81,
-        "hand_grip_R": 78,
-        "elbow_flexion_R": 8,
-        "shoulder_flexion_L": 15,
-        "elbow_flexion_L": 55,
-        "spine_rotation_left": 21,
-        "clavicle_protraction_R": -10,
+        "hip_flexion_R": 42.7,
+        "knee_flexion_R": 108.81,
+        "ankle_dorsiflexion_R": -46,
         "ankle_inversion_R": -6,
         "midfoot_arch_flexion_R": 18,
-        "forefoot_dorsiflexion_R": 5
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 159.3,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12.7,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
       },
       "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
       }
     },
     {
-      "t": 3.8,
-      "label": "Open",
-      "cue": "Turn your chest left.",
-      "easing": "smooth",
+      "t": 2.4,
+      "label": "Hold",
+      "cue": "Keep pressing down. Let the chest sink.",
+      "easing": "linear",
       "dofs": {
-        "hip_flexion_L": 87,
-        "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
-        "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
-        "ankle_dorsiflexion_R": -46,
-        "hip_abduction_L": 33,
+        "pelvis_anterior_tilt": 25,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": -4,
+        "neck_flexion": -8,
+        "hip_flexion_L": 115.75,
+        "knee_flexion_L": 72.05,
+        "ankle_dorsiflexion_L": -18.7,
+        "hip_abduction_L": 12,
         "hip_abduction_R": 6,
-        "hip_external_rotation_L": 30,
-        "shoulder_flexion_R": 21,
-        "shoulder_abduction_R": 56,
-        "hand_grip_R": 78,
-        "elbow_flexion_R": 43,
-        "shoulder_flexion_L": 15,
-        "elbow_flexion_L": 55,
+        "hip_flexion_R": 45,
+        "knee_flexion_R": 110,
+        "ankle_dorsiflexion_R": -46,
         "ankle_inversion_R": -6,
         "midfoot_arch_flexion_R": 18,
-        "forefoot_dorsiflexion_R": 5
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 162,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
       },
       "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 25,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": -4,
+        "neck_flexion": -8,
+        "hip_flexion_L": 115.75,
+        "knee_flexion_L": 72.05,
+        "ankle_dorsiflexion_L": -18.7,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 45,
+        "knee_flexion_R": 110,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 162,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 23.89,
+        "lumbar_flexion": 7.41,
+        "thoracic_flexion": -3.7,
+        "neck_flexion": -7.41,
+        "hip_flexion_L": 114.61,
+        "knee_flexion_L": 73.31,
+        "ankle_dorsiflexion_L": -17.41,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 42.7,
+        "knee_flexion_R": 108.81,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 159.3,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12.7,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 21.11,
+        "lumbar_flexion": 5.93,
+        "thoracic_flexion": -2.96,
+        "neck_flexion": -5.93,
+        "hip_flexion_L": 111.75,
+        "knee_flexion_L": 76.43,
+        "ankle_dorsiflexion_L": -14.21,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 36.96,
+        "knee_flexion_R": 105.85,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 152.4,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 14.6,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 17.5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "neck_flexion": -4,
+        "hip_flexion_L": 108.02,
+        "knee_flexion_L": 80.48,
+        "ankle_dorsiflexion_L": -10.04,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 29.5,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 143.5,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 17,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 13.89,
+        "lumbar_flexion": 2.07,
+        "thoracic_flexion": -1.04,
+        "neck_flexion": -2.07,
+        "hip_flexion_L": 104.27,
+        "knee_flexion_L": 84.51,
+        "ankle_dorsiflexion_L": -5.87,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 22.04,
+        "knee_flexion_R": 98.15,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 134.6,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 19.4,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return",
+      "cue": "Ease off and come back up tall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 11.11,
+        "lumbar_flexion": 0.59,
+        "thoracic_flexion": -0.3,
+        "neck_flexion": -0.59,
+        "hip_flexion_L": 101.36,
+        "knee_flexion_L": 87.6,
+        "ankle_dorsiflexion_L": -2.65,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 16.3,
+        "knee_flexion_R": 95.19,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 127.7,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 21.3,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 6.8,
+      "label": "Press and lean",
+      "cue": "Press down into the pole. Lean your chest forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 100.2,
+        "knee_flexion_L": 88.84,
+        "ankle_dorsiflexion_L": -1.36,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 14,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_R": -46,
+        "ankle_inversion_R": -6,
+        "midfoot_arch_flexion_R": 18,
+        "forefoot_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 125,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 22,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "pectoralis_R"
+        ]
       }
     }
   ]

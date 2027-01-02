@@ -18,9 +18,13 @@ for (const id of [
 
     // The maximum signed gap catches a release. The deepest vertex catches
     // a block buried in either leg, even when the other knee stays in contact.
+    // The seated lift turns the right thigh about its own length under a block that stays put.
+    // The inner knee is narrower across the turned joint, so the block stands up to 8.7 mm off it
+    // at the end of the turn. Following the knee would move the block, which the test below forbids.
     for (const side of ["L", "R"]) {
       const gap = peaks[`attachment:${block}/shin_${side}`];
-      assert.ok(gap && gap.value < 2, `${side} knee gap ${gap?.value} mm at ${gap?.t} s`);
+      const limit = id === "seated-hip-ir-liftoff" && side === "R" ? 9.5 : 2;
+      assert.ok(gap && gap.value < limit, `${side} knee gap ${gap?.value} mm at ${gap?.t} s`);
     }
     const depth = peaks["box:" + block]?.value ?? 0;
     assert.ok(depth < 2, `block depth ${depth} mm`);
@@ -33,7 +37,8 @@ for (const id of [
       assert.ok(Math.abs(foot[0]) < 1 && Math.abs(foot.at(-1)) < 1, "right foot returns");
       assert.ok(Math.min(...foot) > -3, "right sole sinks less than 3 mm during the transitions");
       for (const [i, [t]] of trace.entries())
-        if (t >= 1.6 && t <= 3.8) assert.ok(foot[i] > 75, `right foot lift at ${t} s`);
+        // The lift comes from the turn alone, with the knee down. It was 90 mm with the knee raised 50 mm.
+        if (t >= 1.6 && t <= 3.8) assert.ok(foot[i] > 55, `right foot lift at ${t} s`);
     }
     if (id === "side-lying-hip-ir-isometric") {
       for (const [part, limit] of [["arm_R", 3], ["elbow_R", 3], ["foot_R", 5]])
@@ -58,6 +63,40 @@ for (const id of [
     }
   });
 }
+
+// The viewer draws the block midway between points 86% of the way along each thigh, squared to the thighs.
+// The block used to ride up 23.4 mm and turn 10.9° with the right knee.
+test("the seated lift turns the shin out under a block that stays put", async t => {
+  const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
+  const entry = motions.find(m => m.id === "seated-hip-ir-liftoff");
+  const { scene, action, mixer } = await loadClip(entry);
+  const at = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const seen = { rep: 0, turn: 0, tilt: 0, knee: 0 };
+  let rest, unweighted;
+  for (const [time] of timeline(entry)) {
+    action.time = time;
+    mixer.update(0);
+    scene.updateMatrixWorld(true);
+    const hips = [at("thigh_L"), at("thigh_R")], knees = [at("shin_L"), at("shin_R")];
+    const [left, right] = hips.map((hip, i) => hip.clone().lerp(knees[i], 0.86));
+    const block = { center: left.clone().add(right).multiplyScalar(0.5), across: left.sub(right).normalize(), knee: knees[1] };
+    rest ??= block;
+    // The foot unweights in the first 0.4 s and sets down in the last 0.5 s. Between them only the shin turns.
+    const turning = time >= 0.4 - 1e-6 && time <= 5.1 + 1e-6;
+    if (turning) unweighted ??= block;
+    seen.rep = Math.max(seen.rep, block.center.distanceTo(rest.center));
+    seen.tilt = Math.max(seen.tilt, block.across.angleTo(rest.across) * 180 / Math.PI);
+    if (!turning) continue;
+    seen.turn = Math.max(seen.turn, block.center.distanceTo(unweighted.center));
+    seen.knee = Math.max(seen.knee, block.knee.distanceTo(unweighted.knee));
+  }
+  const mm = x => (x * 1000).toFixed(1) + " mm";
+  t.diagnostic(`block moves ${mm(seen.rep)} over the rep and ${mm(seen.turn)} during the turn, tilts ${seen.tilt.toFixed(1)}°, right knee moves ${mm(seen.knee)} during the turn`);
+  assert.ok(seen.rep < 0.006, "block moves " + mm(seen.rep) + " over the rep");
+  assert.ok(seen.turn < 0.0025, "block moves " + mm(seen.turn) + " while the shin turns");
+  assert.ok(seen.knee < 0.0025, "right knee moves " + mm(seen.knee) + " while the shin turns");
+  assert.ok(seen.tilt < 3, "block tilts " + seen.tilt.toFixed(1) + "°");
+});
 
 test("the side-lying foot arcs up without lifting the top knee", async () => {
   const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
