@@ -293,7 +293,66 @@ def sculpt_hands(surface: Surface) -> dict[int, Vector]:
     return offsets
 
 
-SCULPT_REGIONS = (sculpt_hands,)
+FOOT_BONES = ("hindfoot_", "midfoot_", "forefoot_", "toe_")
+
+
+def sculpt_feet(surface: Surface) -> dict[int, Vector]:
+    """Outer ankle bone, Achilles tendon, inner arch and toe joints. The soles stay put."""
+    offsets: dict[int, Vector] = {}
+    soften: dict[int, float] = {}
+    toes = []
+    for toe in range(1, 6):
+        head, tail = surface.bones[f"toe_{toe}_02_L"]
+        toes.append((toe, head, (tail - head).normalized(), (tail - head).length))
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if co.z > 0.26:
+            continue
+        foot = surface.weight(index, FOOT_BONES)
+        lower_leg = foot + surface.weight(index, ("shin_",))
+        if lower_leg <= 0.0 or co.x > 0.2:
+            continue
+        # Anything that faces the floor or rests on it is left alone.
+        free = smoothstep((normal.z + 0.45) / 0.35) * smoothstep((co.z - 0.008) / 0.014)
+        offset = Vector()
+        # Outer ankle bone: a hollow behind and below it.
+        # The back of the heel, the instep and the inner ankle rest on a
+        # floor, bench or step somewhere in the library, so they stay put.
+        clear = smoothstep((co.z - 0.058) / 0.012)
+        offset += normal * (0.0050 * clear * smoothstep((co.y + 0.020) / 0.015) * moat((co - Vector((0.1490, 0.0150, 0.0720))).length / 0.020))
+        if co.y > 0.015:
+            # The source tendon is one sharp row of vertices. Set that row
+            # back into a rounded cord and hollow the skin on each side.
+            rise = smoothstep((co.z - 0.045) / 0.025) * smoothstep((0.215 - co.z) / 0.07)
+            across = abs(co.x - 0.111)
+            behind = smoothstep((co.y - 0.035) / 0.015)
+            tendon = -0.0036 * bell(across / 0.005) - 0.0016 * behind * bell((across - 0.025) / 0.008)
+            offset += normal * (clear * rise * tendon * smoothstep((co.y - 0.015) / 0.02))
+        # Inner arch: lift the hollow.
+        arch = bell((co.y + 0.060) / 0.040) * smoothstep((0.106 - co.x) / 0.024)
+        lift = arch * bell((co.z - 0.020) / 0.014) * smoothstep((0.25 - normal.z) / 0.5)
+        offset += Vector((0.0012, 0.0, 0.0010)) * lift
+        # Toe joints.
+        for toe, head, axis, length in toes:
+            rel = co - head
+            if abs(rel.x) < 0.02 and normal.z > 0.0:
+                height = 0.0020 if toe == 1 else 0.0015
+                width = 0.010 if toe == 1 else 0.006
+                along = rel.dot(axis)
+                offset.z += height * foot * (bell(along / 0.005) * bell(rel.x / width) - bell(along / 0.009) * bell(rel.x / (1.8 * width)))
+        if offset.length * free > 1e-6:
+            offsets[index] = mirrored(offset * free, side)
+        nail = max(surface.weight(index, (f"toe_{toe}_02_",)) for toe in range(1, 6))
+        if nail > 0.5 and normal.z > 0.2:
+            toe, head, axis, length = max(toes, key=lambda t: surface.weight(index, (f"toe_{t[0]}_02_",)))
+            reach = smoothstep(((co - head).dot(axis) / length - 0.2) / 0.3)
+            soften[index] = smoothstep((normal.z - 0.2) / 0.4) * reach
+    for index, offset in surface.relax({i: w for i, w in soften.items() if w > 0.02}, 4).items():
+        offsets[index] = offsets.get(index, Vector()) + offset
+    return offsets
+
+
+SCULPT_REGIONS = (sculpt_hands, sculpt_feet)
 
 
 def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
