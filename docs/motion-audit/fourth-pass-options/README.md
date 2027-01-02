@@ -1,6 +1,6 @@
 # Fourth pass: three picks about where the body rests
 
-**Nothing here is applied.** The shipped clips are unchanged. Each section shows the current clip beside two options, because the fix changes stance or where a limb rests, and that is a coaching choice. Pick one per section, or say "leave it".
+**Only the first section is applied.** The Bulgarian split squat pick was made and is [in the shipped clips](../equipment-balance/picks/README.md). The other two sections are still open and their clips are unchanged. Each section shows the current clip beside two options, because the fix changes stance or where a limb rests, and that is a coaching choice. Pick one per section, or say "leave it".
 
 These came out of rebuilding the [library audit](../library-coverage.md) findings against today's 652 clips. The mechanical faults from the same pass (kneeling feet that stopped short of the floor, feet and hands that slid before lifting) are fixed in their own pull requests.
 
@@ -13,6 +13,8 @@ The five new candidate files are in [`candidates/`](candidates/). They are tagge
 | [`tibial-external-rotation-pails-rails`](#tibial-external-rotation-pails-rails) and `tibial-internal-rotation-pails-rails` | The free left hand hangs 35 above the floor | Fingertips on the floor | Hand on the left thigh |
 
 ## bulgarian-split-squat
+
+**Picked: the new option, feet stay and hips over.** It is [applied to all three clips](../equipment-balance/picks/README.md#bulgarian-split-squat-and-its-two-dumbbell-clips). The rest of this section is the record of the choice.
 
 This pick is already open as [pick 2 of the balance scan with equipment](../equipment-balance/fixes/README.md#pick-2-bulgarian-split-squat), which offers one option. This section adds a second, so there is a real choice. At the top of the rep nearly all the weight is on the front leg, but the hips stand midway between the feet and the front foot is 57 outside its own hip joint. The estimated centre of mass is 66 to the inside of the front foot. At the bottom it is fine, because the rear foot carries more.
 
