@@ -1,6 +1,7 @@
 import { addCableRail, cableUnit, createCableHandle, updateCableHandle } from "./cable.js";
 import { addBenchPart, inclineBench } from "./incline-bench.js";
 import { addRackPart, rack } from "./rack.js";
+import { addTowerPart, tower } from "./tower.js";
 import { createTowel } from "./towel.js";
 import { addChairFrame, addFootplate, addRestraint, addThighPad, romanChair } from "./roman-chair.js";
 import { propItems, type PropItem } from "./prop-items.js";
@@ -1361,6 +1362,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const bench = inclineBench(this.currentMotion);
     const stand = rack(this.currentMotion);
     const cable = cableUnit(this.currentMotion);
+    const station = tower(this.currentMotion);
     const key = list.length > 0 ? JSON.stringify([list, tilting, toePress, !!chair, !!cable]) : "";
     if (key !== this.apparatusKey) {
       this.apparatusKey = key;
@@ -1411,6 +1413,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
         if (stand?.parts.has(item)) {
           addRackPart(grp, stand, item);
+        } else if (station?.parts.has(item)) {
+          addTowerPart(grp, station, item);
         } else if (bench && (item === bench.seat || item === bench.back)) {
           addBenchPart(grp, bench, item === bench.seat, steelDarkMat, padMat);
         } else if (cable && item === cable.rail) {

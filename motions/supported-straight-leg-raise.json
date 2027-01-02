@@ -1,0 +1,241 @@
+{
+  "id": "supported-straight-leg-raise",
+  "name": "Supported Straight-Leg Raise",
+  "description": "Train the abdominals and hip flexors to lift the full length of both legs while the forearms and back stay supported. Raise straight legs to hip height, then lower them without swinging.",
+  "fps": 30,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "pullup_bar",
+      "kind": "bar",
+      "position_m": [0, -0.063, 2.255],
+      "size_m": [1.1, 0.028, 0.028]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_back_pad",
+      "kind": "box",
+      "position_m": [0, 0.35, 1.27],
+      "size_m": [0.3, 0.06, 0.5]
+    },
+    {
+      "id": "tower_arm_pad_left",
+      "kind": "box",
+      "position_m": [0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_arm_pad_right",
+      "kind": "box",
+      "position_m": [-0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_base",
+      "kind": "box",
+      "position_m": [0, -0.15, 0],
+      "size_m": [0.99, 1.5, 0.05]
+    },
+    {
+      "id": "tower_pushup_left",
+      "kind": "bar",
+      "position_m": [0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
+    },
+    {
+      "id": "tower_pushup_right",
+      "kind": "bar",
+      "position_m": [-0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "tower_arm_pad_left",
+      "contact": "palm",
+      "offset_m": [-0.02, -0.0541, 0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "tower_arm_pad_right",
+      "contact": "palm",
+      "offset_m": [0.02, -0.0541, 0]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "power_tower"],
+  "focus": ["core", "hip"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+  },
+  "difficulty": "advanced",
+  "tags": ["prototype", "leg-raise", "straight-leg-raise", "captains-chair", "forearm-support", "hip-flexion", "strict"],
+  "teaching": {
+    "status": "draft",
+    "goal": "Build the strength to lift both straight legs with your trunk held still.",
+    "why": "Straight legs are a long lever, so your abdominals have to work hard to stop your low back from arching as the legs rise. The pads take your grip out of it, so the work stays in your trunk and hips.",
+    "setup": "Rest your forearms on the pads with your elbows under your shoulders and your back against the rest. Press down until your shoulders are away from your ears and let both legs hang straight.",
+    "watch_for": ["Your back stays on the rest.", "Both legs rise together to about hip height.", "Your legs come down slowly and stop under you."],
+    "off_goal": "If your knees bend as the legs rise, you are doing a knee raise. That is a fine exercise, and an easier one.",
+    "mistakes": [
+      {
+        "mistake": "Your legs swing forward and back between lifts.",
+        "fix": "Pause with your legs hanging still before each lift."
+      }
+    ],
+    "support": "Bend your knees and lift them instead."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Lift long legs to train your abs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -3,
+        "lumbar_flexion": 3,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 4, "hip_flexion_R": 4,
+        "knee_flexion_L": 3, "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": -8, "ankle_dorsiflexion_R": -8,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
+        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+      },
+      "best_view": "side_right"
+    },
+    {
+      "t": 0.6,
+      "label": "Raise",
+      "cue": "Lift long legs to train your abs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -3,
+        "lumbar_flexion": 3,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 4, "hip_flexion_R": 4,
+        "knee_flexion_L": 3, "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": -8, "ankle_dorsiflexion_R": -8,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
+        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Pause",
+      "cue": "Back stays on.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -17,
+        "lumbar_flexion": 17,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 76, "hip_flexion_R": 76,
+        "knee_flexion_L": 4, "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -14, "ankle_dorsiflexion_R": -14,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
+        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Lower",
+      "cue": "Lower slowly without swinging.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -17,
+        "lumbar_flexion": 17,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 76, "hip_flexion_R": 76,
+        "knee_flexion_L": 4, "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -14, "ankle_dorsiflexion_R": -14,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
+        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Set",
+      "cue": "Lift long legs to train your abs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -3,
+        "lumbar_flexion": 3,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "hip_flexion_L": 4, "hip_flexion_R": 4,
+        "knee_flexion_L": 3, "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": -8, "ankle_dorsiflexion_R": -8,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
+        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "latissimus_L", "latissimus_R"]
+      }
+    }
+  ]
+}

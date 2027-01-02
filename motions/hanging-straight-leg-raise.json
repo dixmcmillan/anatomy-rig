@@ -1,0 +1,291 @@
+{
+  "id": "hanging-straight-leg-raise",
+  "name": "Hanging Straight-Leg Raise",
+  "description": "Train the abdominals and hip flexors to lift the full length of both legs from a hang. Raise straight legs to hip height without swinging, then lower them slowly until they hang under the bar.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "pullup_bar",
+      "kind": "bar",
+      "position_m": [0, -0.063, 2.255],
+      "size_m": [1.1, 0.026, 0.026]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_back_pad",
+      "kind": "box",
+      "position_m": [0, 0.35, 1.27],
+      "size_m": [0.3, 0.06, 0.5]
+    },
+    {
+      "id": "tower_arm_pad_left",
+      "kind": "box",
+      "position_m": [0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_arm_pad_right",
+      "kind": "box",
+      "position_m": [-0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_base",
+      "kind": "box",
+      "position_m": [0, -0.15, 0],
+      "size_m": [0.99, 1.5, 0.05]
+    },
+    {
+      "id": "tower_pushup_left",
+      "kind": "bar",
+      "position_m": [0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
+    },
+    {
+      "id": "tower_pushup_right",
+      "kind": "bar",
+      "position_m": [-0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pullup_bar",
+      "contact": "grip",
+      "offset_m": [0.28, 0.0115, -0.0315]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "pullup_bar",
+      "contact": "grip",
+      "offset_m": [-0.28, 0.0115, -0.0315]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "pullup_bar"],
+  "focus": ["core", "hip", "shoulder"],
+  "difficulty": "advanced",
+  "tags": ["prototype", "leg-raise", "hanging-leg-raise", "straight-leg-raise", "gymnastics", "strict", "active-hang"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+  },
+  "teaching": {
+    "status": "draft",
+    "goal": "Build the strength to lift both straight legs from a hang without swinging.",
+    "why": "Straight legs are a long lever, and a hang gives you nothing to lean on. Your abdominals have to curl your pelvis and hold your trunk still while your hips lift the legs.",
+    "setup": "Take an overhand grip a little wider than your shoulders. Pull your shoulders away from your ears and let your legs hang straight and still.",
+    "watch_for": ["Your legs rise together to about hip height.", "Your chest tips back only a little as your legs come up.", "Your legs come down slowly and stop under the bar."],
+    "off_goal": "If you swing your legs up, momentum is doing the lifting. Start each lift from a still hang.",
+    "mistakes": [
+      {
+        "mistake": "Your knees bend as your legs rise.",
+        "fix": "Lift only as high as you can keep your legs straight."
+      }
+    ],
+    "support": "Bend your knees and lift them instead."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hang",
+      "cue": "Lift long legs with a still body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -1,
+        "neck_flexion": 2,
+        "hip_flexion_L": 2, "hip_flexion_R": 2,
+        "knee_flexion_L": 4, "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -25, "ankle_dorsiflexion_R": -25,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 167, "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 4, "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 5, "elbow_flexion_R": 5,
+        "clavicle_elevation_L": 9, "clavicle_elevation_R": 9,
+        "scapula_upward_rotation_L": 27, "scapula_upward_rotation_R": 27,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "hand_grip_L": 64, "hand_grip_R": 64,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      },
+      "best_view": "side_right"
+    },
+    {
+      "t": 0.6,
+      "label": "Raise",
+      "cue": "Lift long legs with a still body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -1,
+        "neck_flexion": 2,
+        "hip_flexion_L": 2, "hip_flexion_R": 2,
+        "knee_flexion_L": 4, "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -25, "ankle_dorsiflexion_R": -25,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 167, "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 4, "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 5, "elbow_flexion_R": 5,
+        "clavicle_elevation_L": 9, "clavicle_elevation_R": 9,
+        "scapula_upward_rotation_L": 27, "scapula_upward_rotation_R": 27,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "hand_grip_L": 64, "hand_grip_R": 64,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Pause",
+      "cue": "Legs level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -28,
+        "lumbar_flexion": 18,
+        "thoracic_flexion": -1,
+        "neck_flexion": 12,
+        "hip_flexion_L": 64, "hip_flexion_R": 64,
+        "knee_flexion_L": 3, "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 151, "shoulder_flexion_R": 151,
+        "shoulder_abduction_L": 4, "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 5, "elbow_flexion_R": 5,
+        "clavicle_elevation_L": 9, "clavicle_elevation_R": 9,
+        "scapula_upward_rotation_L": 27, "scapula_upward_rotation_R": 27,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "hand_grip_L": 64, "hand_grip_R": 64,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Lower",
+      "cue": "Lower slowly without swinging.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -28,
+        "lumbar_flexion": 18,
+        "thoracic_flexion": -1,
+        "neck_flexion": 12,
+        "hip_flexion_L": 64, "hip_flexion_R": 64,
+        "knee_flexion_L": 3, "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 151, "shoulder_flexion_R": 151,
+        "shoulder_abduction_L": 4, "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 5, "elbow_flexion_R": 5,
+        "clavicle_elevation_L": 9, "clavicle_elevation_R": 9,
+        "scapula_upward_rotation_L": 27, "scapula_upward_rotation_R": 27,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "hand_grip_L": 64, "hand_grip_R": 64,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Hang",
+      "cue": "Lift long legs with a still body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -1,
+        "neck_flexion": 2,
+        "hip_flexion_L": 2, "hip_flexion_R": 2,
+        "knee_flexion_L": 4, "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -25, "ankle_dorsiflexion_R": -25,
+        "hip_abduction_L": -2, "hip_abduction_R": -2,
+        "shoulder_flexion_L": 167, "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 4, "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 5, "elbow_flexion_R": 5,
+        "clavicle_elevation_L": 9, "clavicle_elevation_R": 9,
+        "scapula_upward_rotation_L": 27, "scapula_upward_rotation_R": 27,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "hand_grip_L": 64, "hand_grip_R": 64,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    }
+  ]
+}

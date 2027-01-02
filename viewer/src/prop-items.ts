@@ -2,6 +2,7 @@ import { cableUnit } from "./cable.js";
 import { inclineBench } from "./incline-bench.js";
 import { rack } from "./rack.js";
 import { romanChair } from "./roman-chair.js";
+import { tower } from "./tower.js";
 import { heldByEnds, type MotionEntry } from "./registry.js";
 
 export interface PropItem {
@@ -30,9 +31,11 @@ export function propItems(motion: MotionEntry) {
   const bench = inclineBench(motion);
   const stand = rack(motion);
   const cable = cableUnit(motion);
+  const station = tower(motion);
   const apparatus = supports.map(item => {
     const { id, kind } = item;
     if (stand?.parts.has(item)) return items.get("apparatus:rack") ?? add("apparatus:rack", "Rack");
+    if (station?.parts.has(item)) return items.get("apparatus:tower") ?? add("apparatus:tower", "Power tower");
     if (item === cable?.rail) return add("apparatus:cable", "Cable unit");
     if (item === bench?.seat) return add("apparatus:" + id, "Seat and frame");
     if (item === bench?.back) return add("apparatus:" + id, "Backrest");

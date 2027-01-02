@@ -228,7 +228,8 @@ export function propReader(entry, clip, skin) {
       const obj = v.apparatusGroup.children[i];
       const contacts = pins.filter(p => p.surface === item.id);
       inspect(obj, item.id, contacts, item.kind);
-      if (item.kind === "bar" && item.id === "pullup_bar") {
+      // A power tower carries a top bar in every clip, but only some hang from it.
+      if (item.kind === "bar" && item.id === "pullup_bar" && entry.equipment?.includes("pullup_bar")) {
         const bar = obj.children[0], line = shaft(bar, "x");
         for (const side of ["L", "R"]) {
           grip(item.id, side, line, bar.geometry.parameters.radiusTop);
