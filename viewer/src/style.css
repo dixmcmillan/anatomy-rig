@@ -485,6 +485,102 @@ body {
   gap: 6px;
 }
 
+/* Guided start: where an untouched library opens, and the next choices above a long list. */
+.guided-start, .narrow-more {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.guided-start h3, .narrow-more h3 {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.guided-start h3:first-child, .narrow-more h3 { margin-top: 0; }
+.area-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.area-tile, .recent-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.area-tile:hover, .recent-row:hover {
+  background: rgba(79, 156, 249, 0.14);
+  border-color: var(--accent);
+}
+.area-tile small, .recent-row small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.area-tile small::after { content: " clips"; }
+.recent-list { display: grid; gap: 6px; }
+.recent-row { min-height: 48px; }
+.goal-chips, .narrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.guided-chip {
+  min-height: 34px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.guided-chip small {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.guided-start > .btn { min-height: 38px; }
+.narrow-more {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.narrow-row > span {
+  flex: none;
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+/* The sidebar shows the two most telling filters and their six most common choices. Filters has the rest. */
+.narrow-row .guided-chip:nth-of-type(n + 7), .narrow-row:nth-of-type(n + 3) { display: none; }
+.narrow-row .guided-chip { min-height: 30px; padding: 4px 9px; }
+
+@media (max-width: 960px) {
+  .area-tile { min-height: 64px; padding: 10px 12px; font-size: 15px; }
+  .area-tile small, .recent-row small { font-size: 13px; }
+  .recent-row { min-height: 56px; font-size: 14px; }
+  .guided-chip, .guided-start > .btn { min-height: 44px; padding-inline: 14px; font-size: 14px; }
+  .guided-start h3, .narrow-more h3 { font-size: 15px; }
+  /* Every choice stays on one line and scrolls sideways under the thumb. */
+  .narrow-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -10px;
+    padding-inline: 10px;
+  }
+  .narrow-row::-webkit-scrollbar { display: none; }
+  .narrow-row > span { width: auto; }
+  .narrow-row:nth-of-type(n + 3) { display: flex; }
+  .narrow-row .guided-chip:nth-of-type(n + 7) { display: inline-block; }
+  .narrow-row .guided-chip { flex: none; min-height: 44px; padding-inline: 14px; }
+}
+
 .exercise-card {
   display: flex;
   flex-direction: column;

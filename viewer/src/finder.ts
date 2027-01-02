@@ -100,6 +100,8 @@ export interface MovementFinder {
 }
 
 type Entry = ReturnType<typeof indexMovement<MotionEntry>>;
+/** What the filters read from an indexed clip. A Studio draft has these too. */
+type FacetEntry = Pick<Entry, "areas" | "goals" | "position" | "equipment"> & { motion: { difficulty?: string } };
 
 const DIFFICULTY_ORDER = ["foundational", "intermediate", "advanced"];
 
@@ -168,7 +170,7 @@ function titleCase(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function facetValues(entry: Entry, key: FinderFacetKey): string[] {
+function facetValues(entry: FacetEntry, key: FinderFacetKey): string[] {
   switch (key) {
     case "area": return [...entry.areas] as string[];
     case "goal": return [...entry.goals] as string[];
@@ -186,6 +188,29 @@ function facetLabel(key: FinderFacetKey, value: string): string {
   if (key === "equipment") return formatEquipment(value);
   if (key === "difficulty") return titleCase(value);
   return value;
+}
+
+/**
+ * The filters worth offering and how many clips each choice would list. `list` runs the caller's
+ * own search, so the viewer's library can count against everything else it has applied.
+ */
+export function facetsFor(list: (filters: FinderFilters) => Iterable<FacetEntry>, filters: FinderFilters): FinderFacet[] {
+  return FINDER_FACETS.map(key => {
+    // Count against the search text and every other filter, so each number is what choosing it would list.
+    const { [key]: chosen, ...others } = filters;
+    const counts = new Map<string, number>();
+    for (const entry of list(others)) {
+      for (const value of facetValues(entry, key)) counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+    if (chosen && !counts.has(chosen)) counts.set(chosen, 0);
+    const options = [...counts].map(([value, count]) => ({
+      value, label: facetLabel(key, value), count, selected: value === chosen,
+    }));
+    options.sort((a, b) => key === "difficulty"
+      ? DIFFICULTY_ORDER.indexOf(a.value) - DIFFICULTY_ORDER.indexOf(b.value)
+      : Number(b.value === "none") - Number(a.value === "none") || b.count - a.count || a.label.localeCompare(b.label));
+    return { key, label: FINDER_FACET_LABELS[key], options };
+  });
 }
 
 export function createMovementFinder(motions: readonly MotionEntry[]): MovementFinder {
@@ -364,24 +389,8 @@ export function createMovementFinder(motions: readonly MotionEntry[]): MovementF
     return search(index, query, filters);
   }
 
-  function facets(query: string, filters: FinderFilters): FinderFacet[] {
-    return FINDER_FACETS.map(key => {
-      // Count against the search text and every other filter, so each number is what choosing it would list.
-      const { [key]: chosen, ...others } = filters;
-      const counts = new Map<string, number>();
-      for (const { entry } of run(query, others).results) {
-        for (const value of facetValues(entry, key)) counts.set(value, (counts.get(value) ?? 0) + 1);
-      }
-      if (chosen && !counts.has(chosen)) counts.set(chosen, 0);
-      const options = [...counts].map(([value, count]) => ({
-        value, label: facetLabel(key, value), count, selected: value === chosen,
-      }));
-      options.sort((a, b) => key === "difficulty"
-        ? DIFFICULTY_ORDER.indexOf(a.value) - DIFFICULTY_ORDER.indexOf(b.value)
-        : Number(b.value === "none") - Number(a.value === "none") || b.count - a.count || a.label.localeCompare(b.label));
-      return { key, label: FINDER_FACET_LABELS[key], options };
-    });
-  }
+  const facets = (query: string, filters: FinderFilters) =>
+    facetsFor(others => run(query, others).results.map(row => row.entry), filters);
 
   return {
     total: index.length,

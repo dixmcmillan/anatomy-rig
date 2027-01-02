@@ -2,6 +2,7 @@ import { CATEGORY_LABELS, formatEquipment, indexMovement, isPrototype, muscleKey
 import { relationships, type Relation } from "./relationships";
 import { trainingMethods } from "./methods";
 import { buildLabels, featureLabels, featuresFor, type Feature } from "./features";
+import { FINDER_FACETS, facetsFor, type FinderFacet, type FinderFacetKey, type FinderFilters } from "./finder";
 import type { MotionEntry, MuscleZoneSpec } from "./registry";
 import type { MotionDocument } from "./solver";
 
@@ -27,6 +28,39 @@ const featureHints: Record<Feature, string> = {
   compensation: "Choose a movement to see it beside a copy with one visible change. These examples are drafts.",
   limit: "Choose a movement to see it stop sooner. This illustration cannot assess your range of motion.",
 };
+
+const RECENT_KEY = "anatomy-rig:recent";
+const RECENT_LIMIT = 6;
+/** Tiles shown before "More areas". */
+const MAIN_AREAS = 8;
+
+function readRecent(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string").slice(0, RECENT_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
+
+function heading(text: string) {
+  const title = document.createElement("h3");
+  title.textContent = text;
+  return title;
+}
+
+/** A filter choice with its clip count, read out as "Goal: Mobility, 220 clips". */
+function choice(facet: FinderFacet, option: FinderFacet["options"][number], className: string, run: () => void) {
+  const button = action(option.label, run);
+  button.className = className;
+  button.dataset.key = `${facet.key}:${option.value}`;
+  const count = document.createElement("small");
+  count.textContent = String(option.count);
+  count.setAttribute("aria-hidden", "true");
+  button.append(count);
+  button.setAttribute("aria-label", `${facet.label}: ${option.label}, ${option.count} ${option.count === 1 ? "clip" : "clips"}`);
+  return button;
+}
 
 function action(label: string, run: () => void) {
   const button = document.createElement("button");
@@ -63,6 +97,11 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   });
   el("feature-hint").after(shoulders);
   let anchor: Related | undefined;
+  // The whole list, chosen from the guided start.
+  let browsing = false;
+  let moreAreas = false;
+  let recent = readRecent();
+  let offered: FinderFacet[] = [];
   let currentId = "";
   let shown: Related | undefined;
   let kept = "";
@@ -112,6 +151,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     resetFilters();
     input.value = "";
     anchor = undefined;
+    browsing = false;
     showExamples(false);
   }
 
@@ -184,6 +224,117 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     focusResults();
   }
 
+  function choose(key: FinderFacetKey, value: string) {
+    const select = facets.get(key)!;
+    select.value = value;
+    refresh();
+    // Land on the chip that says what was chosen. The list and the next choices follow it.
+    (el("active-filters").querySelector<HTMLElement>("button") ?? el("open-filters")).focus({ preventScroll: true });
+  }
+
+  /** Remember a clip the person opened, newest first. Stays in this browser. */
+  function opened(id: string) {
+    if (!index.some(e => e.motion.id === id)) return;
+    recent = [id, ...recent.filter(other => other !== id)].slice(0, RECENT_LIMIT);
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
+    } catch {
+      // Private browsing can refuse storage. The list then lasts for this visit.
+    }
+  }
+
+  /** Where the library starts: a body area, a goal or a clip opened before, instead of the whole list. */
+  function start(open: (motion: MotionEntry) => void) {
+    const panel = document.createElement("div");
+    panel.className = "guided-start";
+    const all = facetsFor(() => index, {});
+    const byKey = (key: FinderFacetKey) => all.find(facet => facet.key === key)!;
+
+    const area = byKey("area");
+    const tiles = document.createElement("div");
+    tiles.className = "area-tiles";
+    tiles.setAttribute("role", "group");
+    tiles.setAttribute("aria-label", "Body area");
+    const shownAreas = moreAreas ? area.options : area.options.slice(0, MAIN_AREAS);
+    for (const option of shownAreas) {
+      tiles.append(choice(area, option, "area-tile", () => choose("area", option.value)));
+    }
+    const rest = area.options.length - MAIN_AREAS;
+    const more = action(moreAreas ? "Fewer areas" : `More areas (${rest})`, () => {
+      moreAreas = !moreAreas;
+      refresh();
+    });
+    more.dataset.key = "more-areas";
+    more.setAttribute("aria-expanded", String(moreAreas));
+    more.hidden = rest <= 0;
+
+    const goal = byKey("goal");
+    const goals = document.createElement("div");
+    goals.className = "goal-chips";
+    goals.setAttribute("role", "group");
+    goals.setAttribute("aria-label", "Goal");
+    for (const option of goal.options) {
+      goals.append(choice(goal, option, "btn guided-chip", () => choose("goal", option.value)));
+    }
+
+    panel.append(heading("What are you working on?"), tiles, more, heading("Or start from a goal"), goals);
+
+    const known = recent.map(id => index.find(e => e.motion.id === id)).filter(e => e !== undefined);
+    if (known.length) {
+      const list = document.createElement("div");
+      list.className = "recent-list";
+      for (const entry of known) {
+        const row = action("", () => open(entry.motion));
+        row.className = "recent-row";
+        row.dataset.key = "recent:" + entry.motion.id;
+        const name = document.createElement("strong");
+        name.textContent = entry.motion.name;
+        const where = document.createElement("small");
+        where.textContent = [entry.pattern, entry.position, [...entry.areas][0]].filter(Boolean).join(" · ");
+        row.append(name, where);
+        list.append(row);
+      }
+      panel.append(heading("Recently opened"), list);
+    }
+
+    const everything = action(`Browse all ${index.length} exercises`, () => {
+      browsing = true;
+      refresh();
+      focusResults();
+    });
+    everything.dataset.key = "browse-all";
+    everything.classList.add("browse-all");
+    panel.append(everything);
+    return panel;
+  }
+
+  /** The next choices for a list that is still long, each with the number of clips it would leave. */
+  function narrowing(listed: number) {
+    const rows: HTMLElement[] = [];
+    // After an area the goal says most, and after a goal the area. The sidebar shows the first two.
+    const order: FinderFacetKey[] = ["area", "goal", "position", "equipment", "difficulty"];
+    for (const facet of order.map(key => offered.find(f => f.key === key)!)) {
+      if (facet.options.some(option => option.selected)) continue;
+      const useful = facet.options.filter(option => option.count > 0 && option.count < listed);
+      if (!useful.length) continue;
+      const row = document.createElement("div");
+      row.className = "narrow-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", facet.label);
+      const label = document.createElement("span");
+      label.textContent = facet.label;
+      row.append(label, ...useful.map(option => choice(facet, option, "btn guided-chip", () => choose(facet.key, option.value))));
+      rows.push(row);
+    }
+    if (!rows.length) return null;
+    const panel = document.createElement("div");
+    panel.className = "narrow-more";
+    panel.setAttribute("role", "group");
+    panel.setAttribute("aria-label", "Narrow it down");
+    panel.append(heading("Narrow it down"), ...rows);
+    return panel;
+  }
+
   function describeGuide(guide: Guide) {
     const info = document.createElement("div");
     info.className = "search-guide";
@@ -233,7 +384,15 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     shoulders.hidden = selected !== "anatomy" || !!filters.area || !result.results.some(r => r.entry.areas.has("Shoulder"));
     shown = result.related;
     kept = result.kept;
-    const active = Boolean(input.value || shown || chips.length || selected);
+    // Count each remaining choice against everything else applied, with the list's own search.
+    const guided: FinderFilters = {};
+    for (const key of FINDER_FACETS) if (filters[key]) guided[key] = filters[key];
+    offered = facetsFor(others => {
+      const rest: Filters = { ...filters };
+      for (const key of FINDER_FACETS) delete rest[key];
+      return search(entries, input.value, { ...rest, ...others }, support.checked, anchor).results.map(row => row.entry);
+    }, guided);
+    const active = Boolean(input.value || shown || chips.length || selected || browsing);
     el("related-controls").hidden = !shown;
     relatedButton.disabled = !relationships.has(currentId);
     relatedButton.textContent = shown?.id === currentId ? "All exercises" : "Related";
@@ -266,7 +425,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
         feature.focus();
       }));
     }
-    return { matches, custom, reasons, active, guide };
+    return { matches, custom, reasons, active, guide, browsing: browsing && !(input.value || shown || chips.length || selected) };
   }
 
   function upsert(entry: MotionEntry) {
@@ -280,5 +439,5 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     feature.focus();
   }
 
-  return { find, clear, showMuscle, related, showRelated, upsert, selectedFeature, showFeatures };
+  return { find, clear, showMuscle, related, showRelated, upsert, selectedFeature, showFeatures, start, narrowing, opened };
 }
