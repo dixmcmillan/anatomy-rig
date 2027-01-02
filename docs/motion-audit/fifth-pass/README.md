@@ -121,7 +121,7 @@ Each changed clip was played at 1x in headless Chromium, once through and then w
 
 ## Left
 
-- **Other supine clips that share the lying pose** were not on the list and are unchanged: `supine-sciatic-knee-glide`, `supine-bent-knee-hip-flexion-pails-rails`, `modified-curl-up`, `pilates-single-leg-circle` and the supine distraction clips among them. They should be measured for the same cause.
+- **Other supine clips that share the lying pose** were not on the list and are unchanged: `supine-sciatic-knee-glide`, `supine-bent-knee-hip-flexion-pails-rails`, `modified-curl-up`, `pilates-single-leg-circle` and the supine distraction clips among them. They should be measured for the same cause. [Since measured and fixed.](../supine-rest/README.md)
 - **`bent-knee-curl-up`** holds its arms 153 above the floor at rest, by design.
 - **Waypoints are 0.1 to 0.125 s apart and linear**, so a limb changes speed in small steps at each one. Nothing shows at 1x, but the largest change from one frame to the next is larger than in the old three-key curves: 5.2 against 2.4 in the heel slide, and 8.3 against 2.6 at the crawl's knee.
 
