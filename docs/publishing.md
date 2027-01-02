@@ -4,7 +4,7 @@
 
 1. **npm package (`anatomy-rig-viewer`)** — built from [`viewer/`](../viewer/package.json), exposing:
    - `anatomy-rig-viewer` (`MovementViewer`, `mountMovementViewer`, `attachPostMessageBridge`, `RigSolver`, and types) with `three` and `@types/three` (`>=0.175.0 <0.190.0`, tested on `0.186.x`) as optional peer dependencies. TypeScript consumers importing `anatomy-rig-viewer` should install `@types/three` alongside `three`; `"anatomy-rig-viewer/registry"` requires neither.
-   - `anatomy-rig-viewer/registry` — a zero-`three`, browser-free ESM entry point (`validateMotionManifest`, `parseMotionManifest`, `createMotionRegistry`, `resolveAssetUrl`, `resolveViewerThemePalette`) safe for Cloudflare Worker / Node SSR.
+   - `anatomy-rig-viewer/registry` — a zero-`three`, browser-free ESM entry point (`validateMotionManifest`, `parseMotionManifest`, `createMotionRegistry`, `resolveAssetUrl`, `resolveViewerThemePalette`, and the [movement finder](movement-finder.md) `createMovementFinder`) safe for Cloudflare Worker / Node SSR.
 2. **Static 3D asset bundle (`dist/`)** — compiled by Blender (`make build`):
    - `base-figure.glb`
    - `muscle-mask.png`

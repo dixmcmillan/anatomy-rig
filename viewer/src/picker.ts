@@ -126,7 +126,7 @@ const STYLE = `
   width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--arp-border);
   background: var(--arp-panel); color: var(--arp-text);
 }
-.arp-find { min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+.arp-find { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
 .arp-find h3 { font-size: 13px; margin-bottom: 8px; }
 .arp-list { display: grid; gap: 6px; }
 .arp-row {
@@ -161,7 +161,7 @@ const STYLE = `
 .arp-more { justify-self: start; margin-top: 4px; }
 .arp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container (max-width: 680px) {
-  .arp-body { display: block; overflow-y: auto; }
+  .arp-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
   .arp-preview {
     position: sticky; top: 0; z-index: 2; overflow: visible; padding: 10px 12px; gap: 8px;
     background: var(--arp-bg); border-right: 0; border-bottom: 1px solid var(--arp-border);
