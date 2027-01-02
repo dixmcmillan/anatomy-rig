@@ -77,86 +77,89 @@ const FEW = 8;
 
 const STYLE = `
 :host { display: block; height: 100%; min-height: 0; }
+/* A host sets the --arp-* properties on its container. The values here are only the defaults. */
 .arp {
-  --arp-bg: #0f131a; --arp-panel: #161c26; --arp-raised: #1f2735; --arp-border: #263042;
-  --arp-text: #e6ebf2; --arp-muted: #9aa6ba; --arp-accent: #4f9cf9; --arp-on-accent: #08101c; --arp-note: #9ecbff;
+  --_bg: var(--arp-bg, #0f131a); --_panel: var(--arp-panel, #161c26); --_raised: var(--arp-raised, #1f2735);
+  --_border: var(--arp-border, #263042); --_text: var(--arp-text, #e6ebf2); --_muted: var(--arp-muted, #9aa6ba);
+  --_accent: var(--arp-accent, #4f9cf9); --_on-accent: var(--arp-on-accent, #08101c); --_note: var(--arp-note, #9ecbff);
   box-sizing: border-box; display: flex; flex-direction: column; height: 100%; min-height: 0;
-  background: var(--arp-bg); color: var(--arp-text); border: 1px solid var(--arp-border); border-radius: 14px;
+  background: var(--_bg); color: var(--_text); border: 1px solid var(--_border); border-radius: 14px;
   font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; overflow: hidden;
   container-type: inline-size;
 }
 .arp.arp-light {
-  --arp-bg: #f5f6f8; --arp-panel: #ffffff; --arp-raised: #eceff3; --arp-border: #cfd6e0;
-  --arp-text: #1e293b; --arp-muted: #556070; --arp-accent: #2850c8; --arp-on-accent: #ffffff; --arp-note: #2850c8;
+  --_bg: var(--arp-bg, #f5f6f8); --_panel: var(--arp-panel, #ffffff); --_raised: var(--arp-raised, #eceff3);
+  --_border: var(--arp-border, #cfd6e0); --_text: var(--arp-text, #1e293b); --_muted: var(--arp-muted, #556070);
+  --_accent: var(--arp-accent, #2850c8); --_on-accent: var(--arp-on-accent, #ffffff); --_note: var(--arp-note, var(--_accent));
 }
 .arp.arp-sheet { position: fixed; inset: 0; z-index: 1000; height: 100dvh; border: 0; border-radius: 0; }
 .arp *, .arp *::before { box-sizing: border-box; }
 .arp [hidden] { display: none !important; }
-.arp :is(button, input, select, summary):focus-visible { outline: 2px solid var(--arp-accent); outline-offset: 2px; }
+.arp :is(button, input, select, summary):focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
 .arp button, .arp input, .arp select { font: inherit; color: inherit; }
 .arp h2, .arp h3, .arp p, .arp ul, .arp ol { margin: 0; padding: 0; }
 .arp ul, .arp ol { list-style: none; }
 .arp-head {
   display: flex; align-items: center; gap: 10px; padding: 10px 14px;
-  background: var(--arp-panel); border-bottom: 1px solid var(--arp-border);
+  background: var(--_panel); border-bottom: 1px solid var(--_border);
 }
 .arp-head h2 { font-size: 16px; }
-.arp-for { color: var(--arp-muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arp-for { color: var(--_muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arp-btn {
-  min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--arp-border);
-  background: var(--arp-raised); cursor: pointer; white-space: nowrap;
+  min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--_border);
+  background: var(--_raised); cursor: pointer; white-space: nowrap;
 }
-.arp-btn:hover { border-color: var(--arp-accent); }
-.arp-btn.arp-primary { background: var(--arp-accent); border-color: var(--arp-accent); color: var(--arp-on-accent); font-weight: 600; }
+.arp-btn:hover { border-color: var(--_accent); }
+.arp-btn.arp-primary { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); font-weight: 600; }
 .arp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 42%) minmax(0, 1fr); }
-.arp-preview { display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--arp-border); }
-.arp-stage { position: relative; flex: 1; min-height: 220px; border-radius: 10px; overflow: hidden; background: var(--arp-panel); border: 1px solid var(--arp-border); }
+.arp-preview { display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--_border); }
+.arp-stage { position: relative; flex: 1; min-height: 220px; border-radius: 10px; overflow: hidden; background: var(--_panel); border: 1px solid var(--_border); }
 .arp-stage canvas { display: block; }
-.arp-stage-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--arp-muted); pointer-events: none; }
+.arp-stage-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--_muted); pointer-events: none; }
 .arp-selected { display: flex; align-items: center; gap: 10px; }
 .arp-selected-text { flex: 1; min-width: 0; }
 .arp-selected-name { font-weight: 600; }
-.arp-selected-note, .arp-note, .arp-detail { color: var(--arp-muted); font-size: 12.5px; }
-.arp-note { color: var(--arp-note); }
-.arp-options { border: 1px solid var(--arp-border); border-radius: 10px; background: var(--arp-panel); }
+.arp-selected-note, .arp-note, .arp-detail { color: var(--_muted); font-size: 12.5px; }
+.arp-note { color: var(--_note); }
+.arp-options { border: 1px solid var(--_border); border-radius: 10px; background: var(--_panel); }
 .arp-options summary { min-height: 44px; padding: 11px 12px; cursor: pointer; }
 .arp-option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
-.arp-option-grid label { display: grid; gap: 4px; font-size: 12.5px; color: var(--arp-muted); }
+.arp-option-grid label { display: grid; gap: 4px; font-size: 12.5px; color: var(--_muted); }
 .arp select, .arp-search {
-  width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--arp-border);
-  background: var(--arp-panel); color: var(--arp-text);
+  width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--_border);
+  background: var(--_panel); color: var(--_text);
 }
 .arp-find { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
 .arp-find h3 { font-size: 13px; margin-bottom: 8px; }
 .arp-list { display: grid; gap: 6px; }
 .arp-row {
-  display: flex; align-items: stretch; gap: 6px; border: 1px solid var(--arp-border); border-radius: 10px;
-  background: var(--arp-panel); padding: 4px;
+  display: flex; align-items: stretch; gap: 6px; border: 1px solid var(--_border); border-radius: 10px;
+  background: var(--_panel); padding: 4px;
 }
-.arp-row.arp-current { border-color: var(--arp-accent); box-shadow: inset 0 0 0 1px var(--arp-accent); }
+.arp-row.arp-current { border-color: var(--_accent); box-shadow: inset 0 0 0 1px var(--_accent); }
 .arp-pick {
   flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 4px 6px;
   border: 0; border-radius: 7px; background: transparent; text-align: left; cursor: pointer;
 }
-.arp-pick:hover { background: var(--arp-raised); }
-.arp-poster { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 6px; background: var(--arp-raised); }
+.arp-pick:hover { background: var(--_raised); }
+.arp-poster { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 6px; background: var(--_raised); }
 .arp-no-posters .arp-poster { display: none; }
 .arp-text { display: grid; min-width: 0; }
 .arp-name { font-weight: 600; overflow-wrap: anywhere; }
 .arp-use { align-self: center; }
 .arp-facets { display: grid; gap: 8px; margin-top: 10px; }
 .arp-facet { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.arp-facet-label { width: 84px; flex: none; color: var(--arp-muted); font-size: 12.5px; }
+.arp-facet-label { width: 84px; flex: none; color: var(--_muted); font-size: 12.5px; }
 .arp-chip {
-  min-height: 36px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--arp-border);
-  background: var(--arp-panel); cursor: pointer; white-space: nowrap; flex: none;
+  min-height: 36px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--_border);
+  background: var(--_panel); cursor: pointer; white-space: nowrap; flex: none;
 }
-.arp-chip:hover { border-color: var(--arp-accent); }
-.arp-chip[aria-pressed="true"] { background: var(--arp-accent); border-color: var(--arp-accent); color: var(--arp-on-accent); font-weight: 600; }
+.arp-chip:hover { border-color: var(--_accent); }
+.arp-chip[aria-pressed="true"] { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); font-weight: 600; }
 .arp-chip small { opacity: 0.75; font-size: 12px; margin-left: 3px; }
 .arp-active { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.arp-count { color: var(--arp-muted); font-size: 12.5px; margin: 10px 0 6px; }
-.arp-guide { border: 1px solid var(--arp-border); border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.arp-count { color: var(--_muted); font-size: 12.5px; margin: 10px 0 6px; }
+.arp-guide { border: 1px solid var(--_border); border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .arp-guide p { flex-basis: 100%; }
 .arp-more { justify-self: start; margin-top: 4px; }
 .arp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -164,7 +167,7 @@ const STYLE = `
   .arp-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
   .arp-preview {
     position: sticky; top: 0; z-index: 2; overflow: visible; padding: 10px 12px; gap: 8px;
-    background: var(--arp-bg); border-right: 0; border-bottom: 1px solid var(--arp-border);
+    background: var(--_bg); border-right: 0; border-bottom: 1px solid var(--_border);
   }
   .arp-stage { flex: none; height: 26dvh; min-height: 150px; max-height: 240px; }
   .arp-find { overflow: visible; padding: 12px; }
