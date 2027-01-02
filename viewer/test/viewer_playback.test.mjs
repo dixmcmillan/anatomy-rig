@@ -115,3 +115,28 @@ test("resuming a looping GLB at its endpoint advances into the first phase", asy
   assertPhase(viewer, entry.phases[0]);
   assert.deepEqual([...viewer.muscleStateArray], [0, 1, 1]);
 });
+
+test("a phase loop keeps its own caption and highlights at the loop end", async () => {
+  const viewer = await loadPausedViewer();
+  const [phase, next] = entry.phases.slice(1);
+  viewer.setLoopRange({ start: phase.t, end: next.t });
+  viewer.play();
+  for (let lap = 0; lap < 2; lap++) {
+    // Land inside the 0.1 ms before the end, where the next phase would already count.
+    viewer.advancePlayback(next.t - 5e-5 - viewer.action.time);
+    viewer.emitFrameState();
+    assert.ok(viewer.action.time < next.t, "must not wrap early");
+    assertPhase(viewer, phase);
+    viewer.advancePlayback(1 / 60);
+    viewer.emitFrameState();
+    assert.equal(viewer.action.time, phase.t);
+    assertPhase(viewer, phase);
+  }
+
+  // A paused frame on the end itself still belongs to the loop.
+  viewer.pause();
+  viewer.seek(next.t);
+  assertPhase(viewer, phase);
+  viewer.setLoopRange(null);
+  assertPhase(viewer, next);
+});
