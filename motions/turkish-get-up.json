@@ -3,7 +3,7 @@
   "name": "Full Turkish Get-Up",
   "description": "Rise from the back through left elbow, palm and knee support to stand with a kettlebell overhead. Reverse the sequence to finish on the back.",
   "fps": 24,
-  "duration_s": 26.25,
+  "duration_s": 33.083333,
   "loop": false,
   "ground_contact": "none",
   "accessories": [
@@ -78,7 +78,7 @@
       }
     },
     {
-      "t": 0.333333,
+      "t": 1,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -132,7 +132,7 @@
       }
     },
     {
-      "t": 0.5,
+      "t": 1.166667,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -189,7 +189,7 @@
       }
     },
     {
-      "t": 0.666667,
+      "t": 1.333333,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -246,7 +246,7 @@
       }
     },
     {
-      "t": 0.833333,
+      "t": 1.5,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -303,7 +303,7 @@
       }
     },
     {
-      "t": 1,
+      "t": 1.666667,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -360,7 +360,7 @@
       }
     },
     {
-      "t": 1.166667,
+      "t": 1.833333,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -417,7 +417,7 @@
       }
     },
     {
-      "t": 1.333333,
+      "t": 2,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -474,7 +474,7 @@
       }
     },
     {
-      "t": 1.5,
+      "t": 2.166667,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -531,7 +531,7 @@
       }
     },
     {
-      "t": 1.666667,
+      "t": 2.333333,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -588,7 +588,7 @@
       }
     },
     {
-      "t": 1.833333,
+      "t": 2.5,
       "label": "Roll to left elbow",
       "cue": "Press through your right foot.",
       "easing": "linear",
@@ -645,7 +645,7 @@
       }
     },
     {
-      "t": 2,
+      "t": 2.666667,
       "label": "Left forearm",
       "cue": "Pause.",
       "easing": "linear",
@@ -702,7 +702,7 @@
       }
     },
     {
-      "t": 2.333333,
+      "t": 3.666667,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -759,7 +759,7 @@
       }
     },
     {
-      "t": 2.5,
+      "t": 3.833333,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -816,7 +816,7 @@
       }
     },
     {
-      "t": 2.583333,
+      "t": 3.916667,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -873,7 +873,7 @@
       }
     },
     {
-      "t": 2.625,
+      "t": 3.958333,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -930,7 +930,7 @@
       }
     },
     {
-      "t": 2.666667,
+      "t": 4,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -987,7 +987,7 @@
       }
     },
     {
-      "t": 2.75,
+      "t": 4.083333,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1044,7 +1044,7 @@
       }
     },
     {
-      "t": 2.833333,
+      "t": 4.166667,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1101,7 +1101,7 @@
       }
     },
     {
-      "t": 3,
+      "t": 4.333333,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1158,7 +1158,7 @@
       }
     },
     {
-      "t": 3.083333,
+      "t": 4.416667,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1215,7 +1215,7 @@
       }
     },
     {
-      "t": 3.166667,
+      "t": 4.5,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1272,7 +1272,7 @@
       }
     },
     {
-      "t": 3.333333,
+      "t": 4.666667,
       "label": "Press to sit",
       "cue": "Straighten your left arm.",
       "easing": "linear",
@@ -1329,7 +1329,7 @@
       }
     },
     {
-      "t": 3.5,
+      "t": 4.833333,
       "label": "Tall sit",
       "cue": "Pause.",
       "easing": "linear",
@@ -1386,7 +1386,7 @@
       }
     },
     {
-      "t": 3.833333,
+      "t": 5.833333,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1443,7 +1443,7 @@
       }
     },
     {
-      "t": 4,
+      "t": 6,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1500,7 +1500,7 @@
       }
     },
     {
-      "t": 4.166667,
+      "t": 6.166667,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1557,7 +1557,7 @@
       }
     },
     {
-      "t": 4.333333,
+      "t": 6.333333,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1614,7 +1614,7 @@
       }
     },
     {
-      "t": 4.5,
+      "t": 6.5,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1671,7 +1671,7 @@
       }
     },
     {
-      "t": 4.666667,
+      "t": 6.666667,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1728,7 +1728,7 @@
       }
     },
     {
-      "t": 4.833333,
+      "t": 6.833333,
       "label": "Lift the hips",
       "cue": "Lift hips, then pause.",
       "easing": "linear",
@@ -1785,7 +1785,7 @@
       }
     },
     {
-      "t": 5.041667,
+      "t": 7.041667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -1842,7 +1842,7 @@
       }
     },
     {
-      "t": 5.166667,
+      "t": 7.166667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -1900,7 +1900,7 @@
       }
     },
     {
-      "t": 5.270833,
+      "t": 7.270833,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -1958,7 +1958,7 @@
       }
     },
     {
-      "t": 5.375,
+      "t": 7.375,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2016,7 +2016,7 @@
       }
     },
     {
-      "t": 5.416667,
+      "t": 7.416667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2074,7 +2074,7 @@
       }
     },
     {
-      "t": 5.458333,
+      "t": 7.458333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2132,7 +2132,7 @@
       }
     },
     {
-      "t": 5.5,
+      "t": 7.5,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2190,7 +2190,7 @@
       }
     },
     {
-      "t": 5.666667,
+      "t": 7.666667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2248,7 +2248,7 @@
       }
     },
     {
-      "t": 5.833333,
+      "t": 7.833333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2306,7 +2306,7 @@
       }
     },
     {
-      "t": 5.958333,
+      "t": 7.958333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2363,7 +2363,7 @@
       }
     },
     {
-      "t": 6.027778,
+      "t": 8.027778,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2420,7 +2420,7 @@
       }
     },
     {
-      "t": 6.097222,
+      "t": 8.097222,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2477,7 +2477,7 @@
       }
     },
     {
-      "t": 6.166667,
+      "t": 8.166667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2535,7 +2535,7 @@
       }
     },
     {
-      "t": 6.236111,
+      "t": 8.236111,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2593,7 +2593,7 @@
       }
     },
     {
-      "t": 6.305556,
+      "t": 8.305556,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2651,7 +2651,7 @@
       }
     },
     {
-      "t": 6.375,
+      "t": 8.375,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2709,7 +2709,7 @@
       }
     },
     {
-      "t": 6.5,
+      "t": 8.5,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2764,7 +2764,7 @@
       }
     },
     {
-      "t": 6.625,
+      "t": 8.625,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2820,7 +2820,7 @@
       }
     },
     {
-      "t": 6.791667,
+      "t": 8.791667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2876,7 +2876,7 @@
       }
     },
     {
-      "t": 6.916667,
+      "t": 8.916667,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2932,7 +2932,7 @@
       }
     },
     {
-      "t": 7.083333,
+      "t": 9.083333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -2990,7 +2990,7 @@
       }
     },
     {
-      "t": 7.208333,
+      "t": 9.208333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -3048,7 +3048,7 @@
       }
     },
     {
-      "t": 7.333333,
+      "t": 9.333333,
       "label": "Sweep under",
       "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
@@ -3106,7 +3106,7 @@
       }
     },
     {
-      "t": 7.5,
+      "t": 9.5,
       "label": "Three points",
       "cue": "Balance.",
       "easing": "linear",
@@ -3163,7 +3163,7 @@
       }
     },
     {
-      "t": 7.833333,
+      "t": 10.5,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3220,7 +3220,7 @@
       }
     },
     {
-      "t": 8,
+      "t": 10.666667,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3278,7 +3278,7 @@
       }
     },
     {
-      "t": 8.166667,
+      "t": 10.833333,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3336,7 +3336,7 @@
       }
     },
     {
-      "t": 8.291667,
+      "t": 10.958333,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3394,7 +3394,7 @@
       }
     },
     {
-      "t": 8.458333,
+      "t": 11.125,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3452,7 +3452,7 @@
       }
     },
     {
-      "t": 8.625,
+      "t": 11.291667,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3510,7 +3510,7 @@
       }
     },
     {
-      "t": 8.791667,
+      "t": 11.458333,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3568,7 +3568,7 @@
       }
     },
     {
-      "t": 8.916667,
+      "t": 11.583333,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3626,7 +3626,7 @@
       }
     },
     {
-      "t": 9.083333,
+      "t": 11.75,
       "label": "Lift the hand",
       "cue": "Bring your chest upright.",
       "easing": "linear",
@@ -3684,7 +3684,7 @@
       }
     },
     {
-      "t": 9.25,
+      "t": 11.916667,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3735,7 +3735,7 @@
       }
     },
     {
-      "t": 9.416667,
+      "t": 12.083333,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3786,7 +3786,7 @@
       }
     },
     {
-      "t": 9.541667,
+      "t": 12.208333,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3837,7 +3837,7 @@
       }
     },
     {
-      "t": 9.708333,
+      "t": 12.375,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3888,7 +3888,7 @@
       }
     },
     {
-      "t": 9.875,
+      "t": 12.541667,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3939,7 +3939,7 @@
       }
     },
     {
-      "t": 10,
+      "t": 12.666667,
       "label": "Pivot left shin",
       "cue": "Tuck toes under.",
       "easing": "linear",
@@ -3990,7 +3990,7 @@
       }
     },
     {
-      "t": 10.166667,
+      "t": 12.833333,
       "label": "Half kneel",
       "cue": "Balance.",
       "easing": "linear",
@@ -4039,7 +4039,7 @@
       }
     },
     {
-      "t": 10.541667,
+      "t": 13.833333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4088,7 +4088,7 @@
       }
     },
     {
-      "t": 10.708333,
+      "t": 14,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4137,7 +4137,7 @@
       }
     },
     {
-      "t": 10.875,
+      "t": 14.166667,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4186,7 +4186,7 @@
       }
     },
     {
-      "t": 11.041667,
+      "t": 14.333333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4235,7 +4235,7 @@
       }
     },
     {
-      "t": 11.166667,
+      "t": 14.458333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4284,7 +4284,7 @@
       }
     },
     {
-      "t": 11.25,
+      "t": 14.541667,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4333,7 +4333,7 @@
       }
     },
     {
-      "t": 11.333333,
+      "t": 14.625,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4382,7 +4382,7 @@
       }
     },
     {
-      "t": 11.458333,
+      "t": 14.75,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4430,7 +4430,7 @@
       }
     },
     {
-      "t": 11.541667,
+      "t": 14.833333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4478,7 +4478,7 @@
       }
     },
     {
-      "t": 11.625,
+      "t": 14.916667,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4526,7 +4526,7 @@
       }
     },
     {
-      "t": 11.666667,
+      "t": 14.958333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4574,7 +4574,7 @@
       }
     },
     {
-      "t": 11.75,
+      "t": 15.041667,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4622,7 +4622,7 @@
       }
     },
     {
-      "t": 11.833333,
+      "t": 15.125,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4670,7 +4670,7 @@
       }
     },
     {
-      "t": 11.916667,
+      "t": 15.208333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4718,7 +4718,7 @@
       }
     },
     {
-      "t": 12.041667,
+      "t": 15.333333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4767,7 +4767,7 @@
       }
     },
     {
-      "t": 12.166667,
+      "t": 15.458333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4816,7 +4816,7 @@
       }
     },
     {
-      "t": 12.291667,
+      "t": 15.583333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4865,7 +4865,7 @@
       }
     },
     {
-      "t": 12.416667,
+      "t": 15.708333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4914,7 +4914,7 @@
       }
     },
     {
-      "t": 12.5,
+      "t": 15.791667,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -4963,7 +4963,7 @@
       }
     },
     {
-      "t": 12.583333,
+      "t": 15.875,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -5011,7 +5011,7 @@
       }
     },
     {
-      "t": 12.666667,
+      "t": 15.958333,
       "label": "Stand",
       "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
@@ -5058,7 +5058,7 @@
       }
     },
     {
-      "t": 12.75,
+      "t": 16.041667,
       "label": "Stand tall",
       "cue": "Keep reaching up.",
       "easing": "linear",
@@ -5104,7 +5104,7 @@
       }
     },
     {
-      "t": 13.5,
+      "t": 17.041667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5150,7 +5150,7 @@
       }
     },
     {
-      "t": 13.583333,
+      "t": 17.125,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5197,7 +5197,7 @@
       }
     },
     {
-      "t": 13.666667,
+      "t": 17.208333,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5245,7 +5245,7 @@
       }
     },
     {
-      "t": 13.75,
+      "t": 17.291667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5294,7 +5294,7 @@
       }
     },
     {
-      "t": 13.833333,
+      "t": 17.375,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5343,7 +5343,7 @@
       }
     },
     {
-      "t": 13.958333,
+      "t": 17.5,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5392,7 +5392,7 @@
       }
     },
     {
-      "t": 14.083333,
+      "t": 17.625,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5441,7 +5441,7 @@
       }
     },
     {
-      "t": 14.208333,
+      "t": 17.75,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5490,7 +5490,7 @@
       }
     },
     {
-      "t": 14.333333,
+      "t": 17.875,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5538,7 +5538,7 @@
       }
     },
     {
-      "t": 14.416667,
+      "t": 17.958333,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5586,7 +5586,7 @@
       }
     },
     {
-      "t": 14.5,
+      "t": 18.041667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5634,7 +5634,7 @@
       }
     },
     {
-      "t": 14.583333,
+      "t": 18.125,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5682,7 +5682,7 @@
       }
     },
     {
-      "t": 14.625,
+      "t": 18.166667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5730,7 +5730,7 @@
       }
     },
     {
-      "t": 14.708333,
+      "t": 18.25,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5778,7 +5778,7 @@
       }
     },
     {
-      "t": 14.791667,
+      "t": 18.333333,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5826,7 +5826,7 @@
       }
     },
     {
-      "t": 14.916667,
+      "t": 18.458333,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5875,7 +5875,7 @@
       }
     },
     {
-      "t": 15,
+      "t": 18.541667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5924,7 +5924,7 @@
       }
     },
     {
-      "t": 15.083333,
+      "t": 18.625,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -5973,7 +5973,7 @@
       }
     },
     {
-      "t": 15.208333,
+      "t": 18.75,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -6022,7 +6022,7 @@
       }
     },
     {
-      "t": 15.375,
+      "t": 18.916667,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -6071,7 +6071,7 @@
       }
     },
     {
-      "t": 15.541667,
+      "t": 19.083333,
       "label": "Step back",
       "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
@@ -6120,7 +6120,7 @@
       }
     },
     {
-      "t": 15.708333,
+      "t": 19.25,
       "label": "Half kneel",
       "cue": "Balance.",
       "easing": "linear",
@@ -6169,7 +6169,7 @@
       }
     },
     {
-      "t": 16.083333,
+      "t": 20.25,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6218,7 +6218,7 @@
       }
     },
     {
-      "t": 16.25,
+      "t": 20.416667,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6269,7 +6269,7 @@
       }
     },
     {
-      "t": 16.375,
+      "t": 20.541667,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6320,7 +6320,7 @@
       }
     },
     {
-      "t": 16.541667,
+      "t": 20.708333,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6371,7 +6371,7 @@
       }
     },
     {
-      "t": 16.708333,
+      "t": 20.875,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6422,7 +6422,7 @@
       }
     },
     {
-      "t": 16.833333,
+      "t": 21,
       "label": "Turn left shin",
       "cue": "Pivot foot inward.",
       "easing": "linear",
@@ -6473,7 +6473,7 @@
       }
     },
     {
-      "t": 17,
+      "t": 21.166667,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6524,7 +6524,7 @@
       }
     },
     {
-      "t": 17.166667,
+      "t": 21.333333,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6582,7 +6582,7 @@
       }
     },
     {
-      "t": 17.333333,
+      "t": 21.5,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6640,7 +6640,7 @@
       }
     },
     {
-      "t": 17.458333,
+      "t": 21.625,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6698,7 +6698,7 @@
       }
     },
     {
-      "t": 17.625,
+      "t": 21.791667,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6756,7 +6756,7 @@
       }
     },
     {
-      "t": 17.791667,
+      "t": 21.958333,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6814,7 +6814,7 @@
       }
     },
     {
-      "t": 17.958333,
+      "t": 22.125,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6872,7 +6872,7 @@
       }
     },
     {
-      "t": 18.083333,
+      "t": 22.25,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6930,7 +6930,7 @@
       }
     },
     {
-      "t": 18.25,
+      "t": 22.416667,
       "label": "Find the floor",
       "cue": "Reach down with left hand.",
       "easing": "linear",
@@ -6988,7 +6988,7 @@
       }
     },
     {
-      "t": 18.416667,
+      "t": 22.583333,
       "label": "Three points",
       "cue": "Balance.",
       "easing": "linear",
@@ -7045,7 +7045,7 @@
       }
     },
     {
-      "t": 18.75,
+      "t": 23.583333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7102,7 +7102,7 @@
       }
     },
     {
-      "t": 18.916667,
+      "t": 23.75,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7160,7 +7160,7 @@
       }
     },
     {
-      "t": 19.041667,
+      "t": 23.875,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7218,7 +7218,7 @@
       }
     },
     {
-      "t": 19.166667,
+      "t": 24,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7276,7 +7276,7 @@
       }
     },
     {
-      "t": 19.333333,
+      "t": 24.166667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7332,7 +7332,7 @@
       }
     },
     {
-      "t": 19.458333,
+      "t": 24.291667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7388,7 +7388,7 @@
       }
     },
     {
-      "t": 19.625,
+      "t": 24.458333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7444,7 +7444,7 @@
       }
     },
     {
-      "t": 19.75,
+      "t": 24.583333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7499,7 +7499,7 @@
       }
     },
     {
-      "t": 19.875,
+      "t": 24.708333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7557,7 +7557,7 @@
       }
     },
     {
-      "t": 19.944444,
+      "t": 24.777778,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7615,7 +7615,7 @@
       }
     },
     {
-      "t": 20.013889,
+      "t": 24.847222,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7673,7 +7673,7 @@
       }
     },
     {
-      "t": 20.083333,
+      "t": 24.916667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7731,7 +7731,7 @@
       }
     },
     {
-      "t": 20.152778,
+      "t": 24.986111,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7788,7 +7788,7 @@
       }
     },
     {
-      "t": 20.222222,
+      "t": 25.055556,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7845,7 +7845,7 @@
       }
     },
     {
-      "t": 20.291667,
+      "t": 25.125,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7902,7 +7902,7 @@
       }
     },
     {
-      "t": 20.416667,
+      "t": 25.25,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -7959,7 +7959,7 @@
       }
     },
     {
-      "t": 20.583333,
+      "t": 25.416667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8017,7 +8017,7 @@
       }
     },
     {
-      "t": 20.75,
+      "t": 25.583333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8075,7 +8075,7 @@
       }
     },
     {
-      "t": 20.791667,
+      "t": 25.625,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8133,7 +8133,7 @@
       }
     },
     {
-      "t": 20.833333,
+      "t": 25.666667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8191,7 +8191,7 @@
       }
     },
     {
-      "t": 20.875,
+      "t": 25.708333,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8249,7 +8249,7 @@
       }
     },
     {
-      "t": 20.979167,
+      "t": 25.8125,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8307,7 +8307,7 @@
       }
     },
     {
-      "t": 21.083333,
+      "t": 25.916667,
       "label": "Sweep through",
       "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
@@ -8365,7 +8365,7 @@
       }
     },
     {
-      "t": 21.208333,
+      "t": 26.041667,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8422,7 +8422,7 @@
       }
     },
     {
-      "t": 21.416667,
+      "t": 26.25,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8479,7 +8479,7 @@
       }
     },
     {
-      "t": 21.583333,
+      "t": 26.416667,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8536,7 +8536,7 @@
       }
     },
     {
-      "t": 21.75,
+      "t": 26.583333,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8593,7 +8593,7 @@
       }
     },
     {
-      "t": 21.916667,
+      "t": 26.75,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8650,7 +8650,7 @@
       }
     },
     {
-      "t": 22.083333,
+      "t": 26.916667,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8707,7 +8707,7 @@
       }
     },
     {
-      "t": 22.25,
+      "t": 27.083333,
       "label": "Lower the hips",
       "cue": "Pause, then sit down.",
       "easing": "linear",
@@ -8764,7 +8764,7 @@
       }
     },
     {
-      "t": 22.416667,
+      "t": 27.25,
       "label": "Tall sit",
       "cue": "Pause.",
       "easing": "linear",
@@ -8821,7 +8821,7 @@
       }
     },
     {
-      "t": 22.75,
+      "t": 28.25,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -8878,7 +8878,7 @@
       }
     },
     {
-      "t": 22.916667,
+      "t": 28.416667,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -8935,7 +8935,7 @@
       }
     },
     {
-      "t": 23.083333,
+      "t": 28.583333,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -8992,7 +8992,7 @@
       }
     },
     {
-      "t": 23.166667,
+      "t": 28.666667,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9049,7 +9049,7 @@
       }
     },
     {
-      "t": 23.25,
+      "t": 28.75,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9106,7 +9106,7 @@
       }
     },
     {
-      "t": 23.416667,
+      "t": 28.916667,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9163,7 +9163,7 @@
       }
     },
     {
-      "t": 23.5,
+      "t": 29,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9220,7 +9220,7 @@
       }
     },
     {
-      "t": 23.583333,
+      "t": 29.083333,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9277,7 +9277,7 @@
       }
     },
     {
-      "t": 23.625,
+      "t": 29.125,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9334,7 +9334,7 @@
       }
     },
     {
-      "t": 23.666667,
+      "t": 29.166667,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9391,7 +9391,7 @@
       }
     },
     {
-      "t": 23.75,
+      "t": 29.25,
       "label": "Return to elbow",
       "cue": "Bend your left arm.",
       "easing": "linear",
@@ -9448,7 +9448,7 @@
       }
     },
     {
-      "t": 23.916667,
+      "t": 29.416667,
       "label": "Left forearm",
       "cue": "Pause.",
       "easing": "linear",
@@ -9505,7 +9505,7 @@
       }
     },
     {
-      "t": 24.25,
+      "t": 30.416667,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9562,7 +9562,7 @@
       }
     },
     {
-      "t": 24.416667,
+      "t": 30.583333,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9619,7 +9619,7 @@
       }
     },
     {
-      "t": 24.583333,
+      "t": 30.75,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9676,7 +9676,7 @@
       }
     },
     {
-      "t": 24.75,
+      "t": 30.916667,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9733,7 +9733,7 @@
       }
     },
     {
-      "t": 24.916667,
+      "t": 31.083333,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9790,7 +9790,7 @@
       }
     },
     {
-      "t": 25.083333,
+      "t": 31.25,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9847,7 +9847,7 @@
       }
     },
     {
-      "t": 25.25,
+      "t": 31.416667,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9904,7 +9904,7 @@
       }
     },
     {
-      "t": 25.416667,
+      "t": 31.583333,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -9961,7 +9961,7 @@
       }
     },
     {
-      "t": 25.583333,
+      "t": 31.75,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -10018,7 +10018,7 @@
       }
     },
     {
-      "t": 25.75,
+      "t": 31.916667,
       "label": "Roll back",
       "cue": "Roll back. Lower your head last.",
       "easing": "linear",
@@ -10075,7 +10075,7 @@
       }
     },
     {
-      "t": 25.916667,
+      "t": 32.083333,
       "label": "Finish",
       "cue": "Rest the back on the floor with the left leg long and the right arm vertical.",
       "easing": "linear",
@@ -10129,7 +10129,7 @@
       }
     },
     {
-      "t": 26.25,
+      "t": 33.083333,
       "label": "Finish",
       "cue": "Rest the back on the floor with the left leg long and the right arm vertical.",
       "easing": "linear",

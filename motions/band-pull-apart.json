@@ -92,14 +92,14 @@
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": 76,
-        "shoulder_abduction_R": 76,
+        "shoulder_abduction_L": 73,
+        "shoulder_abduction_R": 73,
         "elbow_flexion_L": 9,
         "elbow_flexion_R": 9,
         "hand_grip_L": 66,
         "hand_grip_R": 66,
-        "shoulder_flexion_L": 25,
-        "shoulder_flexion_R": 25,
+        "shoulder_flexion_L": 60,
+        "shoulder_flexion_R": 60,
         "scapula_protraction_L": -9,
         "scapula_protraction_R": -9
       },
