@@ -87,11 +87,10 @@
       "t": 0,
       "label": "Step up",
       "cue": "Stand up and lift your right knee.",
-      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": 4.95,
         "shoulder_abduction_L": 37,
         "shoulder_abduction_R": 37,
         "elbow_flexion_L": 10,
@@ -103,10 +102,537 @@
         "neck_flexion": -10,
         "shoulder_flexion_L": 36,
         "shoulder_flexion_R": 36,
-        "hip_flexion_R": -3,
+        "hip_flexion_R": -2.57,
         "knee_flexion_R": 14,
-        "ankle_dorsiflexion_R": 9
+        "ankle_dorsiflexion_R": 5.63,
+        "toe_extension_R": 23.44
       },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.125,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.11,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 14.83,
+        "hip_flexion_L": 58.39,
+        "knee_flexion_L": 62.39,
+        "ankle_dorsiflexion_L": 18.83,
+        "neck_flexion": -9.89,
+        "shoulder_flexion_L": 35.6,
+        "shoulder_flexion_R": 35.6,
+        "hip_flexion_R": -1.28,
+        "knee_flexion_R": 16.59,
+        "ankle_dorsiflexion_R": 4.48,
+        "toe_extension_R": 25.79
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.37,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 14.36,
+        "hip_flexion_L": 56.68,
+        "knee_flexion_L": 60.68,
+        "ankle_dorsiflexion_L": 18.36,
+        "neck_flexion": -9.57,
+        "shoulder_flexion_L": 34.45,
+        "shoulder_flexion_R": 34.45,
+        "hip_flexion_R": 1.16,
+        "knee_flexion_R": 21.41,
+        "ankle_dorsiflexion_R": 0.2,
+        "toe_extension_R": 32.15
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.375,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.45,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 13.62,
+        "hip_flexion_L": 54.02,
+        "knee_flexion_L": 58.02,
+        "ankle_dorsiflexion_L": 17.62,
+        "neck_flexion": -9.08,
+        "shoulder_flexion_L": 32.68,
+        "shoulder_flexion_R": 32.68,
+        "hip_flexion_R": 2.49,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": -7.09,
+        "toe_extension_R": 39.99
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.44,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 12.66,
+        "hip_flexion_L": 50.56,
+        "knee_flexion_L": 54.56,
+        "ankle_dorsiflexion_L": 16.66,
+        "neck_flexion": -8.44,
+        "shoulder_flexion_L": 30.38,
+        "shoulder_flexion_R": 30.38,
+        "hip_flexion_R": 4.55,
+        "knee_flexion_R": 30.84,
+        "ankle_dorsiflexion_R": -6.74,
+        "toe_extension_R": 33.74
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.625,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.42,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 11.52,
+        "hip_flexion_L": 46.48,
+        "knee_flexion_L": 50.48,
+        "ankle_dorsiflexion_L": 15.52,
+        "neck_flexion": -7.68,
+        "shoulder_flexion_L": 27.65,
+        "shoulder_flexion_R": 27.65,
+        "hip_flexion_R": 10.47,
+        "knee_flexion_R": 43.61,
+        "ankle_dorsiflexion_R": -5.75,
+        "toe_extension_R": 19.99
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.39,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 10.25,
+        "hip_flexion_L": 41.91,
+        "knee_flexion_L": 45.91,
+        "ankle_dorsiflexion_L": 14.25,
+        "neck_flexion": -6.84,
+        "shoulder_flexion_L": 24.61,
+        "shoulder_flexion_R": 24.61,
+        "hip_flexion_R": 17.23,
+        "knee_flexion_R": 55.5,
+        "ankle_dorsiflexion_R": -4.24,
+        "toe_extension_R": 6.25
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 0.875,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.35,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 8.9,
+        "hip_flexion_L": 37.04,
+        "knee_flexion_L": 41.04,
+        "ankle_dorsiflexion_L": 12.9,
+        "neck_flexion": -5.93,
+        "shoulder_flexion_L": 21.36,
+        "shoulder_flexion_R": 21.36,
+        "hip_flexion_R": 23.95,
+        "knee_flexion_R": 65.42,
+        "ankle_dorsiflexion_R": -2.33,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.3,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 7.5,
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 36,
+        "ankle_dorsiflexion_L": 11.5,
+        "neck_flexion": -5,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "hip_flexion_R": 30.69,
+        "knee_flexion_R": 73.76,
+        "ankle_dorsiflexion_R": -0.13,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.125,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.25,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 6.1,
+        "hip_flexion_L": 26.96,
+        "knee_flexion_L": 30.96,
+        "ankle_dorsiflexion_L": 10.1,
+        "neck_flexion": -4.07,
+        "shoulder_flexion_L": 14.64,
+        "shoulder_flexion_R": 14.64,
+        "hip_flexion_R": 37.58,
+        "knee_flexion_R": 80.75,
+        "ankle_dorsiflexion_R": 2.24,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.2,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 4.75,
+        "hip_flexion_L": 22.09,
+        "knee_flexion_L": 26.09,
+        "ankle_dorsiflexion_L": 8.75,
+        "neck_flexion": -3.16,
+        "shoulder_flexion_L": 11.39,
+        "shoulder_flexion_R": 11.39,
+        "hip_flexion_R": 44.22,
+        "knee_flexion_R": 85.93,
+        "ankle_dorsiflexion_R": 4.67,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.375,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.15,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 3.48,
+        "hip_flexion_L": 17.52,
+        "knee_flexion_L": 21.52,
+        "ankle_dorsiflexion_L": 7.48,
+        "neck_flexion": -2.32,
+        "shoulder_flexion_L": 8.35,
+        "shoulder_flexion_R": 8.35,
+        "hip_flexion_R": 50.18,
+        "knee_flexion_R": 89.08,
+        "ankle_dorsiflexion_R": 7.04,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.1,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 2.34,
+        "hip_flexion_L": 13.44,
+        "knee_flexion_L": 17.44,
+        "ankle_dorsiflexion_L": 6.34,
+        "neck_flexion": -1.56,
+        "shoulder_flexion_L": 5.62,
+        "shoulder_flexion_R": 5.62,
+        "hip_flexion_R": 55.14,
+        "knee_flexion_R": 90.23,
+        "ankle_dorsiflexion_R": 9.24,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.06,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 1.38,
+        "hip_flexion_L": 9.98,
+        "knee_flexion_L": 13.98,
+        "ankle_dorsiflexion_L": 5.38,
+        "neck_flexion": -0.92,
+        "shoulder_flexion_L": 3.32,
+        "shoulder_flexion_R": 3.32,
+        "hip_flexion_R": 58.84,
+        "knee_flexion_R": 89.73,
+        "ankle_dorsiflexion_R": 11.15,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.03,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 0.64,
+        "hip_flexion_L": 7.32,
+        "knee_flexion_L": 11.32,
+        "ankle_dorsiflexion_L": 4.64,
+        "neck_flexion": -0.43,
+        "shoulder_flexion_L": 1.55,
+        "shoulder_flexion_R": 1.55,
+        "hip_flexion_R": 61.28,
+        "knee_flexion_R": 88.24,
+        "ankle_dorsiflexion_R": 12.66,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.875,
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.01,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 0.17,
+        "hip_flexion_L": 5.61,
+        "knee_flexion_L": 9.61,
+        "ankle_dorsiflexion_L": 4.17,
+        "neck_flexion": -0.11,
+        "shoulder_flexion_L": 0.4,
+        "shoulder_flexion_R": 0.4,
+        "hip_flexion_R": 62.6,
+        "knee_flexion_R": 86.69,
+        "ankle_dorsiflexion_R": 13.64,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -121,8 +647,7 @@
       "t": 2,
       "label": "Lower",
       "cue": "Slowly lower your right foot to the floor.",
-      "best_view": "side_left",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": -5,
         "hip_abduction_R": 5,
@@ -135,8 +660,815 @@
         "ankle_dorsiflexion_L": 4,
         "hip_flexion_R": 63,
         "knee_flexion_R": 86,
-        "ankle_dorsiflexion_R": 14
+        "ankle_dorsiflexion_R": 14,
+        "toe_extension_R": 0
       },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.125,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 0.08,
+        "hip_flexion_L": 5.27,
+        "knee_flexion_L": 9.27,
+        "ankle_dorsiflexion_L": 4.08,
+        "neck_flexion": -0.05,
+        "shoulder_flexion_L": 0.18,
+        "shoulder_flexion_R": 0.18,
+        "hip_flexion_R": 62.89,
+        "knee_flexion_R": 86.39,
+        "ankle_dorsiflexion_R": 13.87,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.01,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 0.3,
+        "hip_flexion_L": 6.06,
+        "knee_flexion_L": 10.06,
+        "ankle_dorsiflexion_L": 4.3,
+        "neck_flexion": -0.2,
+        "shoulder_flexion_L": 0.71,
+        "shoulder_flexion_R": 0.71,
+        "hip_flexion_R": 62.54,
+        "knee_flexion_R": 87.41,
+        "ankle_dorsiflexion_R": 13.48,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.03,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 0.64,
+        "hip_flexion_L": 7.32,
+        "knee_flexion_L": 11.32,
+        "ankle_dorsiflexion_L": 4.64,
+        "neck_flexion": -0.43,
+        "shoulder_flexion_L": 1.55,
+        "shoulder_flexion_R": 1.55,
+        "hip_flexion_R": 61.85,
+        "knee_flexion_R": 88.8,
+        "ankle_dorsiflexion_R": 12.87,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.05,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 1.11,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 13,
+        "ankle_dorsiflexion_L": 5.11,
+        "neck_flexion": -0.74,
+        "shoulder_flexion_L": 2.67,
+        "shoulder_flexion_R": 2.67,
+        "hip_flexion_R": 60.78,
+        "knee_flexion_R": 90.3,
+        "ankle_dorsiflexion_R": 12.07,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.625,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.07,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 1.68,
+        "hip_flexion_L": 11.05,
+        "knee_flexion_L": 15.05,
+        "ankle_dorsiflexion_L": 5.68,
+        "neck_flexion": -1.12,
+        "shoulder_flexion_L": 4.04,
+        "shoulder_flexion_R": 4.04,
+        "hip_flexion_R": 59.22,
+        "knee_flexion_R": 91.61,
+        "ankle_dorsiflexion_R": 11.1,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.1,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 2.34,
+        "hip_flexion_L": 13.44,
+        "knee_flexion_L": 17.44,
+        "ankle_dorsiflexion_L": 6.34,
+        "neck_flexion": -1.56,
+        "shoulder_flexion_L": 5.62,
+        "shoulder_flexion_R": 5.62,
+        "hip_flexion_R": 57.14,
+        "knee_flexion_R": 92.5,
+        "ankle_dorsiflexion_R": 9.99,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2.875,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.13,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 3.08,
+        "hip_flexion_L": 16.1,
+        "knee_flexion_L": 20.1,
+        "ankle_dorsiflexion_L": 7.08,
+        "neck_flexion": -2.06,
+        "shoulder_flexion_L": 7.4,
+        "shoulder_flexion_R": 7.4,
+        "hip_flexion_R": 54.53,
+        "knee_flexion_R": 92.78,
+        "ankle_dorsiflexion_R": 8.77,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.16,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 3.89,
+        "hip_flexion_L": 19,
+        "knee_flexion_L": 23,
+        "ankle_dorsiflexion_L": 7.89,
+        "neck_flexion": -2.59,
+        "shoulder_flexion_L": 9.33,
+        "shoulder_flexion_R": 9.33,
+        "hip_flexion_R": 51.43,
+        "knee_flexion_R": 92.32,
+        "ankle_dorsiflexion_R": 7.47,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.125,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.2,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 4.75,
+        "hip_flexion_L": 22.09,
+        "knee_flexion_L": 26.09,
+        "ankle_dorsiflexion_L": 8.75,
+        "neck_flexion": -3.16,
+        "shoulder_flexion_L": 11.39,
+        "shoulder_flexion_R": 11.39,
+        "hip_flexion_R": 47.91,
+        "knee_flexion_R": 91.03,
+        "ankle_dorsiflexion_R": 6.11,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.23,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 5.64,
+        "hip_flexion_L": 25.31,
+        "knee_flexion_L": 29.31,
+        "ankle_dorsiflexion_L": 9.64,
+        "neck_flexion": -3.76,
+        "shoulder_flexion_L": 13.54,
+        "shoulder_flexion_R": 13.54,
+        "hip_flexion_R": 44.06,
+        "knee_flexion_R": 88.89,
+        "ankle_dorsiflexion_R": 4.72,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.375,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.27,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 6.56,
+        "hip_flexion_L": 28.63,
+        "knee_flexion_L": 32.63,
+        "ankle_dorsiflexion_L": 10.56,
+        "neck_flexion": -4.38,
+        "shoulder_flexion_L": 15.76,
+        "shoulder_flexion_R": 15.76,
+        "hip_flexion_R": 39.99,
+        "knee_flexion_R": 85.93,
+        "ankle_dorsiflexion_R": 3.33,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.3,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 7.5,
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 36,
+        "ankle_dorsiflexion_L": 11.5,
+        "neck_flexion": -5,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "hip_flexion_R": 35.84,
+        "knee_flexion_R": 82.22,
+        "ankle_dorsiflexion_R": 1.98,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.625,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.33,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 8.44,
+        "hip_flexion_L": 35.37,
+        "knee_flexion_L": 39.37,
+        "ankle_dorsiflexion_L": 12.44,
+        "neck_flexion": -5.62,
+        "shoulder_flexion_L": 20.24,
+        "shoulder_flexion_R": 20.24,
+        "hip_flexion_R": 31.68,
+        "knee_flexion_R": 77.83,
+        "ankle_dorsiflexion_R": 0.67,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.37,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 9.36,
+        "hip_flexion_L": 38.69,
+        "knee_flexion_L": 42.69,
+        "ankle_dorsiflexion_L": 13.36,
+        "neck_flexion": -6.24,
+        "shoulder_flexion_L": 22.46,
+        "shoulder_flexion_R": 22.46,
+        "hip_flexion_R": 27.62,
+        "knee_flexion_R": 72.87,
+        "ankle_dorsiflexion_R": -0.55,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.875,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.39,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 10.25,
+        "hip_flexion_L": 41.91,
+        "knee_flexion_L": 45.91,
+        "ankle_dorsiflexion_L": 14.25,
+        "neck_flexion": -6.84,
+        "shoulder_flexion_L": 24.61,
+        "shoulder_flexion_R": 24.61,
+        "hip_flexion_R": 23.81,
+        "knee_flexion_R": 67.55,
+        "ankle_dorsiflexion_R": -1.66,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.42,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 11.11,
+        "hip_flexion_L": 45,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 15.11,
+        "neck_flexion": -7.41,
+        "shoulder_flexion_L": 26.67,
+        "shoulder_flexion_R": 26.67,
+        "hip_flexion_R": 20.36,
+        "knee_flexion_R": 62.03,
+        "ankle_dorsiflexion_R": -2.63,
+        "toe_extension_R": 0
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.125,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.44,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 11.92,
+        "hip_flexion_L": 47.9,
+        "knee_flexion_L": 51.9,
+        "ankle_dorsiflexion_L": 15.92,
+        "neck_flexion": -7.94,
+        "shoulder_flexion_L": 28.6,
+        "shoulder_flexion_R": 28.6,
+        "hip_flexion_R": 16.83,
+        "knee_flexion_R": 55.64,
+        "ankle_dorsiflexion_R": -3.43,
+        "toe_extension_R": 5.89
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.45,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 12.66,
+        "hip_flexion_L": 50.56,
+        "knee_flexion_L": 54.56,
+        "ankle_dorsiflexion_L": 16.66,
+        "neck_flexion": -8.44,
+        "shoulder_flexion_L": 30.38,
+        "shoulder_flexion_R": 30.38,
+        "hip_flexion_R": 12.85,
+        "knee_flexion_R": 47.54,
+        "ankle_dorsiflexion_R": -4.04,
+        "toe_extension_R": 18.85
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.375,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.46,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 13.32,
+        "hip_flexion_L": 52.95,
+        "knee_flexion_L": 56.95,
+        "ankle_dorsiflexion_L": 17.32,
+        "neck_flexion": -8.88,
+        "shoulder_flexion_L": 31.96,
+        "shoulder_flexion_R": 31.96,
+        "hip_flexion_R": 8.78,
+        "knee_flexion_R": 37.96,
+        "ankle_dorsiflexion_R": -4.42,
+        "toe_extension_R": 31.81
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.47,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 13.89,
+        "hip_flexion_L": 55,
+        "knee_flexion_L": 59,
+        "ankle_dorsiflexion_L": 17.89,
+        "neck_flexion": -9.26,
+        "shoulder_flexion_L": 33.33,
+        "shoulder_flexion_R": 33.33,
+        "hip_flexion_R": 2.52,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": -4.56,
+        "toe_extension_R": 37.7
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.625,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.42,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 14.36,
+        "hip_flexion_L": 56.68,
+        "knee_flexion_L": 60.68,
+        "ankle_dorsiflexion_L": 18.36,
+        "neck_flexion": -9.57,
+        "shoulder_flexion_L": 34.45,
+        "shoulder_flexion_R": 34.45,
+        "hip_flexion_R": 1.74,
+        "knee_flexion_R": 22.44,
+        "ankle_dorsiflexion_R": -0.01,
+        "toe_extension_R": 32.82
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.25,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 14.7,
+        "hip_flexion_L": 57.94,
+        "knee_flexion_L": 61.94,
+        "ankle_dorsiflexion_L": 18.7,
+        "neck_flexion": -9.8,
+        "shoulder_flexion_L": 35.29,
+        "shoulder_flexion_R": 35.29,
+        "hip_flexion_R": -0.05,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": 3.43,
+        "toe_extension_R": 27.96
+      },
+      "best_view": "side_left",
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 4.875,
+      "label": "Lower",
+      "cue": "Slowly lower your right foot to the floor.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5.05,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 14.92,
+        "hip_flexion_L": 58.73,
+        "knee_flexion_L": 62.73,
+        "ankle_dorsiflexion_L": 18.92,
+        "neck_flexion": -9.95,
+        "shoulder_flexion_L": 35.82,
+        "shoulder_flexion_R": 35.82,
+        "hip_flexion_R": -1.79,
+        "knee_flexion_R": 15.56,
+        "ankle_dorsiflexion_R": 5.19,
+        "toe_extension_R": 24.63
+      },
+      "best_view": "side_left",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -151,10 +1483,10 @@
       "t": 5,
       "label": "Step up",
       "cue": "Stand up and lift your right knee.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": -5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": 4.95,
         "shoulder_abduction_L": 37,
         "shoulder_abduction_R": 37,
         "elbow_flexion_L": 10,
@@ -166,9 +1498,10 @@
         "neck_flexion": -10,
         "shoulder_flexion_L": 36,
         "shoulder_flexion_R": 36,
-        "hip_flexion_R": -3,
+        "hip_flexion_R": -2.57,
         "knee_flexion_R": 14,
-        "ankle_dorsiflexion_R": 9
+        "ankle_dorsiflexion_R": 5.63,
+        "toe_extension_R": 23.44
       },
       "active_muscles": {
         "primary": [

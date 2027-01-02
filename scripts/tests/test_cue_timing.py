@@ -195,7 +195,9 @@ class CueTimingTests(unittest.TestCase):
         for slug in ("standing-wall-chin-tuck", "scalene-stretch"):
             with self.subTest(slug=slug):
                 motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
-                start, hold, release, end = build_runtime_manifest_entry(motion)["phases"]
+                keys = build_runtime_manifest_entry(motion)["phases"]
+                # A waypoint repeats its phase's label, so take the first key of each phase.
+                start, hold, release, end = [k for i, k in enumerate(keys) if not i or k["label"] != keys[i - 1]["label"]]
                 for phase in (start, release, end):
                     self.assertIn("trapezius_upper_L", phase["active_muscles"]["secondary"])
                 self.assertNotIn("trapezius_upper_L", hold["active_muscles"]["secondary"])
@@ -244,7 +246,9 @@ class CueTimingTests(unittest.TestCase):
         for slug, muscle in (("seated-heel-drag-hold", "hamstrings_R"), ("supine-quad-set", "quadriceps_R")):
             with self.subTest(slug=slug):
                 motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
-                start, hold, release, end = build_runtime_manifest_entry(motion)["phases"]
+                keys = build_runtime_manifest_entry(motion)["phases"]
+                # A waypoint repeats its phase's label, so take the first key of each phase.
+                start, hold, release, end = [k for i, k in enumerate(keys) if not i or k["label"] != keys[i - 1]["label"]]
                 for phase in (start, hold, end):
                     self.assertIn(muscle, phase["active_muscles"]["primary"])
                 self.assertNotIn(muscle, release["active_muscles"]["primary"])
