@@ -352,7 +352,45 @@ def sculpt_feet(surface: Surface) -> dict[int, Vector]:
     return offsets
 
 
-SCULPT_REGIONS = (sculpt_hands, sculpt_feet)
+def sculpt_neck(surface: Surface) -> dict[int, Vector]:
+    """Neck muscles, the notch between the collarbones and a firmer clavicle."""
+    mastoid, sternum = Vector((0.0600, -0.0020, 1.5720)), Vector((0.0170, -0.0740, 1.4400))
+    offsets: dict[int, Vector] = {}
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if not (1.36 < co.z < 1.61 and co.x < 0.21):
+            continue
+        if surface.weight(index, ("upper_arm",)) > 0.5:
+            continue
+        offset = Vector()
+        # Sternocleidomastoid: from behind the ear to the top of the sternum.
+        distance, along = segment_distance(co, mastoid, sternum)
+        taper = smoothstep(along / 0.18) * smoothstep((1.0 - along) / 0.12)
+        offset += normal * (0.0062 * taper * moat(distance / 0.0145))
+        # Hollow between the two muscles above the sternum, and the notch.
+        offset -= normal * (0.0040 * bell((co - Vector((0.0, -0.0790, 1.4450))).length / 0.015))
+        # Larynx, kept faint on a neutral figure.
+        offset += normal * (0.0020 * moat(co.x / 0.013) * bell((co.z - 1.492) / 0.016) * smoothstep(-co.y / 0.05))
+        # Nape: a furrow between two columns of muscle, and the bump of C7.
+        if co.y > 0.0:
+            back = smoothstep(co.y / 0.02) * bell((co.z - 1.535) / 0.04)
+            offset -= normal * (back * (0.0020 * bell(co.x / 0.010) + 0.0010 * bell((co.x - 0.046) / 0.012)))
+            offset += normal * (0.0034 * moat((co - Vector((0.0, 0.0480, 1.4700))).length / 0.016))
+        if co.y < 0.0:
+            # Collarbone: same line as refine_landmarks, drawn firmer, with a
+            # rounded end at the sternum and a hollow under the outer third.
+            front = smoothstep(-co.y / 0.06)
+            height = co.z - (1.402 + 0.33 * co.x)
+            span = smoothstep((co.x - 0.012) / 0.02) * smoothstep((0.165 - co.x) / 0.04)
+            offset += normal * (0.0054 * front * span * moat(height / 0.012))
+            offset += normal * (0.0030 * moat((co - Vector((0.0270, -0.0800, 1.4110))).length / 0.016))
+            offset -= normal * (0.0014 * front * bell((co.x - 0.135) / 0.03) * bell((height + 0.030) / 0.016))
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset, side)
+    return offsets
+
+
+SCULPT_REGIONS = (sculpt_hands, sculpt_feet, sculpt_neck)
 
 
 def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
