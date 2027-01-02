@@ -2,6 +2,8 @@
 
 **Verify the supine common fibular glide with a moving ankle first.** The [Prehab description](https://theprehabguys.com/vimeo-video/supine-peroneal-nerve-glider/) pairs active knee and ankle movement with two hands behind the thigh. Both hands stayed within 1.3 mm of the thigh in a temporary test. This changes the [H1 priority](https://github.com/dixmcmillan/anatomy-rig/blob/2a3088118eda51fe7dca0e5189b04324bc2bfae8/docs/motion-feasibility.md#L27-L31) from the fixed-foot version. [#105](https://github.com/dixmcmillan/anatomy-rig/issues/105) leaves all 16 tagged clips and their labels unchanged.
 
+> The coach these demonstrations are for now reviews them in place of a separate clinician. The [prototypes for coach review](nerve-glide-prototypes.md) show the best-supported version of each movement below, with the questions still open.
+
 ## Which movement the evidence supports
 
 ### Supine common fibular (peroneal) glide

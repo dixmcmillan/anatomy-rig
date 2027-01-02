@@ -1,6 +1,6 @@
 # M38. Seated ulnar nerve wrist pump
 
-**Defer the label decision and keep [#151](https://github.com/dixmcmillan/anatomy-rig/issues/151) open.** The sources reviewed show that the ulnar nerve can move with the wrist. None confirms the ulnar nerve glide label for this seated, unassisted wrist cycle. Keep the existing name, `nerve-glide` tag and range pending clinical review.
+**Defer the label decision and keep [#151](https://github.com/dixmcmillan/anatomy-rig/issues/151) open.** The sources reviewed show that the ulnar nerve can move with the wrist. None confirms the ulnar nerve glide label for this seated, unassisted wrist cycle. Keep the existing name, `nerve-glide` tag and range pending clinical review. The [coach review page](nerve-glide-prototypes.md#151-seated-ulnar-wrist-pump-label) recommends keeping all three and gives the alternative name.
 
 ## What moves in the clip
 
