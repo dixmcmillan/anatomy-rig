@@ -86,7 +86,7 @@ const picker = await mountMovementPicker(container, {
 - `startPhase` is an index into the clip's phases and `startTime` is where that phase begins.
 - On a phone-width screen the picker becomes a full-height sheet with two best matches, and each
   filter's chips stay on one line and scroll sideways. Set `layout` to `"inline"` or `"sheet"` to decide yourself.
-- `theme` takes the viewer's presets. Override the `--arp-*` custom properties on the container to match a brand.
+- `theme` takes the viewer's presets. To use a host's own colours, see [Match a brand](#match-a-brand).
 - `initial` reopens the picker on an earlier choice. `picker.setExercise()` asks about another exercise.
 - Rows show `posters/<id>.webp` from the asset base when the bundle was published with posters, and
   hide the image when it is missing. Pass `posters: false` to skip the request.
@@ -102,6 +102,44 @@ the host passes `onClose`.
 
 To try it against a local build, run `make viewer-dev` and open `/picker.html?exercise=Goblet%20Squat`.
 Add `&theme=light` for the light theme.
+
+### Match a brand
+
+`theme` picks the dark or light defaults. To change a colour, set its custom property on the container
+passed to `mountMovementPicker`, or on any element above it. The value inherits into the picker's
+shadow root. A property left unset keeps the theme's default.
+
+```css
+#clip-picker {
+  --arp-accent: #2dd4bf;
+  --arp-on-accent: #042f2a;
+  --arp-note: #99f6e4;
+}
+```
+
+| Desktop, dark theme with the three properties above | Phone |
+| --- | --- |
+| ![The picker with a teal accent on a desktop](movement-finder/picker-brand-desktop.png) | ![The picker with a teal accent on a phone](movement-finder/picker-brand-phone.png) |
+
+| Property | What it colours | Dark | Light |
+| --- | --- | --- | --- |
+| `--arp-accent` | Primary buttons, selected chips, the selected row's outline, hover borders, the focus ring | `#4f9cf9` | `#2850c8` |
+| `--arp-on-accent` | Text on the accent | `#08101c` | `#ffffff` |
+| `--arp-note` | The reason under a clip's name | `#9ecbff` | The accent |
+| `--arp-bg` | The picker's own background | `#0f131a` | `#f5f6f8` |
+| `--arp-panel` | The header, rows, chips, inputs and the preview's frame | `#161c26` | `#ffffff` |
+| `--arp-raised` | Secondary buttons, the row under the pointer, the poster tile | `#1f2735` | `#eceff3` |
+| `--arp-border` | Every border and divider | `#263042` | `#cfd6e0` |
+| `--arp-text` | Main text | `#e6ebf2` | `#1e293b` |
+| `--arp-muted` | Labels, counts and other secondary text | `#9aa6ba` | `#556070` |
+
+Every colour in the picker's own interface comes from these nine. The picker does not check contrast,
+so pick an `--arp-on-accent` that reads on your accent. Two things stay outside them:
+
+- The 3D preview takes its figure, muscle highlight and floor colours from `theme`. The light theme
+  also paints its own pale backdrop behind the figure, and the dark theme shows `--arp-panel`.
+- Parts the browser draws, such as an open dropdown list and the scrollbars, follow the host page's
+  `color-scheme`.
 
 ## The library's guided start
 

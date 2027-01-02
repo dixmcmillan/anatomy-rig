@@ -73,3 +73,53 @@ test("the embeddable picker offers best matches, narrows with filters and return
   await sheet.getByRole("button", { name: "Close", exact: true }).tap();
   await phone.getByRole("region", { name: "Pick a 3D clip" }).waitFor({ state: "detached" });
 });
+
+// One clip is enough to draw every coloured part, so this needs no built assets.
+const manifest = {
+  schema_version: "1.0.0", base_figure: "base-figure.glb", muscle_zones: [],
+  motions: [{
+    id: "goblet-squat", name: "Goblet Squat", description: "Sit down between your feet, then stand up tall.",
+    glb: "motions/goblet-squat.glb", fps: 30, duration_s: 4, loop: true, recommended_views: ["three_quarter"],
+    muscles: { primary: [], secondary: [] },
+    phases: [{ t: 0, label: "Stand", cue: "Stand tall.", active_muscles: { primary: [], secondary: [] } }],
+  }],
+};
+// Each documented property, with the part that shows it and its default in the dark and light themes.
+const colours = {
+  "--arp-bg": [".arp", "background-color", "#0f131a", "#f5f6f8"],
+  "--arp-panel": [".arp-head", "background-color", "#161c26", "#ffffff"],
+  "--arp-raised": [".arp-btn:not(.arp-primary)", "background-color", "#1f2735", "#eceff3"],
+  "--arp-border": [".arp", "border-top-color", "#263042", "#cfd6e0"],
+  "--arp-text": [".arp h2", "color", "#e6ebf2", "#1e293b"],
+  "--arp-muted": [".arp-for", "color", "#9aa6ba", "#556070"],
+  "--arp-accent": [".arp-primary", "background-color", "#4f9cf9", "#2850c8"],
+  "--arp-on-accent": [".arp-primary", "color", "#08101c", "#ffffff"],
+  "--arp-note": [".arp-note", "color", "#9ecbff", "#2850c8"],
+};
+const brand = ["#0b1f1d", "#10302c", "#17413c", "#2a5e57", "#e8fffb", "#8fc7bf", "#2dd4bf", "#042f2a", "#99f6e4"];
+const rgb = hex => `rgb(${[1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16)).join(", ")})`;
+
+test("a host restyles the picker with --arp-* properties on its container, over either built-in theme", {
+  skip: !existsSync(chromium.executablePath()) && "requires Playwright Chromium",
+}, async t => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
+  t.after(() => server.close());
+  await server.listen();
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  await page.route("**/assets/motions/manifest.json", route => route.fulfill({ json: manifest }));
+  await page.route("**/assets/posters/**", route => route.fulfill({ status: 404 }));
+  const picker = page.getByRole("region", { name: "Pick a 3D clip" });
+  const painted = () => Promise.all(Object.values(colours).map(([part, property]) =>
+    page.locator(part).first().evaluate((node, name) => getComputedStyle(node).getPropertyValue(name), property)));
+
+  for (const [theme, at] of [["dark", 2], ["light", 3]]) {
+    await page.goto(`${server.resolvedUrls.local[0]}picker.html?exercise=Goblet%20Squat&preview=off&theme=${theme}`);
+    await picker.getByText("Use this clip").waitFor();
+    assert.deepEqual(await painted(), Object.values(colours).map(row => rgb(row[at])), `${theme} defaults`);
+
+    await page.addStyleTag({ content: `#picker { ${Object.keys(colours).map((name, index) => `${name}: ${brand[index]}`).join("; ")} }` });
+    assert.deepEqual(await painted(), brand.map(rgb), `host colours over the ${theme} theme`);
+  }
+});
