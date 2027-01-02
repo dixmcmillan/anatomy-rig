@@ -390,7 +390,38 @@ def sculpt_neck(surface: Surface) -> dict[int, Vector]:
     return offsets
 
 
-SCULPT_REGIONS = (sculpt_hands, sculpt_feet, sculpt_neck)
+def sculpt_pelvis(surface: Surface) -> dict[int, Vector]:
+    """Front point of the pelvis and the groin line below it.
+
+    Most of the pelvis rests on something in the library: the seat and the
+    small of the back when lying face up, the lower belly when lying face
+    down, and hands on the outer hip. That skin stays put, which leaves the
+    front of the hip.
+    """
+    front_point = Vector((0.122, -0.106, 0.992))
+    offsets: dict[int, Vector] = {}
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if not (0.82 < co.z < 1.12 and co.x < 0.2 and co.y < 0.0):
+            continue
+        trunk = surface.weight(index, ("pelvis", "spine_", "thigh_"))
+        if trunk < 0.5:
+            continue
+        offset = Vector()
+        # Front point of the pelvis (ASIS) and the groin line that runs
+        # from it down to the pubic bone.
+        offset += normal * (0.0060 * moat((co - front_point).length / 0.026))
+        groin, along = segment_distance(co, front_point + Vector((-0.006, 0.0, -0.030)), Vector((0.030, -0.100, 0.895)))
+        offset -= normal * (0.0016 * bell(groin / 0.018) * smoothstep((1.0 - along) / 0.3) * smoothstep(-co.y / 0.05))
+        hand_rest = smoothstep((co.x - 0.112) / 0.02) * smoothstep((co.y + 0.100) / 0.02)
+        belly = smoothstep((0.075 - co.x) / 0.02) * smoothstep((co.z - 0.945) / 0.02)
+        offset *= (1.0 - hand_rest) * (1.0 - belly) * smoothstep((trunk - 0.5) / 0.3)
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset, side)
+    return offsets
+
+
+SCULPT_REGIONS = (sculpt_hands, sculpt_feet, sculpt_neck, sculpt_pelvis)
 
 
 def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
