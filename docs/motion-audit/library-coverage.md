@@ -119,6 +119,8 @@ node docs/motion-audit/second-pass/sheets.mjs
 
 ## Balance with a held item, wall or pole
 
+**Update:** the scan has since been extended to [count held weights and check clips on balls, rollers and bands](equipment-balance/README.md). It now checks 629 of 652 clips. The counts below are from before that.
+
 **Four more clips have a visible balance fault.** The scan used to skip every clip with a listed item. It now judges 561 of 641 clips, up from 481, and raises nine new balance leads. Four are confirmed, five are intended or harmless and none is unclear. No motion changed. This puts the [suggested scan change](#the-clips-where-balance-is-not-judged) in place and replaces the skip rule under [Limits](#how-the-new-scan-works).
 
 | What the balance reading rests on | Clips |
@@ -361,7 +363,7 @@ A wall contact without an offset may glide, and an offset that changes between k
 
 **Limits**
 
-- **Balance is an estimate.** It uses standard body-segment masses and ignores held weights. Clips with a wall, pole, bar, strap, band, ball or similar are skipped (150), and two more never hold still long enough to measure.
+- **Balance is an estimate.** It uses standard body-segment masses and ignores held weights. Clips with a wall, pole, bar, strap, band, ball or similar are skipped (150), and two more never hold still long enough to measure. Both limits have [since been lifted](equipment-balance/README.md).
 - **Skin does not squash.** Legs-up clips such as `mini-wipers` rest on a small patch of hard skin, so they can read as off balance while looking fine. The [second pass](#second-pass-every-lead-viewed) judged each one.
 - **Turning on the seat reads high.** `shin-box-switch` and `modified-90-90-liftoff-rollover` show 107 to 114 mm of slip, but an [earlier check](../../scripts/audit/transition-contacts.test.mjs) holds pelvis travel under 1 mm.
 - **Partial pins and self contacts** are not checked for slip. Faults between half frames can escape. Only the Original figure was scanned.

@@ -6,6 +6,7 @@ import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { Box3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { caneTips, exemption, loadReader, softSupports, untensioned } from "./balance.mjs";
 import { boxDistance, equipment } from "./equipment.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
@@ -26,6 +27,7 @@ export const limits = {
   hold: 12,      // club handle or sandbag away from the skin that carries it
 };
 const TOUCH = 0.006, NEAR = 0.015;
+const softName = "ball, roller, dome, platform or sloped pad";
 
 // Add up the movement of the skin that is touching at both ends of each step.
 // A rolling or pivoting contact always has some skin standing still, so it
@@ -183,18 +185,60 @@ export function pops(frames, loop) {
   return out;
 }
 
-const unmeasured = new Set(["stability_ball", "foam_roller", "balance_platform", "balance_dome", "slant_board"]);
 const flats = new Set(["bench", "box", "yoga_block"]);
 const leans = new Set(["wall", "pole", "bar"]);
 
-// Why balance cannot be judged: an item carries an unknown share of the weight.
-// An item that touches only the figure cannot hold it up.
-export function unknownSupport({ prop, accessories = [], apparatus = [] }) {
-  if (prop !== "none" && prop !== "barbell" || accessories.some(a => /sled|cane/.test(a.kind)))
-    return "straps, landmine, sled or cane";
-  if (apparatus.some(a => unmeasured.has(a.kind))) return "roller, ball, platform, dome or tilted board";
-  if (accessories.some(a => a.kind === "resistance_band") && apparatus.some(a => a.kind === "pole"))
-    return "band tied to a pole";
+// One reading per pose: the mass of the body and what it carries, and the skin
+// that holds it up. Call mass() after the props are up to date.
+export function balanceReader(entry, clip, skin, gear) {
+  // The viewer builds its props on the first update.
+  if (gear) gear.updateProps();
+  const body = massReader(clip.scene), loads = loadReader(entry, gear), soft = gear && softSupports(entry, gear);
+  const tops = (entry.apparatus ?? []).filter(a => flats.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
+  const props = (entry.apparatus ?? []).filter(a => leans.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
+  const discs = gear ? gear.accessoryBindings.filter(b => b.spec.kind === "slider").flatMap(b => b.objs) : [];
+  const com = new Vector3(), bare = new Vector3(), points = skin.vertices.map(v => v.p);
+  return {
+    tops, loads, com, bare,
+    mass() {
+      bare.copy(body(com));
+      return loads.add(com, NEAR);
+    },
+    // `rests` names what the base needed beyond the floor and flat tops.
+    support() {
+      const plates = discs.map(convex).map(disc => p => disc.distance([p], false, NEAR));
+      const shapes = soft ? soft.read(NEAR) : [];
+      const { base, lean } = supportSkin(points, [...tops, ...plates, ...shapes], props);
+      if (!base.length) return { base, rests: [] };
+      const tips = caneTips(gear, NEAR), rests = ["floor"];
+      if (lean) rests.push("wall, pole or bar");
+      if (tips.length) rests.push("cane");
+      if (shapes.length && points.some(p => shapes.some(d => d(p) < NEAR))) rests.push(softName);
+      return { base: base.concat(tips), rests };
+    },
+  };
+}
+
+// Every key, frame and half frame of a built clip, moving or not. `off` is how
+// far the mass with its loads is outside the support, `body` the same without
+// the loads, both in mm.
+export async function* balancePoses(entry) {
+  const clip = await loadClip(entry), skin = skinReader(clip.mesh);
+  const gear = (entry.apparatus?.length || entry.accessories?.length || entry.prop !== "none") && equipment(entry, clip);
+  const reader = balanceReader(entry, clip, skin, gear);
+  for (const [t] of timeline(entry)) {
+    clip.action.time = t;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    if (gear) {
+      gear.updateProps();
+      gear.propGroup.updateMatrixWorld(true);
+    }
+    const kg = reader.mass(), { base, rests } = reader.support();
+    yield { t, kg, rests, base, com: reader.com, bare: reader.bare, skin, scene: clip.scene,
+      off: outsideHull(base, reader.com)*1000, body: outsideHull(base, reader.bare)*1000 };
+  }
 }
 
 export async function drift(entry, source, change) {
@@ -233,16 +277,12 @@ export async function drift(entry, source, change) {
     if (!contacts.has(key)) contacts.set(key, { ...slipReader(points, distance), flat, on: false });
     return contacts.get(key);
   }
-  const mass = massReader(clip.scene), com = new Vector3(), lastCom = new Vector3(), velocity = new Vector3();
-  const sway = new Vector3();
-  const unjudged = unknownSupport(entry);
-  let wasCalm = false, leant = false;
-  const tops = (entry.apparatus ?? []).filter(a => flats.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
-  const props = (entry.apparatus ?? []).filter(a => leans.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
-  const discs = gear ? gear.accessoryBindings.filter(b => b.spec.kind === "slider").flatMap(b => b.objs) : [];
+  const reader = balanceReader(entry, clip, skin, gear), { tops, loads, com, bare } = reader;
+  const lastCom = new Vector3(), velocity = new Vector3(), sway = new Vector3();
+  const exempt = exemption(entry), rests = new Set();
+  let wasCalm = false, carried = 0;
   // A knee pinned to the floor may be drawn on a pad. Measure to the pad.
   const height = tops.length ? p => Math.min(p.y, ...tops.map(d => d(p))) : p => p.y;
-  const loads = entry.accessories?.some(a => /bell|sandbag|club/.test(a.kind)) || entry.prop === "barbell";
   // The ribs, not the waist, which hangs clear of the floor when sitting.
   const still = new Map([["sit_bones", v => v.group.name === "sit_bones"],
     ["ribs", v => /^(spine_thoracic|scapula)/.test(v.bone)], ["head", v => v.bone === "head"],
@@ -303,22 +343,25 @@ export async function drift(entry, source, change) {
     if (frame === null) { previous = t; continue; }
     const dt = 1/(2*entry.fps);
 
-    // Support has to lie under the mass unless the body is moving.
-    mass(com);
-    if (frame) sway.subVectors(com, lastCom).divideScalar(dt);
-    const calm = frame > 1 && sway.length() < 0.12 && sway.distanceTo(velocity)/dt < 1;
-    velocity.copy(sway);
-    lastCom.copy(com);
+    // Support has to lie under the mass unless the body is moving. The mass
+    // is the body and every weight it carries.
     if (gear) {
       gear.updateProps();
       gear.propGroup.updateMatrixWorld(true);
     }
-    if (!unjudged && calm) {
+    const kg = reader.mass();
+    if (frame) sway.subVectors(com, lastCom).divideScalar(dt);
+    const calm = frame > 1 && sway.length() < 0.12 && sway.distanceTo(velocity)/dt < 1;
+    velocity.copy(sway);
+    lastCom.copy(com);
+    if (!exempt && calm) {
       wasCalm = true;
-      const plates = discs.map(convex).map(disc => p => disc.distance([p], false, NEAR));
-      const { base, lean } = supportSkin(skin.vertices.map(v => v.p), [...tops, ...plates], props);
-      if (lean) leant = true;
-      if (base.length) record("balance", loads ? "body, load ignored" : "body", outsideHull(base, com));
+      const { base, rests: now } = reader.support();
+      if (base.length) {
+        for (const name of now) rests.add(name);
+        carried = Math.max(carried, kg);
+        record("balance", kg ? "body and load" : "body", outsideHull(base, com), { body: outsideHull(base, bare)*1000, kg });
+      }
     }
     // A part that is meant to lie down and stops just short.
     for (const [name, state] of still) {
@@ -381,11 +424,17 @@ export async function drift(entry, source, change) {
         usual: usual*1000, between: k % 2 === 1, seam: k === 0 });
     }
   }
-  return { id: entry.id, samples: timeline(entry).length, checked: [...checked], unknown: [...unknown],
-    // What the balance reading rests on. A wall or pole mostly pushes sideways,
-    // so a pass there is weaker evidence than a pass on the floor.
-    balance: checked.has("balance") ? leant ? "floor and a wall, pole or bar" : "floor" :
-      "not judged: " + (unjudged ?? (wasCalm ? "nothing on the floor" : "never still")),
+  // Exempt clips are held up by something the scan cannot size. Unknown ones
+  // gave it no pose to judge. A clip with a high bar and nothing under it hangs.
+  const hangs = entry.apparatus?.some(a => a.kind === "bar");
+  const balance = checked.has("balance") ? "checked" : exempt ? "exempt: " + exempt :
+    !wasCalm ? "unknown: never still" : hangs ? "exempt: hangs from a bar" : "unknown: in the air whenever still";
+  return { id: entry.id, samples: timeline(entry).length, checked: [...checked], unknown: [...unknown], balance,
+    // What the reading rests on, what it carries and what it leaves out. Only
+    // the floor and flat tops surely carry weight, so a pass that needs a
+    // wall, pole, bar, ball or roller is weaker evidence.
+    ...(checked.has("balance") && { rests: [...rests], ...(carried && { carries: { kg: carried, kinds: loads.kinds } }),
+      ...(untensioned(entry) && { caveat: "band pull not counted" }) }),
     events: events.filter(e => !["balance", "rest"].includes(e.kind) || e.end-e.start >= 0.25 || e.end === entry.duration_s) };
 }
 
@@ -399,7 +448,7 @@ if (process.argv[1] === import.meta.filename) {
   if (worker) {
     for (const entry of entries) {
       const r = await drift(entry, JSON.parse(readFileSync("motions/" + entry.id + ".json")));
-      console.log(JSON.stringify(r, (k, v) => typeof v === "number" ? +v.toFixed(k === "value" || k === "usual" ? 1 : 4) : v));
+      console.log(JSON.stringify(r, (k, v) => typeof v === "number" ? +v.toFixed(["value", "usual", "body"].includes(k) ? 1 : 4) : v));
     }
   } else {
     const jobs = Math.min(Number(process.env.AUDIT_JOBS ?? 2), entries.length);
@@ -422,7 +471,11 @@ if (process.argv[1] === import.meta.filename) {
       console.log([id, e.kind, e.name, e.value + " mm", e.t + " s"].join("\t"));
     console.log(results.length, "clips,", results.reduce((n, r) => n + r.samples, 0), "poses,",
       results.filter(r => r.events.length).length, "with a lead");
-    console.log("Balance rests on (a pass on a wall, pole or bar is weaker evidence than one on the floor):");
-    for (const [balance, rows] of Object.entries(Object.groupBy(results, r => r.balance))) console.log(rows.length + "\t" + balance);
+    console.log("Balance (a pass that needs more than the floor and flat tops is weaker evidence):");
+    const label = r => r.rests ? "checked: " + r.rests.join("; ") : r.balance;
+    for (const [balance, rows] of Object.entries(Object.groupBy(results, label)).sort()) console.log(rows.length + "\t" + balance);
+    const checked = results.filter(r => r.rests);
+    console.log(checked.filter(r => r.carries).length + "\tof the checked carry a weight, counted at a nominal mass");
+    console.log(checked.filter(r => r.caveat).length + "\tof the checked have a band tied to a post, pull not counted");
   }
 }

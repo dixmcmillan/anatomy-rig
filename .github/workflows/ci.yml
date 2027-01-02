@@ -42,7 +42,7 @@ jobs:
       - name: Check the movement inventory and audit detectors without Blender
         run: |
           node scripts/audit/run.mjs --inventory
-          node --test scripts/audit/detectors.test.mjs scripts/audit/drift.test.mjs
+          node --test scripts/audit/detectors.test.mjs scripts/audit/drift.test.mjs scripts/audit/balance.test.mjs
 
       - name: Run viewer, registry, embed, and R2 publish tests
         run: cd viewer && npm test
