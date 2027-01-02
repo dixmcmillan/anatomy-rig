@@ -32,7 +32,7 @@ Two movements offer a second example. The wall hinge keeps **What if?** and the 
 
 ## See a compensation
 
-Ten movements have a separate **See a compensation** button. Choose **See a compensation** under the library's options to list them. B is a copy of A with one enlarged change, and a ring marks the same landmark on both figures. Choose **See the change** for the named moment and a close-up. Muscle highlights are off while an example is open. Every example is a draft, shown beside B's label and as `compensation=draft` in a copied link. They illustrate body position and do not judge it. See the [study and tuned angles](research/compensations.md#built).
+Twenty-two movements have a separate **See a compensation** button. Choose **See a compensation** under the library's options to list them. B is a copy of A with one enlarged change, and a ring marks the same landmark on both figures. Choose **See the change** for the named moment and a close-up. Muscle highlights are off while an example is open. Every example is a draft, shown beside B's label and as `compensation=draft` in a copied link. They illustrate body position and do not judge it. See the [study and tuned angles](research/compensations.md#built).
 
 ## How to interpret the figures
 
