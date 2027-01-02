@@ -191,6 +191,8 @@ const leans = new Set(["wall", "pole", "bar"]);
 // One reading per pose: the mass of the body and what it carries, and the skin
 // that holds it up. Call mass() after the props are up to date.
 export function balanceReader(entry, clip, skin, gear) {
+  // The viewer builds its props on the first update.
+  if (gear) gear.updateProps();
   const body = massReader(clip.scene), loads = loadReader(entry, gear), soft = gear && softSupports(entry, gear);
   const tops = (entry.apparatus ?? []).filter(a => flats.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
   const props = (entry.apparatus ?? []).filter(a => leans.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
