@@ -140,7 +140,7 @@
     {
       "t": 1.1,
       "label": "Stay aligned",
-      "cue": "Lower in one piece.",
+      "cue": "Lower in one piece, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.877,
@@ -170,7 +170,7 @@
     {
       "t": 1.4,
       "label": "Stay aligned",
-      "cue": "Lower in one piece.",
+      "cue": "Lower in one piece, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 61.46,
@@ -200,7 +200,7 @@
     {
       "t": 1.7,
       "label": "Stay aligned",
-      "cue": "Lower in one piece.",
+      "cue": "Lower in one piece, then hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 63.821,
@@ -230,7 +230,7 @@
     {
       "t": 2.3,
       "label": "Pause",
-      "cue": "Hold.",
+      "cue": "Lower in one piece, then hold.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 65.996,

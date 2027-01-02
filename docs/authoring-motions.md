@@ -169,7 +169,7 @@ Take a curl with the arms down at 0 s, bent at 1.4 s, still bent at 2 s and down
 | 2 s | Hold | The arms lowering | Lower: "Lower the weights slowly." |
 | 3.8 s | Reset | Nothing, the loop has restarted | Curl: "Bend both elbows." |
 
-To show setup text on a clip, keep the pose still from the setup keyframe to the next one, or put the setup in [`teaching`](#teaching-fields). Consecutive keyframes with the same label and cue read as one step. When a movement lasts under half a second, give it and its neighbor one cue that covers both, such as "Step back, then shift."
+To show setup text on a clip, keep the pose still from the setup keyframe to the next one, or put the setup in [`teaching`](#teaching-fields). Consecutive keyframes with the same label and cue read as one step. When a movement lasts under half a second, give it and its neighbor one cue that covers both, such as "Step back, then shift." A pause that short keeps its own label and shares the cue before it, such as "Lower in one piece, then hold."
 
 `make validate` counts four kinds of timing warning. Warnings never fail validation. Run `python3 scripts/validate.py --warnings` to list them. `--stdin` returns them in `warnings`.
 

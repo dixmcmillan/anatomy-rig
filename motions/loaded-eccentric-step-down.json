@@ -60,7 +60,7 @@
     {
       "t": 0,
       "label": "Lower slowly",
-      "cue": "Bend your left knee. Lower your right heel beside the step.",
+      "cue": "Bend your left knee. Lower your right heel beside the step, then balance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -85,7 +85,7 @@
     {
       "t": 3.7,
       "label": "Pause",
-      "cue": "Balance.",
+      "cue": "Bend your left knee. Lower your right heel beside the step, then balance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -141,7 +141,7 @@
     {
       "t": 5.4,
       "label": "Lower slowly",
-      "cue": "Bend your left knee. Lower your right heel beside the step.",
+      "cue": "Bend your left knee. Lower your right heel beside the step, then balance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

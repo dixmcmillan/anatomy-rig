@@ -26,11 +26,18 @@ BASE = "5def1119cee42c0dd06fedb13c623ad5471961c0"
 REPORT = ROOT / "docs/research/cue-timing.md"
 # Keep the original family numbers. Two new groups have no close equivalent.
 ADDITIONS = {
-    1: ["hip-hinge-reverse-lunge", "hip-led-squat"],
-    3: ["kickstand-ball-squeeze-hinge", "kickstand-dumbbell-hinge", "wall-ball-slider-hinge", "wall-reach-hip-hinge"],
-    4: ["half-kneeling-landmine-press", "incline-barbell-bench-press"],
+    1: ["bulgarian-split-squat-one-dumbbell", "bulgarian-split-squat-two-dumbbells", "hip-hinge-reverse-lunge",
+        "hip-led-squat"],
+    3: ["kettlebell-windmill-to-block", "kickstand-ball-squeeze-hinge", "kickstand-dumbbell-hinge",
+        "wall-ball-slider-hinge", "wall-reach-hip-hinge"],
+    4: ["half-kneeling-anti-rotation-cable-row", "half-kneeling-landmine-press", "incline-barbell-bench-press",
+        "incline-dumbbell-bench-press"],
+    5: ["seated-dumbbell-shoulder-press"],
     12: ["kneeling-dowel-shoulder-stretch"],
     15: ["a-skip", "cane-assisted-walking", "forward-sled-drag"],
+    17: ["side-lying-ankle-and-neck-slider", "six-position-median-nerve-glide",
+         "supported-supine-ankle-pump-bent-knee", "supported-supine-ankle-pump-straight-leg",
+         "supported-supine-common-fibular-glide"],
     20: ["seated-long-axis-hip-traction-with-ankle-pumps"],
     23: ["lateral-bound-to-single-leg-stick"],
     24: ["30-second-chair-stand", "four-stage-balance-test", "timed-up-and-go"],

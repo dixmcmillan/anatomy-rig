@@ -37,7 +37,7 @@
     {
       "t": 0,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "linear",
       "dofs": {
@@ -69,7 +69,7 @@
     {
       "t": 0.325,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "ease_in",
       "dofs": {
@@ -102,7 +102,7 @@
     {
       "t": 0.65,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "linear",
       "dofs": {
@@ -135,7 +135,7 @@
     {
       "t": 0.975,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "linear",
       "dofs": {
@@ -168,7 +168,7 @@
     {
       "t": 1.3,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "linear",
       "dofs": {
@@ -201,7 +201,7 @@
     {
       "t": 1.625,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "linear",
       "dofs": {
@@ -234,7 +234,7 @@
     {
       "t": 1.95,
       "label": "Pause",
-      "cue": "Balance.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "ease_out",
       "dofs": {
@@ -465,7 +465,7 @@
     {
       "t": 4.2,
       "label": "Hinge",
-      "cue": "Hips back. Keep the front shin upright.",
+      "cue": "Hips back. Keep the front shin upright, then balance.",
       "best_view": "side_left",
       "easing": "ease_out",
       "dofs": {

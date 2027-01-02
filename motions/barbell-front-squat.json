@@ -104,7 +104,7 @@
     {
       "t": 0.5,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -162,7 +162,7 @@
     {
       "t": 0.633333,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -220,7 +220,7 @@
     {
       "t": 0.766667,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -278,7 +278,7 @@
     {
       "t": 0.9,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -336,7 +336,7 @@
     {
       "t": 1.033333,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -394,7 +394,7 @@
     {
       "t": 1.166667,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -452,7 +452,7 @@
     {
       "t": 1.3,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -510,7 +510,7 @@
     {
       "t": 1.433333,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -568,7 +568,7 @@
     {
       "t": 1.566667,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -626,7 +626,7 @@
     {
       "t": 1.7,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -684,7 +684,7 @@
     {
       "t": 1.833333,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -742,7 +742,7 @@
     {
       "t": 1.966667,
       "label": "Lower",
-      "cue": "Sit down between your feet.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -800,7 +800,7 @@
     {
       "t": 2.1,
       "label": "Bottom hold",
-      "cue": "Pause.",
+      "cue": "Sit down between your feet, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,

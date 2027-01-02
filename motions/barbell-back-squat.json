@@ -458,7 +458,7 @@
     {
       "t": 1.3,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -518,7 +518,7 @@
     {
       "t": 1.433333,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -578,7 +578,7 @@
     {
       "t": 1.566667,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -638,7 +638,7 @@
     {
       "t": 1.7,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -698,7 +698,7 @@
     {
       "t": 1.833333,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -758,7 +758,7 @@
     {
       "t": 1.966667,
       "label": "Lower the hips",
-      "cue": "Keep heels down.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,
@@ -818,7 +818,7 @@
     {
       "t": 2.1,
       "label": "Bottom",
-      "cue": "Pause.",
+      "cue": "Heels down, then pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": -5.03,

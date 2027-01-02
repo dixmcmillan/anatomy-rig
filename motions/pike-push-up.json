@@ -27,7 +27,7 @@
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Bend your elbows. Move forward and down.",
+      "cue": "Bend your elbows. Move forward and down, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -57,7 +57,7 @@
     {
       "t": 1.92,
       "label": "Hover",
-      "cue": "Pause.",
+      "cue": "Bend your elbows. Move forward and down, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -87,7 +87,7 @@
     {
       "t": 2.33,
       "label": "Press",
-      "cue": "Push back up through both palms.",
+      "cue": "Push back up through both palms. Hold.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -117,7 +117,7 @@
     {
       "t": 3.83,
       "label": "Pike",
-      "cue": "Hold.",
+      "cue": "Push back up through both palms. Hold.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -147,7 +147,7 @@
     {
       "t": 4.25,
       "label": "Lower",
-      "cue": "Bend your elbows. Move forward and down.",
+      "cue": "Bend your elbows. Move forward and down, then pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
