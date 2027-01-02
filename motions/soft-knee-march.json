@@ -60,6 +60,34 @@
       }
     },
     {
+      "t": 0.2,
+      "label": "Lift right",
+      "cue": "Soft knees.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 35,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 19.6,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 15.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
       "t": 0.7,
       "label": "Lower right",
       "cue": "Land softly.",
@@ -71,6 +99,34 @@
         "hip_flexion_R": 54,
         "ankle_dorsiflexion_L": 8.4,
         "ankle_dorsiflexion_R": 8,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["quadriceps_L", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Lower right",
+      "cue": "Land softly.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 35,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 19.6,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 15.4,
         "hip_abduction_L": 4,
         "hip_abduction_R": 4,
         "shoulder_abduction_L": 4,
@@ -116,6 +172,34 @@
       }
     },
     {
+      "t": 1.6,
+      "label": "Lift left",
+      "cue": "Soft knees.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 35,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 19.6,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 15.4,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "tibialis_anterior_L", "abdominals"]
+      }
+    },
+    {
       "t": 2.1,
       "label": "Lower left",
       "cue": "Land softly.",
@@ -126,6 +210,34 @@
         "hip_flexion_L": 54,
         "hip_flexion_R": 12.6,
         "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["quadriceps_R", "tibialis_anterior_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Lower left",
+      "cue": "Land softly.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 35,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 19.6,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 15.4,
         "ankle_dorsiflexion_R": 8.4,
         "hip_abduction_L": 4,
         "hip_abduction_R": 4,

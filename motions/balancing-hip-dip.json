@@ -92,6 +92,41 @@
       "floor_pins": ["foot_R"]
     },
     {
+      "t": 1.72,
+      "label": "Switch left",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -0.4,
+        "hip_abduction_R": -3.54,
+        "hip_flexion_L": 17.2,
+        "hip_flexion_R": 11.7,
+        "knee_flexion_L": 28,
+        "knee_flexion_R": 16.02,
+        "ankle_dorsiflexion_L": 13.8,
+        "ankle_dorsiflexion_R": 6.96,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 2.64,
+        "pelvis_lateral_tilt": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_R"]
+    },
+    {
       "t": 1.9,
       "label": "Switch left",
       "cue": "Rise and switch feet.",
@@ -123,6 +158,39 @@
         "secondary": ["gluteus_maximus_L"]
       },
       "floor_pins": ["foot_L", "foot_R"]
+    },
+    {
+      "t": 2.08,
+      "label": "Switch left",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -4.52,
+        "hip_abduction_R": 0.5,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 13.1,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 12.9,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 1.102,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_L"]
+      },
+      "floor_pins": ["foot_L"]
     },
     {
       "t": 2.3,
@@ -194,6 +262,41 @@
       "floor_pins": ["foot_L"]
     },
     {
+      "t": 4.02,
+      "label": "Switch right",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -3.54,
+        "hip_abduction_R": -0.4,
+        "hip_flexion_L": 11.7,
+        "hip_flexion_R": 17.2,
+        "knee_flexion_L": 16.02,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_L": 6.96,
+        "ankle_dorsiflexion_R": 13.8,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 2.64,
+        "pelvis_lateral_tilt": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_L"]
+      },
+      "floor_pins": ["foot_L"]
+    },
+    {
       "t": 4.2,
       "label": "Switch right",
       "cue": "Rise and switch feet.",
@@ -225,6 +328,39 @@
         "secondary": ["gluteus_maximus_R"]
       },
       "floor_pins": ["foot_L", "foot_R"]
+    },
+    {
+      "t": 4.38,
+      "label": "Switch right",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": -4.52,
+        "hip_flexion_L": 13.1,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 26,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 12.9,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 1.102
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_R"]
     },
     {
       "t": 4.6,

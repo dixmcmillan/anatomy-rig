@@ -215,9 +215,9 @@ pilates-roll-up,skate,free sit_bones/floor,3.625,65.9,1,intended or harmless: co
 y-pattern-toe-reaches,skate,free foot_L/floor,4.5,64.1,3,intended or harmless: a light toe skim at the end of the reach
 suspension-leg-swing,skate,free foot_R/floor,2.0167,61.2,2,intended or harmless: a brief skim at lift-off or landing
 floor-get-up,skate,free sit_bones/floor,2.6,58,8,intended or harmless: contact moves along the body as it rolls
-seated-hip-ir-liftoff,skate,free foot_R/floor,5.5333,57.2,2,intended or harmless: a brief skim at lift-off or landing
+seated-hip-ir-liftoff,skate,free foot_R/floor,5.5333,57.2,2,"confirmed, left: the foot slides sideways as it leaves and lands; lifting it first breaks the fit of the block between the knees"
 banded-glute-bridge,skate,free trunk/floor,1.5,55.1,1,"confirmed, since fixed"
-balancing-hip-dip,skate,free foot_R/floor,2.1333,52.9,2,intended or harmless: a brief skim at lift-off or landing
+balancing-hip-dip,skate,free foot_R/floor,2.1333,52.9,2,"fixed: the foot slid back along the floor as it left and landed, and now lifts first"
 foam-roller-banded-hip-traction,skate,free head/floor,3.75,51.1,3,intended or harmless: the body slides away from the band as cued
 controlled-foot-rollover,skate,free foot_L/floor,5.75,47.1,1,intended or harmless: the foot rolls or turns on its heel
 balance-platform-band-bridge,skate,free head/floor,2,46.2,3,"confirmed, since fixed"
@@ -227,7 +227,7 @@ long-lever-heel-bridge,skate,free foot_R/floor,5,39.2,2,fixed since the first pa
 dumbbell-suitcase-march,skate,free foot_R/floor,0.1333,38.7,4,intended or harmless: a brief skim at lift-off or landing
 seated-banded-ankle-dorsiflexion,skate,free foot_R/floor,1.75,37.9,1,intended or harmless: the foot rolls or turns on its heel
 walk-in-place,skate,free foot_L/floor,7.6667,35.3,3,intended or harmless: a brief skim at lift-off or landing
-high-plank-shoulder-taps,skate,free hand_R/floor,0.6458,35.1,4,intended or harmless: a brief skim at lift-off or landing
+high-plank-shoulder-taps,skate,free hand_R/floor,0.6458,35.1,4,"fixed: the hand slid along the floor as it left and landed, and now lifts first"
 seated-shin-grab-stretch,skate,free hand_R/floor,4,34.4,1,intended or harmless: a brief skim at lift-off or landing
 side-lying-hip-ir-isometric,skate,free foot_R/floor,1.4,33.5,1,intended or harmless: the resting toes shift as the shin turns
 supine-hamstring-activation,skate,free trunk/floor,1.4,32.8,1,"confirmed, since fixed"
@@ -242,7 +242,7 @@ forward-step-up,skate,free foot_R/floor,5,27,2,intended or harmless: a brief ski
 walk-in-place-long-step,skate,free foot_L/floor,7,25.1,2,intended or harmless: a brief skim at lift-off or landing
 seated-heel-and-toe-rock,skate,free foot_R/floor,1.5,25,1,intended or harmless: the foot rolls or turns on its heel
 kneeling-knee-flexion-pails-rails,skate,free foot_R/floor,2,24.8,2,intended or harmless: the resting toes shift as the shin turns
-soft-knee-march,skate,free foot_R/floor,0.1167,24.7,4,intended or harmless: a brief skim at lift-off or landing
+soft-knee-march,skate,free foot_R/floor,0.1167,24.7,4,"fixed: the foot slid forward along the floor as it left and landed, and now lifts first"
 eccentric-slider-hamstring-curl,skate,free head/floor,1.5,24.6,1,fixed since the first pass
 pilates-double-leg-stretch,skate,free sit_bones/floor,1.75,23.1,1,"intended or harmless: about 20 mm, not visible in a still"
 hamstring-bridge-walkout,skate,free foot_R/floor,2.125,22.1,4,fixed since the first pass
