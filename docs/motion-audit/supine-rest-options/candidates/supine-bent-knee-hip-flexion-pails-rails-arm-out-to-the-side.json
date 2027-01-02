@@ -1,0 +1,259 @@
+{
+  "id": "supine-bent-knee-hip-flexion-pails-rails-arm-out-to-the-side",
+  "name": "Supine Bent-Knee Hip Flexion PAILs/RAILs",
+  "description": "Support the right thigh with the right hand while the opposite leg rests long on the floor.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "self_pins": [
+    {
+      "effector": "hand_R",
+      "target": "thigh_R",
+      "mode": "palm",
+      "offset_m": [
+        -0.034,
+        0.036,
+        0.06
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "supine",
+    "hip-flexion",
+    "bent-knee",
+    "prototype"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_R",
+      "quadriceps_R",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw closer",
+      "cue": "Draw the bent right knee toward your ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.74,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": -0.25,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 112,
+        "knee_flexion_R": 119,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.83,
+        "elbow_flexion_L": 31.16,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -7.33,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Support the outer thigh. Keep your pelvis heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.19,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": 0.59,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 125,
+        "knee_flexion_R": 125,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.63,
+        "elbow_flexion_L": 31.42,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -8.38,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Gently press the thigh away into your hand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.19,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": 0.59,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 125,
+        "knee_flexion_R": 125,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.63,
+        "elbow_flexion_L": 31.42,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -8.38,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off. Try drawing the thigh closer.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.19,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": 0.59,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 125,
+        "knee_flexion_R": 125,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.63,
+        "elbow_flexion_L": 31.42,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -8.38,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Support the thigh and guide it back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.19,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": 0.59,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 125,
+        "knee_flexion_R": 125,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.63,
+        "elbow_flexion_L": 31.42,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -8.38,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Draw closer",
+      "cue": "Draw the bent right knee toward your ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -91.74,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 2,
+        "hip_flexion_L": -0.25,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 112,
+        "knee_flexion_R": 119,
+        "shoulder_flexion_R": 60,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 56,
+        "shoulder_abduction_L": 50,
+        "shoulder_flexion_L": -44.83,
+        "elbow_flexion_L": 31.16,
+        "ankle_dorsiflexion_R": -6,
+        "neck_flexion": -7.33,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}
