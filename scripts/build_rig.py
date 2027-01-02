@@ -163,6 +163,283 @@ def refine_landmarks(co: Vector) -> None:
         co.z += 0.0018 * instep * smoothstep((z - 0.035) / 0.022) * smoothstep((0.16 - z) / 0.03)
 
 
+class Surface:
+    """The bind surface before any sculpting. Every region reads this one
+    surface and returns offsets, so a region can be removed on its own.
+
+    Regions only take material away. A landmark is a hollow around skin that
+    stays where it was, so a hand, prop or floor that rested on the old
+    surface cannot end up inside the new one."""
+
+    def __init__(self, bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
+        self.co = [v.co.copy() for v in bm.verts]
+        self.normal = [v.normal.copy() for v in bm.verts]
+        self.weights = weights
+        self.adj = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
+        self.bones = {b["name"]: (Vector(b["head"]), Vector(b["tail"])) for b in rig_schema["bones"]}
+
+    def left(self, index: int) -> tuple[Vector, Vector, float]:
+        """Position and normal mirrored onto the left side, and the side sign."""
+        co, normal = self.co[index], self.normal[index]
+        side = math.copysign(1.0, co.x)
+        return Vector((abs(co.x), co.y, co.z)), Vector((side * normal.x, normal.y, normal.z)), side
+
+    def weight(self, index: int, prefixes: tuple[str, ...]) -> float:
+        return sum(w for name, w in self.weights[index].items() if name.startswith(prefixes))
+
+    def relax(self, mask: dict[int, float], passes: int) -> dict[int, Vector]:
+        """Average masked vertices toward their neighbours to soften facets."""
+        co = {i: self.co[i].copy() for i in mask}
+        for _ in range(passes):
+            moved = {}
+            for i, amount in mask.items():
+                ring = [co.get(j, self.co[j]) for j in self.adj[i]]
+                moved[i] = co[i].lerp(sum(ring, Vector()) / len(ring), 0.5 * amount)
+            co = moved
+        return {i: co[i] - self.co[i] for i in mask}
+
+
+def moat(a: float, spread: float = 1.8) -> float:
+    """A landmark that adds no material: zero on its high point, a hollow ring around it."""
+    return bell(a) - bell(a / spread)
+
+
+def mirrored(offset: Vector, side: float) -> Vector:
+    return Vector((side * offset.x, offset.y, offset.z))
+
+
+def segment_distance(point: Vector, start: Vector, end: Vector) -> tuple[float, float]:
+    """Distance to a segment and the position along it from 0 to 1."""
+    span = end - start
+    along = min(1.0, max(0.0, (point - start).dot(span) / span.length_squared))
+    return (point - start - span * along).length, along
+
+
+HAND_BONES = ("hand_", "palm_pinky_", "thumb_", "index_", "middle_", "ring_", "pinky_")
+FINGERS = ("index", "middle", "ring", "pinky")
+
+
+def sculpt_hands(surface: Surface) -> dict[int, Vector]:
+    """Knuckles, finger joints and softer nails on the back of the hand.
+
+    Only skin that faces away from the palm moves, so grips, pinches and
+    weight-bearing palms keep their fit. Each joint keeps its height and the
+    skin around it sinks.
+    """
+    outward = Vector((1.0, 0.0, 0.0))
+    # Each joint: centre, finger axis, back-of-hand direction, height, length, width.
+    joints = []
+    knuckles = []
+    for finger in FINGERS + ("thumb",):
+        back = Vector((0.35, -0.9, 0.25)) if finger == "thumb" else outward
+        sizes = ((0.0014, 0.0085, 0.0080), (0.0016, 0.0062, 0.0075), (0.0009, 0.0048, 0.0065))
+        if finger == "thumb":
+            sizes = ((0.0, 0.0, 0.0), (0.0020, 0.0080, 0.0090), (0.0010, 0.0055, 0.0075))
+        for segment, (height, length, width) in zip(("01", "02", "03"), sizes):
+            head, tail = surface.bones[f"{finger}_{segment}_L"]
+            axis = (tail - head).normalized()
+            dorsal = (back - axis * back.dot(axis)).normalized()
+            # The index knuckle rests on the floor and on the other hand in
+            # side-lying clips, so it and the skin around it stay put.
+            if height and (finger, segment) != ("index", "01"):
+                joints.append((head, axis, dorsal, height, length, width))
+            if segment == "01" and finger != "thumb":
+                knuckles.append((head, axis, dorsal))
+    # A shallow valley between neighbouring knuckles, just past the joint line.
+    valleys = [((a + b) / 2 + axis * 0.004, axis, dorsal) for (a, axis, dorsal), (b, _, _) in zip(knuckles, knuckles[1:])]
+
+    index_knuckle = surface.bones["index_01_L"][0]
+    offsets: dict[int, Vector] = {}
+    nails: dict[int, float] = {}
+    for index in range(len(surface.co)):
+        hand = surface.weight(index, HAND_BONES)
+        if hand <= 0.0:
+            continue
+        co, normal, side = surface.left(index)
+        offset = Vector()
+        for centre, axis, dorsal, height, length, width in joints:
+            rel = co - centre
+            if rel.dot(dorsal) < 0.0:
+                continue
+            along, across = rel.dot(axis), rel.dot(axis.cross(dorsal))
+            facing = smoothstep((normal.dot(dorsal) - 0.1) / 0.5)
+            ring = bell(along / length) * bell(across / width) - bell(along / (1.8 * length)) * bell(across / (1.8 * width))
+            offset += dorsal * (height * facing * ring)
+        for centre, axis, dorsal in valleys:
+            rel = co - centre
+            if rel.dot(dorsal) >= 0.0:
+                facing = smoothstep((normal.dot(dorsal) - 0.1) / 0.5)
+                offset -= dorsal * (0.0010 * facing * bell(rel.dot(axis) / 0.0080) * bell(rel.dot(axis.cross(dorsal)) / 0.0045))
+        # Head of the ulna on the little-finger side of the wrist.
+        offset += normal * (0.0020 * moat((co - Vector((0.2745, 0.0005, 0.958))).length / 0.010))
+        offset *= smoothstep(((co - index_knuckle).length - 0.012) / 0.008)
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset * hand, side)
+        tip = max(surface.weight(index, (f"{f}_03_",)) for f in FINGERS + ("thumb",))
+        if tip > 0.5:
+            finger = max(FINGERS + ("thumb",), key=lambda f: surface.weight(index, (f"{f}_03_",)))
+            head, tail = surface.bones[f"{finger}_03_L"]
+            back = Vector((0.35, -0.9, 0.25)) if finger == "thumb" else outward
+            axis = (tail - head).normalized()
+            dorsal = (back - axis * back.dot(axis)).normalized()
+            facing = smoothstep((normal.dot(dorsal) + 0.25) / 0.6)
+            reach = smoothstep(((co - head).dot(axis) / (tail - head).length - 0.15) / 0.3)
+            if facing * reach > 0.02:
+                nails[index] = facing * reach * (0.5 if finger == "thumb" else 1.0)
+    # The source mesh has flat nail plates with hard rims. Soften them into
+    # a rounded fingertip that still hints at the nail.
+    for index, offset in surface.relax(nails, 5).items():
+        offsets[index] = offsets.get(index, Vector()) + offset
+    return offsets
+
+
+FOOT_BONES = ("hindfoot_", "midfoot_", "forefoot_", "toe_")
+
+
+def sculpt_feet(surface: Surface) -> dict[int, Vector]:
+    """Outer ankle bone, Achilles tendon, inner arch and toe joints. The soles stay put."""
+    offsets: dict[int, Vector] = {}
+    soften: dict[int, float] = {}
+    toes = []
+    for toe in range(1, 6):
+        head, tail = surface.bones[f"toe_{toe}_02_L"]
+        toes.append((toe, head, (tail - head).normalized(), (tail - head).length))
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if co.z > 0.26:
+            continue
+        foot = surface.weight(index, FOOT_BONES)
+        lower_leg = foot + surface.weight(index, ("shin_",))
+        if lower_leg <= 0.0 or co.x > 0.2:
+            continue
+        # Anything that faces the floor or rests on it is left alone.
+        free = smoothstep((normal.z + 0.45) / 0.35) * smoothstep((co.z - 0.008) / 0.014)
+        offset = Vector()
+        # Outer ankle bone: a hollow behind and below it.
+        # The back of the heel, the instep and the inner ankle rest on a
+        # floor, bench or step somewhere in the library, so they stay put.
+        clear = smoothstep((co.z - 0.058) / 0.012)
+        offset += normal * (0.0050 * clear * smoothstep((co.y + 0.020) / 0.015) * moat((co - Vector((0.1490, 0.0150, 0.0720))).length / 0.020))
+        if co.y > 0.015:
+            # The source tendon is one sharp row of vertices. Set that row
+            # back into a rounded cord and hollow the skin on each side.
+            rise = smoothstep((co.z - 0.045) / 0.025) * smoothstep((0.215 - co.z) / 0.07)
+            across = abs(co.x - 0.111)
+            behind = smoothstep((co.y - 0.035) / 0.015)
+            tendon = -0.0036 * bell(across / 0.005) - 0.0016 * behind * bell((across - 0.025) / 0.008)
+            offset += normal * (clear * rise * tendon * smoothstep((co.y - 0.015) / 0.02))
+        # Inner arch: lift the hollow.
+        arch = bell((co.y + 0.060) / 0.040) * smoothstep((0.106 - co.x) / 0.024)
+        lift = arch * bell((co.z - 0.020) / 0.014) * smoothstep((0.25 - normal.z) / 0.5)
+        offset += Vector((0.0012, 0.0, 0.0010)) * lift
+        # Toe joints.
+        for toe, head, axis, length in toes:
+            rel = co - head
+            if abs(rel.x) < 0.02 and normal.z > 0.0:
+                height = 0.0020 if toe == 1 else 0.0015
+                width = 0.010 if toe == 1 else 0.006
+                along = rel.dot(axis)
+                offset.z += height * foot * (bell(along / 0.005) * bell(rel.x / width) - bell(along / 0.009) * bell(rel.x / (1.8 * width)))
+        if offset.length * free > 1e-6:
+            offsets[index] = mirrored(offset * free, side)
+        nail = max(surface.weight(index, (f"toe_{toe}_02_",)) for toe in range(1, 6))
+        if nail > 0.5 and normal.z > 0.2:
+            toe, head, axis, length = max(toes, key=lambda t: surface.weight(index, (f"toe_{t[0]}_02_",)))
+            reach = smoothstep(((co - head).dot(axis) / length - 0.2) / 0.3)
+            soften[index] = smoothstep((normal.z - 0.2) / 0.4) * reach
+    for index, offset in surface.relax({i: w for i, w in soften.items() if w > 0.02}, 4).items():
+        offsets[index] = offsets.get(index, Vector()) + offset
+    return offsets
+
+
+def sculpt_neck(surface: Surface) -> dict[int, Vector]:
+    """Neck muscles, the notch between the collarbones and a firmer clavicle."""
+    mastoid, sternum = Vector((0.0600, -0.0020, 1.5720)), Vector((0.0170, -0.0740, 1.4400))
+    offsets: dict[int, Vector] = {}
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if not (1.36 < co.z < 1.61 and co.x < 0.21):
+            continue
+        if surface.weight(index, ("upper_arm",)) > 0.5:
+            continue
+        offset = Vector()
+        # Sternocleidomastoid: from behind the ear to the top of the sternum.
+        distance, along = segment_distance(co, mastoid, sternum)
+        taper = smoothstep(along / 0.18) * smoothstep((1.0 - along) / 0.12)
+        offset += normal * (0.0062 * taper * moat(distance / 0.0145))
+        # Hollow between the two muscles above the sternum, and the notch.
+        offset -= normal * (0.0040 * bell((co - Vector((0.0, -0.0790, 1.4450))).length / 0.015))
+        # Larynx, kept faint on a neutral figure.
+        offset += normal * (0.0020 * moat(co.x / 0.013) * bell((co.z - 1.492) / 0.016) * smoothstep(-co.y / 0.05))
+        # Nape: a furrow between two columns of muscle, and the bump of C7.
+        if co.y > 0.0:
+            back = smoothstep(co.y / 0.02) * bell((co.z - 1.535) / 0.04)
+            offset -= normal * (back * (0.0020 * bell(co.x / 0.010) + 0.0010 * bell((co.x - 0.046) / 0.012)))
+            offset += normal * (0.0034 * moat((co - Vector((0.0, 0.0480, 1.4700))).length / 0.016))
+        if co.y < 0.0:
+            # Collarbone: same line as refine_landmarks, drawn firmer, with a
+            # rounded end at the sternum and a hollow under the outer third.
+            front = smoothstep(-co.y / 0.06)
+            height = co.z - (1.402 + 0.33 * co.x)
+            span = smoothstep((co.x - 0.012) / 0.02) * smoothstep((0.165 - co.x) / 0.04)
+            offset += normal * (0.0054 * front * span * moat(height / 0.012))
+            offset += normal * (0.0030 * moat((co - Vector((0.0270, -0.0800, 1.4110))).length / 0.016))
+            offset -= normal * (0.0014 * front * bell((co.x - 0.135) / 0.03) * bell((height + 0.030) / 0.016))
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset, side)
+    return offsets
+
+
+def sculpt_pelvis(surface: Surface) -> dict[int, Vector]:
+    """Front point of the pelvis and the groin line below it.
+
+    Most of the pelvis rests on something in the library: the seat and the
+    small of the back when lying face up, the lower belly when lying face
+    down, and hands on the outer hip. That skin stays put, which leaves the
+    front of the hip.
+    """
+    front_point = Vector((0.122, -0.106, 0.992))
+    offsets: dict[int, Vector] = {}
+    for index in range(len(surface.co)):
+        co, normal, side = surface.left(index)
+        if not (0.82 < co.z < 1.12 and co.x < 0.2 and co.y < 0.0):
+            continue
+        trunk = surface.weight(index, ("pelvis", "spine_", "thigh_"))
+        if trunk < 0.5:
+            continue
+        offset = Vector()
+        # Front point of the pelvis (ASIS) and the groin line that runs
+        # from it down to the pubic bone.
+        offset += normal * (0.0060 * moat((co - front_point).length / 0.026))
+        groin, along = segment_distance(co, front_point + Vector((-0.006, 0.0, -0.030)), Vector((0.030, -0.100, 0.895)))
+        offset -= normal * (0.0016 * bell(groin / 0.018) * smoothstep((1.0 - along) / 0.3) * smoothstep(-co.y / 0.05))
+        hand_rest = smoothstep((co.x - 0.112) / 0.02) * smoothstep((co.y + 0.100) / 0.02)
+        belly = smoothstep((0.075 - co.x) / 0.02) * smoothstep((co.z - 0.945) / 0.02)
+        offset *= (1.0 - hand_rest) * (1.0 - belly) * smoothstep((trunk - 0.5) / 0.3)
+        if offset.length > 1e-6:
+            offsets[index] = mirrored(offset, side)
+    return offsets
+
+
+SCULPT_REGIONS = (sculpt_hands, sculpt_feet, sculpt_neck, sculpt_pelvis)
+
+
+def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
+    surface = Surface(bm, weights, rig_schema)
+    offsets = []
+    for co in surface.co:
+        moved = co.copy()
+        refine_landmarks(moved)
+        offsets.append(moved - co)
+    for region in SCULPT_REGIONS:
+        for index, offset in region(surface).items():
+            # Take material away only. See Surface.
+            out = offset.dot(surface.normal[index])
+            offsets[index] += offset - surface.normal[index] * out if out > 0.0 else offset
+    for vertex, offset in zip(bm.verts, offsets):
+        vertex.co += offset
+
+
 def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
     """Keep the side of the chest on the ribs as the scapula moves overhead."""
     x, y, z = abs(co.x), co.y, co.z
@@ -272,8 +549,7 @@ def build_figure_mesh(
 
     # The zone classifier reads positions. Bake against the original surface
     # so local relief cannot move a muscle boundary on the shared UV map.
-    for vertex in bm.verts:
-        refine_landmarks(vertex.co)
+    sculpt_surface(bm, vert_bone_weights, rig_schema)
     bm.normal_update()
     bm.to_mesh(mesh)
     bm.free()
