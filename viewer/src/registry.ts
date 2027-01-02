@@ -986,3 +986,22 @@ export async function fetchMotionManifest(
   const raw: unknown = await res.json();
   return parseMotionManifest(raw);
 }
+
+// The shared movement finder: best matches for an exercise name, search and filters with counts.
+export {
+  FINDER_FACETS,
+  FINDER_FACET_LABELS,
+  createMovementFinder,
+  type FinderConfidence,
+  type FinderFacet,
+  type FinderFacetKey,
+  type FinderFacetOption,
+  type FinderFilters,
+  type FinderMatch,
+  type FinderRequest,
+  type FinderResult,
+  type FinderSearch,
+  type FinderSuggestion,
+  type FinderSummary,
+  type MovementFinder,
+} from "./finder.js";

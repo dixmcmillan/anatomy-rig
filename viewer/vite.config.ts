@@ -449,4 +449,6 @@ function appBuild(): Record<string, string> {
 export default defineConfig({
   plugins: [studioDevApiPlugin(), linkPublicClipsPlugin()],
   define: appBuild(),
+  // picker.html is a try-it page for the embeddable clip picker that host apps mount.
+  build: { rollupOptions: { input: { main: "index.html", picker: "picker.html" } } },
 });

@@ -16,6 +16,12 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ["three", /^three\/.*/],
+      output: {
+        // The finder carries the curated catalog and links. In a file of its own, a host that
+        // only validates a manifest through the registry entry can leave it out of its bundle.
+        manualChunks: (id) =>
+          /\/src\/(finder|discovery|catalog|relationships|methods)\.ts$/.test(id) ? "finder" : undefined,
+      },
     },
   },
 });

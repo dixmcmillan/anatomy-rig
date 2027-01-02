@@ -1,7 +1,7 @@
 import { CATEGORY_LABELS, formatEquipment, indexMovement, isPrototype, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
 import { relationships, type Relation } from "./relationships";
 import { trainingMethods } from "./methods";
-import { buildLabels, featureLabels, type Feature } from "./features";
+import { buildLabels, featureLabels, featuresFor, type Feature } from "./features";
 import type { MotionEntry, MuscleZoneSpec } from "./registry";
 import type { MotionDocument } from "./solver";
 
@@ -44,7 +44,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   const relatedButton = el("related-exercises") as HTMLButtonElement;
   const kind = el("relationship-filter") as HTMLSelectElement;
   const examples = el("examples");
-  const index = motions.filter(m => !isPrototype(m)).map(m => indexMovement(m));
+  const index = motions.filter(m => !isPrototype(m)).map(m => indexMovement(m, { features: featuresFor(m) }));
   const facets = new Map<Facet, HTMLSelectElement>();
   const feature = el("feature-filter") as HTMLSelectElement;
   const groups = feature.querySelectorAll("optgroup");
@@ -220,7 +220,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
 
     const selected = selectedFeature();
     if (selected) filters.feature = selected;
-    const entries = [...index, ...drafts.map(draft => indexMovement(draft, { customDraft: true }))];
+    const entries = [...index, ...drafts.map(draft => indexMovement(draft, { features: featuresFor(draft, true) }))];
     const result = search(entries, input.value, filters, support.checked, anchor);
     for (const [key, option] of options) {
       const label = featureLabels[key];
@@ -272,7 +272,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   function upsert(entry: MotionEntry) {
     if (isPrototype(entry)) return;
     const at = index.findIndex(e => e.motion.id === entry.id);
-    index[at < 0 ? index.length : at] = indexMovement(entry);
+    index[at < 0 ? index.length : at] = indexMovement(entry, { features: featuresFor(entry) });
   }
 
   function showFeatures() {
