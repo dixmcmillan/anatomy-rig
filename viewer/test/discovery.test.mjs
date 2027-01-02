@@ -127,6 +127,19 @@ test("resume stays on the bookmark, advance skips checked demos and wraps back t
   assert.equal(nextPending(batch, seen, "c", true), undefined);
 });
 
+test("approved clips are found by search and shelved clips are not", () => {
+  for (const [query, id] of [["incline dumbbell bench press", "incline-dumbbell-bench-press"], ["seated dumbbell shoulder press", "seated-dumbbell-shoulder-press"],
+    ["cable row", "half-kneeling-anti-rotation-cable-row"], ["cane", "cane-assisted-walking"], ["walking stick", "cane-assisted-walking"]]) {
+    assert.ok(ids(find(query)).includes(id), query);
+  }
+  const listed = new Set(entries.map(e => e.motion.id));
+  for (const id of ["modified-90-90-liftoff-rollover", "seated-shin-grab-stretch"]) {
+    assert.ok(!listed.has(id) && !relationships.has(id), id);
+    for (const links of relationships.values()) assert.ok(links.every(link => link.id !== id), id);
+  }
+  assert.ok(!ids(find("shin grab")).includes("seated-shin-grab-stretch"));
+});
+
 test("catalog covers the library and every related exercise exists with a return link", () => {
   const known = new Set(entries.map(e => e.motion.id));
   assert.deepEqual(new Set(Object.keys(catalog)), known);

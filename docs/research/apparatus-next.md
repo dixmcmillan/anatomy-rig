@@ -124,7 +124,7 @@ The last distance is to the frame, hinge, strut and backing together. It is the 
 
 The same `seat` and `backrest` parts now take a back of up to 85°. Nothing new is authored: the `slope_deg` limit rose from 45 to 85 in the motion schema, `validate.py`, the manifest registry and Studio. The limit stops short of 90 because the part is described by its footprint, which shrinks to nothing when the pad stands straight up.
 
-Reference clip: [`seated-dumbbell-shoulder-press`](../../motions/seated-dumbbell-shoulder-press.json), with the back at 80°. It carries the `prototype` tag, so it opens from its link and stays out of the library until a coach has reviewed the pose.
+Reference clip: [`seated-dumbbell-shoulder-press`](../../motions/seated-dumbbell-shoulder-press.json), with the back at 80°. It stayed out of the library behind the `prototype` tag until a coach approved the pose, and is now listed.
 
 [![The seated press at the bottom, middle and top, with the bench hidden and shown, from the side, three-quarter, front and behind](apparatus-next/upright-built.jpg)](apparatus-next/upright-built.jpg)
 
@@ -231,7 +231,7 @@ Option C was picked. The viewer draws it from parts every published viewer alrea
 - a `resistance_band` held in one hand,
 - and the word `cable` in `equipment`.
 
-Reference clip: [`half-kneeling-anti-rotation-cable-row`](../../motions/half-kneeling-anti-rotation-cable-row.json), a copy of the band row with a closed grip. The band clip is unchanged. The new clip carries the `prototype` tag until a coach has reviewed it.
+Reference clip: [`half-kneeling-anti-rotation-cable-row`](../../motions/half-kneeling-anti-rotation-cable-row.json), a copy of the band row with a closed grip. The band clip is unchanged. The new clip stayed out of the library behind the `prototype` tag until a coach approved the pose, and is now listed.
 
 [![The cable row at the start, middle and hold, with the unit hidden and shown, from the side, from behind and close on the handle, then the same clip as older viewers draw it](apparatus-next/cable-built.jpg)](apparatus-next/cable-built.jpg)
 

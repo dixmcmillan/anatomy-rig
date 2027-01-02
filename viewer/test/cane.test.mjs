@@ -93,8 +93,9 @@ test("the tip lifts and lands with the left foot while the right foot is planted
   }
 });
 
-test("a clip awaiting review stays out of the library and in the review batches", () => {
-  assert.ok(isPrototype(walk));
-  const batched = reviewBatches([read("motions/farmers-walk.json"), walk]).flatMap(b => b.entries);
-  assert.ok(batched.includes(walk));
+test("a shelved clip stays out of the library and in the review batches, and the cane walk is listed", () => {
+  const shelved = read("motions/seated-shin-grab-stretch.json");
+  assert.ok(isPrototype(shelved) && !isPrototype(walk));
+  const batched = reviewBatches([read("motions/farmers-walk.json"), shelved]).flatMap(b => b.entries);
+  assert.ok(batched.includes(shelved));
 });

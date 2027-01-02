@@ -29,7 +29,7 @@ These are posture and support choices. Each has one option applied so that it ca
 
 - **The kneeling knee rests on a yoga block.** The block lies flat, 90 high, with its long side running front to back. The shin and toes hang clear of the floor, about 30 at the start, so the ankle can stay at a right angle instead of pointing to reach the floor.
 - **The kneeling knee sits close to the midline.** The thigh angles in 11° and the front foot moves in line, which is what puts the weight over the line from knee to front foot without leaning on the pole. The other route is a wider base with more weight on the pole.
-- The curl still runs from 98° to 140° of knee bend. The pelvis moves 6 at most over the rep.
+- The curl still runs from 98° to 140° of knee bend. The pelvis moves 6 at most over the rep. A later pass [stops it at 118°](../curl-top-and-dumbbell-side/README.md#half-kneeling-hamstring-curl), because past 120° the calf sinks into the thigh.
 
 ### suspension-leg-swing
 
@@ -51,7 +51,7 @@ These are posture and support choices. Each has one option applied so that it ca
 ![The original beside one and two dumbbells](bulgarian-split-squat-dumbbell-options.jpg)
 
 - **The legs, trunk, bench and rear-foot contact are the original's**, to within 1 at every sample. Only the arms change: they hang straight down with the hands under the shoulders.
-- **The single dumbbell is held on the back-leg side.** The free arm hangs relaxed. Holding it on the front-leg side or at the chest would be a different clip.
+- **The single dumbbell is held on the back-leg side.** The free arm hangs relaxed. Holding it on the front-leg side or at the chest would be a different clip. A coach has since picked the front-leg side, and the clip [now holds it there](../curl-top-and-dumbbell-side/README.md#bulgarian-split-squat-one-dumbbell).
 - **The siblings inherit the original's lead.** At the top of the rep the original reads 66 off balance, and the siblings read about 64 with the load ignored. The original is left as it is, so the other half of batch T4 stays open.
 
 ## Playback

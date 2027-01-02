@@ -114,6 +114,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - In **Studio** mode, configure accessories under **Accessories (Motion)** inside *Pelvis & Stance / Ground* and toggle scene props with the topbar **Props** button (`P`).
 - **Library taxonomy & optional props**:
   - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`, `"landmine"`).
+  - The `prototype` tag keeps a clip out of the library, search and Related links while its file and its link (`?motion=<id>`) keep working. Use it for a clip awaiting review or one shelved for rework. A tagged clip has no entry in the [catalog](../viewer/src/catalog.ts) or [relationships](../viewer/src/relationships.ts), and a listed clip has both.
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump. Repeat the first keyframe's label and cue there too (see [Cue timing](#cue-timing)).
 - **Name a joint at every key or at none.** The solver fills in the shoulder blade, collarbone and shin turn that go with a raised arm or bent knee, until a neighbouring key names that joint. Naming it at only some keys makes it jump for one frame, often where the loop restarts.
 - **Match speeds where two moves meet.** `ease_in` arrives at its average speed and `ease_out` leaves at twice its own, so the pair can jolt. Add a waypoint or two to spread the change. See [speed changes](motion-audit/speed-changes.md).
@@ -327,7 +328,7 @@ The viewer computes the furthest pull from the solved poses in Studio or the bak
 
 ### Cane with a planted tip
 
-[Cane-Assisted Walking](../motions/cane-assisted-walking.json) is a prototype. Its timing awaits clinical review, so the `prototype` tag keeps it out of the library and the search. Open it with `?motion=cane-assisted-walking` or through **Reviews**. After that review, remove the tag and add the clip to the [catalog](../viewer/src/catalog.ts) and [relationships](../viewer/src/relationships.ts).
+Search **Cane** or **Walking stick** for [Cane-Assisted Walking](../motions/cane-assisted-walking.json), or open it with `?motion=cane-assisted-walking`. It stayed out of the library behind the `prototype` tag until the gait and timing below had been watched and approved. It shows one sequence and gives no advice on fitting or using a cane.
 
 ![Two gait cycles from the right side and the front, labeled with each phase](cane-assisted-walking.jpg)
 

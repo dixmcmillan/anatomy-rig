@@ -1,6 +1,6 @@
 # R6. Equipment and changing supports
 
-**Try a short Nordic curl first.** Both heels stayed within 0.6 mm of an existing fixed bar through a 17° forward lean. A straight sled drag needs a moving prop. A landmine press needs a pivot and a different grip. The [cane prototype](#cane-prototype) now plants and lifts the tip independently of the hand. Clinical review of the timing is still open.
+**Try a short Nordic curl first.** Both heels stayed within 0.6 mm of an existing fixed bar through a 17° forward lean. A straight sled drag needs a moving prop. A landmine press needs a pivot and a different grip. The [cane prototype](#cane-prototype) now plants and lifts the tip independently of the hand, and the clip is in the library.
 
 The [#107 trials](https://github.com/dixmcmillan/anatomy-rig/issues/107) on [`02b3a22`](https://github.com/dixmcmillan/anatomy-rig/tree/02b3a22bf186bf891f28e158f29cf3eb48c96225) measure geometry. Load paths describe what the animation should show. The rig computes no forces.
 
@@ -48,7 +48,7 @@ Set tip X to −320 mm and Y to the left hindfoot origin’s Y at setup and each
 
 ### Cane prototype
 
-**Timing awaits clinical review before cataloguing.** The [MedlinePlus example](https://medlineplus.gov/ency/patientinstructions/000343.htm) describes the order of events. The times below belong to one local animation.
+**The clip is now in the library.** It stayed hidden behind the `prototype` tag until the reworked gait and timing had been watched and approved. The [MedlinePlus example](https://medlineplus.gov/ency/patientinstructions/000343.htm) describes the order of events. The times below belong to one local animation.
 
 The trial kept the [farmer’s walk](../../motions/farmers-walk.json) foot contacts and removed the weights. The right tip advanced with the left foot over the three intervals above. The [travel sampler](../../viewer/src/solver.ts) interpolated forward position in world space. The lowest point of a spherical cap rose 40 mm in each swing. The shaft rotated about the stationary cap center during each plant.
 
@@ -68,7 +68,7 @@ The tip and left sole shared lift and landing keys. Their clearance curves diffe
 
 At 1× on desktop and an emulated phone, both modes showed the same phase changes through replay. Studio flagged near-full leg extension at some transfers in both the prototype and the source walk. Support and unloading are animation labels. The rig measures no force.
 
-**Committed prototype.** [Cane-Assisted Walking](../authoring-motions.md#cane-with-a-planted-tip) keeps this planted tip on its own slower walk, with a 1.6 s stride, heel strike and toe-off. Its tip lands 30 mm in front of the left hindfoot origin, 288 mm right of the midline, with a 35 mm lift. The cap radius is 18 mm.
+**Library clip.** [Cane-Assisted Walking](../authoring-motions.md#cane-with-a-planted-tip) keeps this planted tip on its own slower walk, with a 1.6 s stride, heel strike and toe-off. Its tip lands 30 mm in front of the left hindfoot origin, 288 mm right of the midline, with a 35 mm lift. The cap radius is 18 mm.
 
 | Measured over 7 s, in mm | Studio | Baked View |
 | --- | ---: | ---: |

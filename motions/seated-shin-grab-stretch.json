@@ -11,7 +11,7 @@
   "equipment": ["bodyweight", "floor"],
   "focus": ["thoracic_spine", "hip", "shoulder"],
   "difficulty": "foundational",
-  "tags": ["90-90", "shin-grab", "thoracic-twist", "self-pins", "seated"],
+  "tags": ["prototype", "90-90", "shin-grab", "thoracic-twist", "self-pins", "seated"],
   "recommended_views": ["three_quarter", "front", "side_left"],
   "muscles": {
     "primary": ["obliques_L", "gluteus_maximus_L", "gluteus_medius_L"],
