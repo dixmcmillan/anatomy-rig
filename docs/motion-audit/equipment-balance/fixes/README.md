@@ -1,6 +1,6 @@
 # Balance with equipment: two fixes and two picks
 
-**Two rows now carry their dumbbells over their feet. Two more clips need a pick, and nothing was applied to them.** These are the first five [ranked findings](../README.md#ranked-findings) of the balance scan with equipment. The rest were already known and harmless.
+**Two rows now carry their dumbbells over their feet. Two more clips needed a pick. Both picks have since been made and [applied](../picks/README.md).** These are the first five [ranked findings](../README.md#ranked-findings) of the balance scan with equipment. The rest were already known and harmless.
 
 Sizes are mm. "Off balance" is the horizontal distance from the centre of mass of the body and its dumbbells to the edge of the skin on the floor, at the worst key, frame or half frame. Each dumbbell counts as 8 kg on a 70 kg figure. 0 means the weight is over the support.
 
@@ -8,8 +8,8 @@ Sizes are mm. "Off balance" is the horizontal distance from the centre of mass o
 | --- | --- | ---: | ---: | ---: | ---: |
 | [`dumbbell-bent-over-row`](#dumbbell-bent-over-row) | **Fixed** | 52.4 | **0** | 5.8 | 0 |
 | [`split-stance-row-to-high-abduction`](#split-stance-row-to-high-abduction) | **Fixed** | 65.9 | **15.1** | 0 | 0 |
-| [`tall-kneeling-dumbbell-overhead-raise`](#pick-1-tall-kneeling-dumbbell-overhead-raise) | Needs a pick | 92.8 | unchanged | 0 | unchanged |
-| [`bulgarian-split-squat`](#pick-2-bulgarian-split-squat) and its two dumbbell siblings | Needs a pick | 66.4 to 70.9 | unchanged | 64.5 to 66.4 | unchanged |
+| [`tall-kneeling-dumbbell-overhead-raise`](#pick-1-tall-kneeling-dumbbell-overhead-raise) | [Picked B and applied](../picks/README.md) | 92.8 | **0** | 0 | 0 |
+| [`bulgarian-split-squat`](#pick-2-bulgarian-split-squat) and its two dumbbell siblings | [Picked and applied](../picks/README.md) | 39.3 to 70.9 | **0 to 9.0** | 64.5 to 66.4 | 4.3 to 6.2 |
 
 [offsets.csv](offsets.csv) has the reading before and after at all 488 keys, frames and half frames of the two fixed clips. Phases, cues, times, muscle highlights and arm angles are unchanged in both.
 
@@ -41,6 +41,8 @@ One dumbbell reaches forward on the right, and the hips stayed on the line betwe
 
 ## Pick 1: tall-kneeling-dumbbell-overhead-raise
 
+**Picked: B, lean back.** It is [applied](../picks/README.md#tall-kneeling-dumbbell-overhead-raise), with the arms starting 11° lower so the weights stay at shoulder level. The rest of this section is the record of the choice.
+
 **The fix changes posture or how the weights are held, so it needs a pick.** With the hips stacked over the knees and 8 kg held straight out in each hand, the weight falls 93 in front of the knees. It is over them once the arms are overhead.
 
 ![Current and options A, B and C from the right at 0, 1 and 2 seconds](tall-kneeling-options.jpg)
@@ -63,6 +65,8 @@ One dumbbell reaches forward on the right, and the hips stayed on the line betwe
 The candidates are in [candidates/](../candidates). Each carries the `prototype` tag.
 
 ## Pick 2: bulgarian-split-squat
+
+**Picked: the second option, added on the [fourth pass options page](../../fourth-pass-options/README.md#bulgarian-split-squat).** Both feet stay where they are and the hips move 65 over the front foot. It is [applied to all three clips](../picks/README.md#bulgarian-split-squat-and-its-two-dumbbell-clips). Option A below was not picked. The rest of this section is the record of the choice.
 
 **At the top of the rep the weight sits between the feet, 66 to the right of the front foot.** The second pass marked it "seen, unclear". It is not changed here because [`bulgarian-split-squat-one-dumbbell`](../../../motions/bulgarian-split-squat-one-dumbbell.json) and [`bulgarian-split-squat-two-dumbbells`](../../../motions/bulgarian-split-squat-two-dumbbells.json) copy its legs and trunk to within 1, and both were approved on 2027-01-01.
 
