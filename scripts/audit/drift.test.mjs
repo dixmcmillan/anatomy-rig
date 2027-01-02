@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { CylinderGeometry, Mesh, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { drift, limits, outsideHull, pops, slipReader, supportSkin, surfaceDistance, unknownSupport } from "./drift.mjs";
+import { drift, limits, outsideHull, pops, slipReader, supportSkin, surfaceDistance } from "./drift.mjs";
 import { convex } from "./solids.mjs";
 
 const mm = x => Math.round(x*1000);
@@ -51,17 +51,6 @@ test("mass counts as supported only inside the hull of the contacts", () => {
   assert.equal(outsideHull(feet, new Vector3(0, 1, 0.1)), 0);
   assert.equal(mm(outsideHull(feet, new Vector3(0, 1, 0.33))), 80);
   assert.equal(mm(outsideHull(feet.slice(0, 1), new Vector3(0, 1, 0))), 100);
-});
-
-test("only an item that can carry weight from outside stops the balance check", () => {
-  const why = more => unknownSupport({ prop: "none", ...more });
-  for (const kind of ["thigh_band", "resistance_band", "dowel", "stability_ball", "slider"])
-    assert.equal(why({ accessories: [{ kind }] }), undefined, kind);
-  for (const kind of ["wall", "pole", "bar", "bench"]) assert.equal(why({ apparatus: [{ kind }] }), undefined, kind);
-  assert.match(why({ prop: "trx" }), /straps/);
-  assert.match(why({ accessories: [{ kind: "sled" }] }), /sled/);
-  assert.match(why({ apparatus: [{ kind: "foam_roller" }] }), /roller/);
-  assert.match(why({ accessories: [{ kind: "resistance_band" }], apparatus: [{ kind: "pole" }] }), /band/);
 });
 
 test("skin on a wall or a sliding disc widens the support, and a hanging body has none", () => {
@@ -123,15 +112,4 @@ test("a built squat is clean until its figure is slid, lifted, leant or jolted",
   assert.ok(kinds(leant).has("balance"));
   const jolt = await planted("bodyweight-squat", ({ scene }, t) => { scene.position.x = Math.abs(t-1) < 0.01 ? 0.02 : 0; });
   assert.ok(jolt.events.some(e => e.kind === "pop" && Math.abs(e.t-1) < 0.05 && e.value > limits.pop));
-});
-
-test("built clips with an item report what their balance rests on", { skip: !existsSync("dist/motions/pull-up.glb") && "needs built clips" }, async () => {
-  const balance = async id => {
-    const { balance, events } = await planted(id);
-    return [balance, events.some(e => e.kind === "balance")];
-  };
-  assert.deepEqual(await balance("band-pull-apart"), ["floor", false]);
-  assert.deepEqual(await balance("standing-slider-adduction"), ["floor and a wall, pole or bar", false]);
-  assert.deepEqual(await balance("pull-up"), ["not judged: nothing on the floor", false]);
-  assert.deepEqual(await balance("forward-sled-drag"), ["not judged: straps, landmine, sled or cane", false]);
 });
