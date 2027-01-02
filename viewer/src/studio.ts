@@ -1,6 +1,6 @@
 import {
   ACCESSORY_VALID_ATTACHES, MOTION_PROPS, SHAPE_NAMES, isCameraPreset, isShapeWeights,
-  readCaneTip, readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
+  heldByEnds, readCaneTip, readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
 } from "./registry.js";
 import { sampleGazeTarget } from "./gaze.js";
 import { bindTabs } from "./tabs";
@@ -436,6 +436,7 @@ const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   sled: "Sled with Waist Belt",
   cane: "Cane",
 };
+const ENDS_HOLD = "both_hands:ends";
 const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   both_hands: "Both Hands (Double / Grip)",
   hand_L: "Left Hand",
@@ -1763,8 +1764,14 @@ export function validateImportedMotion(
       }
       seen.add(pairKey);
       const tip = readCaneTip(item, durationNum, accCtx, errors);
+      const ends = item.hold !== undefined;
+      if (ends && (item.hold !== "ends" || kind !== "dumbbell" || attach !== "both_hands")) {
+        errors.push(`${accCtx}: hold must be "ends" on a dumbbell attached to both_hands`);
+        return;
+      }
       list.push({
-        kind: kind as AccessoryKind, attach: attach as AccessoryAttach, ...(tip && { tip_track: structuredClone(tip) }),
+        kind: kind as AccessoryKind, attach: attach as AccessoryAttach, ...(ends && { hold: "ends" }),
+        ...(tip && { tip_track: structuredClone(tip) }),
       });
     });
     return list;
@@ -5744,26 +5751,32 @@ export class MotionStudio {
         opt.textContent = ACCESSORY_ATTACH_LABELS[att];
         attSel.appendChild(opt);
       }
-      attSel.value = acc.attach;
+      // One dumbbell shared by both hands is a hold on the same attachment.
+      if (acc.kind === "dumbbell") attSel.add(new Option("Both Hands (One, by the Ends)", ENDS_HOLD));
+      attSel.value = heldByEnds(acc) ? ENDS_HOLD : acc.attach;
       attSel.addEventListener("change", () => {
         const curDoc = this.activeDraft;
         const item = curDoc?.accessories?.[index];
         if (!curDoc || !item) return;
-        const nextAttach = attSel.value as AccessoryAttach;
-        if (nextAttach === item.attach) return;
+        const ends = attSel.value === ENDS_HOLD;
+        const nextAttach = ends ? "both_hands" : attSel.value as AccessoryAttach;
+        const revert = () => { attSel.value = heldByEnds(item) ? ENDS_HOLD : item.attach; };
+        if (nextAttach === item.attach && ends === heldByEnds(item)) return;
         if (requiresBandPole(nextAttach) && !curDoc.apparatus?.some(a => a.kind === "pole")) {
-          attSel.value = item.attach;
+          revert();
           this.callbacks.onToast("Add a pole under Apparatus for the band anchor first.", "warn");
           return;
         }
         if ((curDoc.accessories ?? []).some((other, j) => j !== index && other.kind === item.kind && other.attach === nextAttach)) {
-          attSel.value = item.attach;
+          revert();
           this.callbacks.onToast(`${ACCESSORY_KIND_LABELS[item.kind]} (${nextAttach}) is already added`, "warn");
           return;
         }
         this.pushUndoSnapshot();
+        if (nextAttach !== item.attach) for (const key of item.tip_track ?? []) key.position_m[0] *= -1;
         item.attach = nextAttach;
-        for (const key of item.tip_track ?? []) key.position_m[0] *= -1;
+        if (ends) item.hold = "ends";
+        else delete item.hold;
         this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
       });
 
@@ -5812,7 +5825,7 @@ export class MotionStudio {
     const doc = this.activeDraft;
     if (!doc || !this.accessoriesListHostEl) return;
     const list = doc.accessories ?? [];
-    const sig = list.length === 0 ? "none" : list.map((a) => `${a.kind}:${a.attach}`).join("|");
+    const sig = list.length === 0 ? "none" : list.map((a) => `${a.kind}:${a.attach}:${a.hold ?? ""}`).join("|");
     if (sig !== this.accessoriesSignature) {
       this.accessoriesSignature = sig;
       this.renderAccessoryRows();

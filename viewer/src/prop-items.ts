@@ -2,7 +2,7 @@ import { cableUnit } from "./cable.js";
 import { inclineBench } from "./incline-bench.js";
 import { rack } from "./rack.js";
 import { romanChair } from "./roman-chair.js";
-import type { MotionEntry } from "./registry.js";
+import { heldByEnds, type MotionEntry } from "./registry.js";
 
 export interface PropItem {
   id: string;
@@ -57,7 +57,7 @@ export function propItems(motion: MotionEntry) {
     // The line and handle hide with the rail and pulley they run from.
     if (spec === cable?.line) return items.get("apparatus:cable")!;
     const pairedKind = ["dumbbell", "indian_club", "yoga_block"].includes(kind);
-    const pair = (attach === "both_hands" && pairedKind) ||
+    const pair = (attach === "both_hands" && pairedKind && !heldByEnds(spec)) ||
       attach === "both_feet" || attach === "both_heels";
     const side = attach.match(/^(hand|ankle|foot|heel)_([LR])$/);
     if (side) {

@@ -126,6 +126,11 @@ export type AccessoryAttach =
   | "proximal_thigh_to_pole_R"
   | "proximal_thigh_to_pole_L";
 
+/** One dumbbell shared by both hands, in place of one in each. */
+export function heldByEnds(spec: AccessorySpec): boolean {
+  return spec.kind === "dumbbell" && spec.attach === "both_hands" && spec.hold === "ends";
+}
+
 export function requiresBandPole(attach: string): boolean {
   return attach === "behind_shins" || attach.startsWith("ankle_to_pole_") || attach.startsWith("ankle_glide_to_pole_") ||
     attach.startsWith("wrist_to_pole_") || attach.startsWith("forefoot_to_pole_") ||
@@ -135,6 +140,8 @@ export function requiresBandPole(attach: string): boolean {
 export interface AccessorySpec {
   kind: AccessoryKind;
   attach: AccessoryAttach;
+  /** On a `dumbbell` attached to `both_hands`: one dumbbell between the palms, a hand on the outer face of each head. Viewers that do not know a hold draw a dumbbell in each hand. */
+  hold?: "ends";
   /** Required for a cane: where the lowest point of its rounded tip is. Equal consecutive positions are a plant. */
   tip_track?: TipKey[];
 }

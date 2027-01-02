@@ -26,6 +26,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { collectPosePoints, fitPreset } from "./framing.js";
 import {
+  heldByEnds,
   resolveAssetUrl,
   resolveViewerThemePalette,
   type CameraPreset,
@@ -1861,7 +1862,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           binding = { spec, objs: createTrainingProp(spec, forefootResistance) };
         } else if (spec.kind === "dumbbell") {
           const objs =
-            spec.attach === "both_hands"
+            spec.attach === "both_hands" && !heldByEnds(spec)
               ? [this.createDumbbellMesh(), this.createDumbbellMesh()]
               : [this.createDumbbellMesh()];
           binding = { spec, objs };
@@ -1980,6 +1981,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter,
             this.currentMotion?.apparatus, this.currentMotion?.tags);
         }
+      } else if (heldByEnds(spec)) {
+        // One rigid dumbbell midway between the palms, along the line joining them.
+        // The hands set the spacing: 268 mm between the outer faces of the heads.
+        if (!basisL || !basisR || !objs[0]) continue;
+        objs[0].position.copy(basisL.palmCenter).add(basisR.palmCenter).multiplyScalar(0.5);
+        objs[0].quaternion.copy(makeBasisQuatXFirst(
+          basisL.palmCenter.clone().sub(basisR.palmCenter), basisL.fingerDir.clone().add(basisR.fingerDir)));
       } else if (spec.kind === "dumbbell") {
         const sides: Array<HandBasis | null> =
           spec.attach === "hand_L" ? [basisL] : spec.attach === "hand_R" ? [basisR] : [basisL, basisR];

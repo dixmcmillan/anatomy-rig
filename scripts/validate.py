@@ -143,7 +143,7 @@ VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
 VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "look", "travel"}
-VALID_ACCESSORY_KEYS = {"kind", "attach", "tip_track"}
+VALID_ACCESSORY_KEYS = {"kind", "attach", "hold", "tip_track"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dumbbell": {"hand_L", "hand_R", "both_hands"},
     "kettlebell": {"hand_L", "hand_R", "both_hands"},
@@ -599,6 +599,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     errors.append(f"{acc_ctx}.tip_track: the tip must stay on or above the floor")
             elif "tip_track" in item:
                 errors.append(f"{acc_ctx}: only a cane supports tip_track")
+            if "hold" in item and (item["hold"] != "ends" or (kind, attach) != ("dumbbell", "both_hands")):
+                errors.append(f"{acc_ctx}: hold must be 'ends' on a dumbbell attached to both_hands")
             pair = (kind, attach)
             if pair in seen_pairs:
                 errors.append(f"{acc_ctx}: duplicate accessory ({kind}, {attach})")

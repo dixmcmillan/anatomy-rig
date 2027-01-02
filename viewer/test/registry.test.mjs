@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
   createMotionRegistry,
+  heldByEnds,
   parseMotionManifest,
   parseMotionRegistry,
   resolveAssetUrl,
@@ -348,6 +349,17 @@ test("training props accept only compatible attachment points", () => {
     motion.accessories = [{ kind, attach }];
     assert.equal(validateMotionManifest(sample).ok, false, kind + "/" + attach);
   }
+});
+
+test("a dumbbell held by its ends stays one accessory on both hands", () => {
+  const sample = makeSampleManifest();
+  const held = { kind: "dumbbell", attach: "both_hands", hold: "ends" };
+  sample.motions[0].accessories = [held];
+  assert.deepEqual(parseMotionManifest(sample).motions[0].accessories, [held]);
+  assert.equal(heldByEnds(held), true);
+  // Anything else on both hands is still a pair, as older viewers draw this entry.
+  for (const other of [{ ...held, hold: undefined }, { ...held, attach: "hand_R" }, { ...held, kind: "kettlebell" }])
+    assert.equal(heldByEnds(other), false);
 });
 
 test("anchored forefoot and shin straps need a pole", () => {

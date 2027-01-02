@@ -16,7 +16,7 @@ Ids and file names are unchanged. All five keep `teaching.status: "draft"`.
 
 These change whole-body posture or support, so they wait for a pick before merge.
 
-1. **Chest hold in the alternating hinge.** The rig has no mode for one dumbbell shared by two hands. The right hand grips the handle of an upright dumbbell and the left palm rests under the lower head. A cupped two-hand hold needs a new accessory mode in the viewer and schema, so it is not part of this change.
+1. **Chest hold in the alternating hinge.** The rig has no mode for one dumbbell shared by two hands. The right hand grips the handle of an upright dumbbell and the left palm rests under the lower head. A cupped two-hand hold needs a new accessory mode in the viewer and schema, so it is not part of this change. That mode was built later. The clip now holds the dumbbell [level across the chest by its ends](../dumbbell-end-hold/README.md).
 2. **Stance in the alternating hinge.** "In line with the standing leg" is read as feet level and hip-width, ankles 262 apart, with the pelvis 70 toward the standing foot. The old clip stood 578 apart. A staggered stance is the other reading. It cannot swap sides with planted feet.
 3. **Centre moment in the alternating hinge.** Between sides the figure stands tall on two flat feet for an instant. The loop is 11.2 s, up from 6.
 4. **Kickstand stance.** Both kickstand clips now use the staggered stance of the kickstand dumbbell hinge, rear toes level with the front heel. The hip hinge had an earlier pick for [feet hip width](../posture-options/README.md#kickstand-hip-hinge).
