@@ -1265,9 +1265,13 @@ async function init(): Promise<void> {
     const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
     const batch = reviews?.batch;
     const result = batch
-      ? { matches: batch.entries, custom: [], reasons: new Map<string, string>(), active: false, guide: undefined }
+      ? { matches: batch.entries, custom: [], reasons: new Map<string, string>(), active: false, guide: undefined, browsing: false }
       : discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
-    clearFilters.hidden = !(result.active || reviewLabel);
+    // In View, an untouched library opens on the guided start. Studio, a review batch and a review filter keep the list.
+    const guided = !isStudioMode && !batch && !reviewLabel;
+    const home = guided && !result.active;
+    clearFilters.hidden = !(result.active || reviewLabel) || isStudioMode && result.browsing;
+    clearFilters.textContent = result.browsing && !reviewLabel ? "Back to start" : "Clear all";
     const current = viewer.getCurrentMotion();
     if (current && !movementOptions.hidden) renderMovementOptions(current);
     const matches = isStudioMode || !reviews || batch ? result.matches : reviews.library(result.matches);
@@ -1278,6 +1282,7 @@ async function init(): Promise<void> {
 
     document.getElementById("show-matches")!.textContent = count === 1 ? "Show 1 exercise" : `Show ${count} exercises`;
     const focus = document.activeElement;
+    const focusKey = focus instanceof HTMLElement && libraryListEl.contains(focus) ? focus.dataset.key : undefined;
     const scrollTop = libraryListEl.scrollTop;
     const frag = document.createDocumentFragment();
     if (result.guide) frag.append(result.guide);
@@ -1292,7 +1297,12 @@ async function init(): Promise<void> {
       frag.append(empty);
     }
 
-    for (const m of matches) {
+    if (home) frag.append(discovery.start(entry => void selectMotion(entry)));
+    // A short list needs no more choices.
+    const narrow = guided && !home && count > 8 ? discovery.narrowing(count) : null;
+    if (narrow) frag.append(narrow);
+
+    for (const m of home ? [] : matches) {
       const card = exerciseCards.get(m.id)!;
       card.classList.toggle("active", m.id === activeMotionId);
       card.querySelector(".match-reason")!.textContent = result.reasons.get(m.id) ?? "";
@@ -1304,6 +1314,11 @@ async function init(): Promise<void> {
     libraryListEl.replaceChildren(frag);
     libraryListEl.scrollTop = scrollTop;
     if (focus instanceof HTMLElement && libraryListEl.contains(focus)) focus.focus({ preventScroll: true });
+    else if (focusKey) {
+      // The start and the next choices are rebuilt each time. Keep the keyboard where it was.
+      [...libraryListEl.querySelectorAll<HTMLElement>("[data-key]")].find(node => node.dataset.key === focusKey)
+        ?.focus({ preventScroll: true });
+    }
     if (activeMotionId !== lastSelection) {
       lastSelection = activeMotionId;
       revealSelection();
@@ -1349,8 +1364,10 @@ async function init(): Promise<void> {
   }
 
   // Keep the previous model, title and review draft together until its replacement is ready.
-  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, feature, onLoaded }: {
+  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, feature, onLoaded, remember = true }: {
     studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; feature?: Feature; onLoaded?: () => void;
+    /** False for the clip shown before the person has picked one. */
+    remember?: boolean;
   } = {}): Promise<void> {
     learn.close(studioMode ? "stay" : "switch");
     comparison.close();
@@ -1381,6 +1398,7 @@ async function init(): Promise<void> {
           anatomy.hide();
         }
         lastManifestMotionId = activeMotionId = loaded.id;
+        if (remember) discovery.opened(loaded.id);
         scrubber.max = String(loaded.duration_s);
         renderHeaderSummary(loaded);
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
@@ -1408,7 +1426,7 @@ async function init(): Promise<void> {
         activeMotionTitle.textContent = "No exercise loaded";
         cuePhase.textContent = "";
       }
-      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, feature, onLoaded }));
+      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, feature, onLoaded, remember }));
     } finally {
       if (!stale()) {
         bookmarks.button.disabled = false;
@@ -1682,7 +1700,7 @@ async function init(): Promise<void> {
     const moment = readShare(location.search);
     const shared = moment && manifest.motions.find(m => m.id === moment.id);
     if (moment && !shared) showToast("That movement is not in this library", "warn");
-    await selectMotion(shared || manifest.motions[0], { moment: shared && moment ? moment : undefined });
+    await selectMotion(shared || manifest.motions[0], { moment: shared && moment ? moment : undefined, remember: Boolean(shared) });
   }
   // Quietly prefetch rig-schema.json so Studio toggle is instant
   void viewer.loadRigSchema().catch(() => undefined);

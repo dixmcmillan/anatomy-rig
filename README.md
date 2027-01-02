@@ -35,7 +35,9 @@ See the [movement audit guide](scripts/audit/README.md) for playback links, meas
 
 ## Explore a movement
 
-Open **Library** and try **Examples** or enter a goal like “improve my squat”. Choose a refinement such as **Depth** or **Add weight**. Search runs locally using the exercise catalog and phrase matching. The viewer does not send your query to a search service or save it in your review notes.
+Open **Library**. Under **What are you working on?**, pick a body area, or pick a goal under **Or start from a goal**. Each choice shows how many clips it holds. **Narrow it down** offers further choices, and each filter you picked stays on screen as a chip you can remove. **Recently opened** lists the last clips you picked in this browser, and **Browse all** shows the full list. See [the guided start](docs/movement-finder.md#the-librarys-guided-start).
+
+You can also try **Examples** or enter a goal like “improve my squat”. Choose a refinement such as **Depth** or **Add weight**. Search runs locally using the exercise catalog and phrase matching. The viewer does not send your query to a search service or save it in your review notes.
 
 - Use **Filters** to combine body area, primary muscle, training goal, movement pattern, method, technique, starting position, difficulty, equipment and category. Remove individual filters or choose **Clear all**.
 - Under **All builds & tools**, choose **Fuller legs** and open **Bodyweight Squat**. The viewer switches to one figure with the build selected. Try **Fuller waist** in the same menu. **Find builds & tools** returns to the library. Choose **All builds & tools** again to keep your search and other filters.
