@@ -71,11 +71,14 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   const limits = ids(find("", { feature: "limit" }));
   assert.deepEqual(reaches, ["shoulder-car"]);
   assert.deepEqual(ids(find("", { feature: "compensation" })), [
-    "bodyweight-squat", "bridge-march", "conventional-barbell-deadlift", "dumbbell-front-rack-carry",
-    "dumbbell-lateral-raise", "dumbbell-stiff-leg-deadlift", "farmers-walk", "forearm-plank", "forward-step-up",
-    "glute-bridge", "half-kneeling-single-arm-dumbbell-press", "kettlebell-goblet-squat", "lateral-step-down", "push-up",
-    "reverse-lunge", "single-arm-dumbbell-row", "single-leg-balance", "single-leg-romanian-deadlift", "split-squat",
-    "staggered-stance-arm-raise", "standing-hip-abduction-hold", "suitcase-carry",
+    "bodyweight-squat", "bridge-march", "conventional-barbell-deadlift",
+    "dumbbell-bent-over-row", "dumbbell-front-rack-carry", "dumbbell-lateral-raise", "dumbbell-stiff-leg-deadlift",
+    "farmers-walk", "forearm-plank", "forward-step-up", "glute-bridge", "half-kneeling-single-arm-dumbbell-press",
+    "high-plank-shoulder-taps", "kettlebell-goblet-squat", "lateral-kickstand-squat", "lateral-step-down", "pull-up",
+    "push-up", "reverse-lunge", "single-arm-dumbbell-row", "single-leg-balance", "single-leg-romanian-deadlift",
+    "split-squat", "squat-jump-to-stick", "staggered-stance-arm-raise",
+    "standing-hip-abduction-hold", "standing-single-arm-anti-rotation-press", "suitcase-carry",
+    "two-handed-floor-to-waist-kettlebell-lift", "wall-reach-hip-hinge",
   ]);
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
   assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));

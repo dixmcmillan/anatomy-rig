@@ -147,6 +147,46 @@ const shows = {
   "farmers-walk": ({ a, b }) => {
     for (const i of [0, 1]) assert.ok(a.neck[i] - b.neck[i] > 0.04, "the shoulder nears the ear");
   },
+  "two-handed-floor-to-waist-kettlebell-lift": ({ a, b }) => {
+    assert.ok(b.pelvis.y - a.pelvis.y > 0.07, "the hips are higher");
+    assert.ok(Math.abs(b.chest.y - a.chest.y) < 0.01, "the chest is no higher");
+    assert.ok(Math.abs(b.pelvis.z - a.pelvis.z) < 0.01, "the hips stay over the same spot");
+    b.hands.forEach((hand, j) => assert.ok(hand.distanceTo(a.hands[j]) < 0.005, "the weight is where A has it"));
+  },
+  "lateral-kickstand-squat": ({ a, b }) => {
+    assert.ok(a.chest.x - b.chest.x > 0.08, "the chest tips over the bending leg");
+    assert.ok(b.pelvis.distanceTo(a.pelvis) < 0.001, "the hips stay where they are");
+    const hang = ({ hands, shoulders }, i) => hands[i].x - shoulders[i].x;
+    for (const i of [0, 1]) assert.ok(Math.abs(hang(b, i) - hang(a, i)) < 0.005, "the arms hang as they do in A");
+  },
+  "standing-single-arm-anti-rotation-press": ({ a, b }) => {
+    const facing = ({ hips: [l, r] }) => Math.atan2(l.z - r.z, l.x - r.x);
+    assert.ok(Math.abs(facing(a)) < 0.03 && facing(b) - facing(a) > 0.28, "the pelvis turns toward the anchor");
+    assert.ok(a.hands[1].x - b.hands[1].x > 0.15, "the pressing hand goes toward the anchor");
+  },
+  "high-plank-shoulder-taps": ({ a, b }) => {
+    assert.ok(b.pelvis.y - a.pelvis.y > 0.1, "the hips sit higher");
+    assert.ok(b.shoulders[0].distanceTo(a.shoulders[0]) < 0.02, "the shoulders stay about where they were");
+  },
+  "squat-jump-to-stick": ({ a, b }) => {
+    assert.ok(a.knees[0].x - b.knees[0].x > 0.04 && b.knees[1].x - a.knees[1].x > 0.04, "both knees move in");
+    assert.ok(b.knees[0].x - b.knees[1].x > 0.1, "the knees stay apart");
+    assert.ok(b.pelvis.distanceTo(a.pelvis) < 0.001, "the hips stay where they are");
+  },
+  "pull-up": ({ a, b }) => {
+    for (const i of [0, 1]) assert.ok(a.neck[i] - b.neck[i] > 0.04, "the shoulder stays near the ear");
+    assert.ok(a.head.y - b.head.y > 0.04, "the head ends lower against the bar");
+  },
+  "dumbbell-bent-over-row": ({ a, b }) => {
+    assert.ok(b.chest.y - a.chest.y > 0.09, "the chest rises");
+    for (const i of [0, 1]) assert.ok(b.knees[i].distanceTo(a.knees[i]) < 0.001, "the legs match");
+  },
+  "wall-reach-hip-hinge": ({ a, b }) => {
+    for (const i of [0, 1]) assert.ok(b.knees[i].z - a.knees[i].z > 0.1, "the knees travel forward");
+    assert.ok(a.pelvis.y - b.pelvis.y > 0.07, "the hips sink");
+    assert.ok(Math.abs(b.pelvis.z - a.pelvis.z) < 0.01, "the hips stay as far back");
+    assert.ok(Math.abs(b.lean - a.lean) < 0.001, "the chest tips as far as in A");
+  },
 };
 // What stays put, and how closely in metres. Most examples keep both feet within 1 mm.
 const feet = ["hindfoot_L", "hindfoot_R", "toe_1_02_L", "toe_1_02_R"];
@@ -168,7 +208,16 @@ const held = {
   "dumbbell-front-rack-carry": [0.001, ...feet, "pelvis"],
   "single-leg-romanian-deadlift": [0.001, "hindfoot_R", "toe_1_02_R"],
   "farmers-walk": [0.001, ...feet, "pelvis"],
+  // Two straight legs cannot both reach the floor under a turned pelvis, so one foot rides 2 mm up.
+  "standing-single-arm-anti-rotation-press": [0.0025, ...feet],
+  "high-plank-shoulder-taps": [0.002, "toe_1_02_L", "toe_1_02_R", "hand_L", "hand_R"],
+  "squat-jump-to-stick": [0.001, ...feet, "pelvis"],
+  "pull-up": [0.001, "hand_L", "hand_R"],
 };
+// A hand is a contact only while it is down. Each tapping hand is off the floor between these times.
+const lifted = { "high-plank-shoulder-taps": { hand_R: [0.5, 3], hand_L: [3.5, 6] } };
+// A body that hangs from a bar has no floor under it, so its feet may end lower than in A.
+const hangs = new Set(["pull-up"]);
 // A lifted heel presses the ball of the foot under 1 mm into the floor.
 const sinks = { "kettlebell-goblet-squat": 0.002, "reverse-lunge": 0.002 };
 const { scene } = existsSync(base)
@@ -204,14 +253,22 @@ for (const example of compensations) {
         hips: sides("thigh"), knees: sides("shin"), head: point("head"), waist: point("spine_lumbar_upper"), chest: point("spine_thoracic_upper"),
         bend: pitch("spine_lumbar_upper", "spine_thoracic_mid") - pitch("pelvis", "spine_lumbar_upper"),
         neck: sides("upper_arm").map(shoulder => point("head").y - shoulder.y),
+        lean: pitch("pelvis", "spine_thoracic_upper"),
       };
     };
     for (let i = 0; i <= 20; i++) {
       const t = source.duration_s * i / 20;
       const a = pose(source, t), b = pose(changed, t);
-      b.contacts.forEach((p, j) => assert.ok(p.distanceTo(a.contacts[j]) < near, `${contacts[j]} at ${t}: ${p.distanceTo(a.contacts[j])}`));
-      assert.ok(Math.abs(a.floor - b.floor) < (sinks[example.clip] ?? 0.001), "floor at " + t);
-      assert.ok(b.low > a.low - 0.001, `no skin lower than in the original at ${t}: ${b.low - a.low}`);
+      b.contacts.forEach((p, j) => {
+        const [from, to] = lifted[example.clip]?.[contacts[j]] ?? [];
+        if (t > from && t < to) return;
+        assert.ok(p.distanceTo(a.contacts[j]) < near, `${contacts[j]} at ${t}: ${p.distanceTo(a.contacts[j])}`);
+      });
+      if (hangs.has(example.clip)) assert.ok(b.low > 0.1, `clear of the floor at ${t}: ${b.low}`);
+      else {
+        assert.ok(Math.abs(a.floor - b.floor) < (sinks[example.clip] ?? 0.001), "floor at " + t);
+        assert.ok(b.low > a.low - 0.001, `no skin lower than in the original at ${t}: ${b.low - a.low}`);
+      }
       if (i % 20 === 0) b.hands.forEach((hand, j) => assert.ok(hand.distanceTo(a.hands[j]) < 1e-6, "setup at " + t));
     }
     const a = pose(source, example.moment), b = pose(changed, example.moment);

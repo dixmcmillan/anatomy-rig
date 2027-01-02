@@ -1,6 +1,6 @@
 # Which compensations are worth showing side by side?
 
-This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Twenty-two pairs are built as drafts](#built). The maintainer has reviewed pairs 4 to 10 and kept all seven, two of them with changes. Pairs 11 to 22 are a [second batch](#second-batch-pairs-11-to-22) that has not been reviewed.
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Thirty pairs are built as drafts](#built). The maintainer has reviewed pairs 4 to 10 and kept all seven, two of them with changes. Pairs 11 to 22 are a [second batch](#second-batch-pairs-11-to-22) and pairs 23 to 30 a [third batch](#third-batch-pairs-23-to-30). Neither has been reviewed.
 
 **Start with the [first batch of ten](#first-batch).** Four points shape it:
 
@@ -29,6 +29,7 @@ This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) pro
 | Does a dropped hip on one leg mean anything? | It is a scored item in single-leg tests [21], and it changes side-to-side loading in standing [16] | In healthy adults it did not track hip strength, and examiners agreed poorly with measurements [17]. A review found the evidence for such visual tests weak [28] | Name the tilt only |
 | Is uneven shoulder blade motion a fault? | Trained raters can identify it [20], and a meta-analysis linked it with later symptoms [29] | It appeared in nearly half of people without symptoms [27] | Leave blade motion out. Show only a whole shoulder rising |
 | Is swinging in a pull-up a drift? | ACE and NASM say to avoid it [43, 48] | Kipping is a recognised variation with its own purpose [22] | Call it a different goal |
+| Is turning during a press or pull a drift? | Anti-rotation drills ask the hips and shoulders to stay square to each other and not to turn toward the resistance [56, 57] | The same ACE article says the body is built to rotate and that these drills do not replace training that turns [56] | State the goal as "stay square for this drill". Never call a turn a fault |
 
 ## Candidates by movement family
 
@@ -48,6 +49,7 @@ This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) pro
 | **Low back rounds** | Move from your hips while your back keeps its shape | Low back, right side | It is behind you, and the hands still get lower, so it feels like more range | `dumbbell-stiff-leg-deadlift`, `tall-kneeling-hip-hinge`, `suitcase-hip-hinge`, `barbell-romanian-deadlift` | Direct: `lumbar_flexion`, some `thoracic_flexion`, less pelvic tilt and hip bend. Arms must still hang straight down | [2, 3, 6, 35]. Common: high. Visible: high if enlarged |
 | **Knees keep bending** | Send the hips back with quiet knees | Knee, right side | The chest still lowers, so the movement feels complete | `dumbbell-stiff-leg-deadlift`, `wall-reach-hip-hinge` | Direct: `knee_flexion_L/R`, `ankle_dorsiflexion_L/R`, `hip_flexion_L/R` | Lore, and this library's own "turns into a squat" note. Common: high. Visible: high |
 | **Body leans back at the top** | Finish tall with ribs over hips | Low back, right side | It feels like finishing the lift strongly | `barbell-romanian-deadlift`, `conventional-barbell-deadlift` | Direct: negative `lumbar_flexion` and `thoracic_flexion`. Bar and hands must be rechecked | Lore. Common: medium. Visible: high |
+| **Hips rise first** | Bring the hips and the chest up together | Hips, right side | The weight still leaves the floor, and the hips are behind you | `two-handed-floor-to-waist-kettlebell-lift`, `conventional-barbell-deadlift` | Contact work: less `knee_flexion_L/R`, more `pelvis_anterior_tilt`, arms re-aimed so the weight stays put. Bar plates hide the hips from the side, so a kettlebell clip shows it better | Lore as a cue. Competition lifters' deadlifts were described as sequential where their squats were simultaneous [50]. Common: medium. Visible: high from the side |
 | **Head tips up** | Keep the neck in line with the back | Base of the neck, right side | Looking ahead feels natural | `dumbbell-stiff-leg-deadlift`, `kickstand-hip-hinge` | Direct: negative `neck_flexion`, `head_flexion`. Some clips already extend the neck 20° or more, so A needs a check first | A squat assessment scores head position [30]. Hinge use is lore. Common: medium. Visible: high |
 
 ### Lunge and split squat
@@ -57,6 +59,7 @@ This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) pro
 | **Front heel lifts** | Keep the front foot flat and push through all of it | Front heel, left side | The front of the foot still feels planted | `reverse-lunge`, `bulgarian-split-squat` | Contact work: `foot_roll_L`. The left foot is the support | ACE asks for a firm front foot [36]. Common: medium, lore. Visible: high |
 | **Front knee drifts inward** | Point the front knee the same way as the toes | Front knee, front | From above, the thigh hides part of the line | `reverse-lunge`, `split-squat` | Contact work: `hip_abduction_L` below 0, inward `hip_external_rotation_L`, and `ankle_inversion_L` to keep the sole flat. The rig has no sideways knee hinge | Measured mostly in squats and one-leg tests [21, 30]. Common: medium. Visible: high from the front |
 | **Body leans to one side** | Stay upright between both feet | Upper chest, front | A lean can steady you, so it may feel like good balance | `reverse-lunge`, `dumbbell-split-squat-slow-lowering` | Direct: `spine_lateral_flexion_left`. Recheck dumbbells against the legs | ACE warns against sideways tilt [36]. Common: medium. Visible: high |
+| **Body leans over the bending leg** | Sit into one hip while the shoulders stay level | Upper chest, front | The weight is moving that way already, so a lean feels like part of the step | `lateral-kickstand-squat`, `cossack-squat-flow` | Direct: `lumbar_lateral_flexion_left`, `thoracic_lateral_flexion_left`. Arms re-aimed so held weights still hang under the shoulders | Lore. ACE's side lunge asks for the hips to go back and the knee to stay over the foot, and does not mention the trunk [53]. Common: medium. Visible: high from the front |
 
 ### Step-up and step-down
 
@@ -79,7 +82,7 @@ This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) pro
 | What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Low back sags** | Keep head, hips and heels in one long line | Low back, right side | The eyes face the floor, and holding still feels the same | `forearm-plank`, `kneeling-forearm-plank`, `push-up`, `incline-push-up` | Contact work: negative `lumbar_flexion`, pelvis lower. `pelvis_anterior_tilt` stops at 105° and the forearm plank already uses 85°, so the tilt has about 20° left | [32, 39, 40]. Common: high. Visible: high |
-| **Hips ride high** | Keep one long line | Pelvis, right side | The hold feels easier, and the hips are out of sight | `forearm-plank`, `push-up` | Contact work: more `hip_flexion_L/R`, pelvis higher, toes and arms re-solved | [39, 40]. Common: high. Visible: high |
+| **Hips ride high** | Keep one long line | Pelvis, right side | The hold feels easier, and the hips are out of sight | `forearm-plank`, `push-up`, `high-plank-shoulder-taps` | Contact work: more `hip_flexion_L/R`, pelvis higher, toes and arms re-solved | [39, 40]. Common: high. Visible: high |
 | **Head drops toward the floor** | Keep the neck in line with the back | Back of the head, right side | Looking at the floor or feet feels restful | `push-up`, `wall-push-up`, `forearm-plank` | Direct: `neck_flexion`, `head_flexion`. Check the face clears the floor | ACE asks for head in line [40]. Common: medium. Visible: high |
 | **Hips roll when one hand lifts** | Keep hips facing the floor | Back of the pelvis, front or top | It lasts only a moment and is behind you | `high-plank-shoulder-taps`, `bird-dog` | Contact work: `pelvis_lateral_tilt`, `pelvis_rotation_left`, pinned limbs re-solved | [42]. Common: high. Visible: medium. Needs a raised camera |
 
@@ -91,6 +94,24 @@ This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) pro
 | **Shoulder rises toward the ear** | Draw the shoulder back and keep the neck long | Top of the shoulder, three-quarter | It is beside your head, outside your view | `single-arm-dumbbell-row`, `band-pull-apart` | Direct: `clavicle_elevation_R` | OrthoInfo cue for the same blade motion [33]. Common: high. Visible: medium in a bent-over pose |
 | **Hips sag and then push forward** | Keep the body in one straight line | Pelvis, right side | The chest still reaches the handles | `trx-suspension-row` | Contact work: `hip_flexion_L/R`, `lumbar_flexion`, `foot_roll_L/R`. Grip and strap checks | Lore, and this library's `off_goal`. Common: medium. Visible: high, but it needs motion |
 | **Legs swing** | Pull up from a quiet hang | Feet or knees, right side | They are below and behind you | `pull-up` | Contact work: `hip_flexion_L/R`, `knee_flexion_L/R`, body angle from the bar | [22, 43, 48]. Common: medium. Visible: high in motion, weak in a still |
+| **Shoulders stay near the ears** | Draw the shoulders down as the elbows bend | Space between shoulder and ear, from behind | The bar and the arms fill the view, and the chin still gets close to the bar | `pull-up`, `scapular-pull-up` | Direct: `clavicle_elevation_L/R`. The clip must name the collarbone at every key, or the lift jumps at the loop seam. The body hangs lower from the same grip | ACE and NASM both start the pull by drawing the shoulder blades down [43, 48]. Common: high. Visible: medium, high in a close view from behind |
+| **Chest lifts as the weights come up** | Hold the hinge while the arms pull | Upper chest, right side | The weights end higher, so it feels like a bigger pull | `dumbbell-bent-over-row` | Direct: less `pelvis_anterior_tilt` and `hip_flexion_L/R` by the same amount, so the legs stay | ACE asks for a flat back held through the pull and says nothing about the chest rising [54]. As a cue it is lore. Standing rows are measured to load the trunk as well as the arms [23]. Common: high. Visible: high |
+
+### Rotation and anti-rotation
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Hips turn toward the band** | Press straight ahead while the hips and chest stay square | Front of the pelvis, three-quarter or from above | The hands still reach full length, and the turn is small next to the size of the press | `standing-single-arm-anti-rotation-press`, `tall-kneeling-band-anti-rotation-press` | Contact work: `pelvis_rotation_left` with some `lumbar_rotation_left` and `thoracic_rotation_left`, feet pinned. `neck_rotation_left` keeps the face forward | ACE sets the cable parallel with the chest [55]. An ACE article and NASM cue against turning toward the resistance [56, 57]. Standing cable pushes are measured as tasks for the whole trunk [51]. No rate found. Common: high, lore. Visible: medium from the front, high from above |
+| **Chest turns with the pulling arm** | Pull with the arm while the chest and hips stay square | Breastbone, three-quarter | The handle travels farther, so it feels like a fuller pull | `half-kneeling-anti-rotation-row`, `half-kneeling-anti-rotation-cable-row` | Contact work: `thoracic_rotation_left`. The kneeling clips use `floor` contact, so the knee and foot need a solve per key | ACE cues against turning in either direction while pressing and pulling [56]. A one-arm cable row is measured to demand twist control [23]. Common: high. Visible: high |
+| **Hips turn with the shoulders** | Turn the chest over quiet hips | Front of the pelvis, front | Turning everything together reaches farther and feels smoother | `half-kneeling-diagonal-chop`, `pelvis-and-trunk-counter-rotation` | Contact work: `pelvis_rotation_left` added while the knee and foot stay down. In a drill that turns on purpose, B is the whole body turning as one block | Lore. ACE describes anti-rotation as keeping hips and shoulders parallel and treats turning drills as a separate goal [56]. Common: medium. Visible: medium |
+
+A turn is only a drift in a drill whose goal is to stay square. The same movement is the goal of a chop or a throw, so every rotation note has to name the drill's goal first.
+
+### Jump and landing
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Knees move inward on landing** | Land with each knee pointing the same way as the toes | Knees, front | It lasts a fraction of a second, and the eyes are on the floor ahead | `squat-jump-to-stick`, `low-two-foot-jump-to-stick` | Contact work: `kneeIn`, the same turn about the line from hip to ankle as the step-down pair. It acts on planted feet only, so clips that use `floor` contact need another route | A landing screen scored from front and side video agreed well between raters in 2,691 people [52]. The abstract read does not list its items, so the knee item is lore here. Common: medium to high. Visible: high from the front |
 
 ### Bridge
 
@@ -236,7 +257,7 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 
 ## Built
 
-All 22 pairs open from **See a compensation** in View. The maintainer has decided pairs 4 to 10. Pairs 11 to 22 are a second batch and are undecided. Every example still carries its Draft label. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
+All 30 pairs open from **See a compensation** in View. The maintainer has decided pairs 4 to 10. Pairs 11 to 22 are a second batch and pairs 23 to 30 a third. Both are undecided. Every example still carries its Draft label. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
 
 Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
 
@@ -431,6 +452,121 @@ The tests now also compare the lowest point of the skin in A and B through each 
 | `band-pull-apart`, shoulders rise toward the ears | The arms start raised, and the clip does not name the collarbone at each key. An added lift would jump at the loop seam. The same holds for every row clip checked, so the pull family has no pair in this batch. The carry in pair 22 shows the same change with the arms down. Separately, the band in this clip passes through the chest at the end of the pull in A |
 | `high-plank-shoulder-taps`, hips roll | At 20° it was hard to see in a phone-sized still from any preset view. At 30° the feet slid up to 10 mm between keys, because the clip has no key inside the weight shift |
 
+### Third batch, pairs 23 to 30
+
+Eight more pairs. They add the first pull, rotation and landing examples, a lift where the hips rise first, a lateral squat and a plank that moves. None has been reviewed. Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**. Each pair was also played at 1x in a headless browser. Its playback sheet shows A beside B about every 0.45 s through one loop.
+
+**Pair 23.** `two-handed-floor-to-waist-kettlebell-lift`
+
+![Hips rise first, 0.88 s](compensations/hips-rise-first.jpg)
+
+[Playback sheet](compensations/hips-rise-first-playback.jpg)
+
+**Pair 24.** `lateral-kickstand-squat`
+
+![Body leans over the bending leg, 1.4 s](compensations/body-leans-over-bending-leg.jpg)
+
+[Playback sheet](compensations/body-leans-over-bending-leg-playback.jpg)
+
+**Pair 25.** `standing-single-arm-anti-rotation-press`
+
+![Hips turn toward the band, 2 s](compensations/hips-turn-toward-band.jpg)
+
+[Playback sheet](compensations/hips-turn-toward-band-playback.jpg)
+
+**Pair 26.** `high-plank-shoulder-taps`
+
+![Hips ride high, 1.5 s](compensations/hips-ride-high.jpg)
+
+[Playback sheet](compensations/hips-ride-high-playback.jpg)
+
+**Pair 27.** `squat-jump-to-stick`
+
+![Knees move inward on landing, 2.6 s](compensations/knees-move-inward-landing.jpg)
+
+[Playback sheet](compensations/knees-move-inward-landing-playback.jpg)
+
+**Pair 28.** `pull-up`
+
+![Shoulders stay near the ears, 1.8 s](compensations/shoulders-stay-near-ears.jpg)
+
+[Playback sheet](compensations/shoulders-stay-near-ears-playback.jpg)
+
+**Pair 29.** `dumbbell-bent-over-row`
+
+![Chest lifts as the weights come up, 1.38 s](compensations/chest-lifts-row.jpg)
+
+[Playback sheet](compensations/chest-lifts-row-playback.jpg)
+
+**Pair 30.** `wall-reach-hip-hinge`
+
+![Knees keep bending, 2.5 s](compensations/knees-keep-bending.jpg)
+
+[Playback sheet](compensations/knees-keep-bending-playback.jpg)
+
+Degrees are added to A at the named moment and were tuned by eye, as before. Where a list is given, the entry holds one value per source key and the table shows the largest.
+
+| Pair | Built | Other joints that moved | Least room to a limit |
+| --- | --- | --- | --- |
+| 23. Hips rise first | A list over the keys from 0.5 to 2 s: `knee_flexion_L/R` up to -28, `pelvis_anterior_tilt` up to +15.4 and `ankle_dorsiflexion_L/R` up to -13.8. At 0.88 s the hips sit 87 mm higher over the same spot, and the upper chest is at A's height and 65 mm farther forward | `shoulder_flexion_L/R` up to +7.9 and `hip_flexion_L/R` up to +1.8 keep the bell where A has it. The head ends 49 mm lower. Each knee sits 20 mm nearer the midline as the legs straighten | No joint ends nearer a limit than in A |
+| 24. Body leans over the bending leg | `lumbar_lateral_flexion_left` -12 and `thoracic_lateral_flexion_left` -12, held from 1.4 to 2 s. The upper chest moves 93 mm toward the bending side and the head 169 mm | `shoulder_abduction_L` -19.9 and `_R` +18.3 with `shoulder_flexion_L` -2.9 and `_R` +9.1 keep both weights hanging under the shoulders. `neck_lateral_flexion_left` +10 limits the head tip | `thoracic_lateral_flexion_left`, 13° |
+| 25. Hips turn toward the band | `pelvis_rotation_left` -18, `lumbar_rotation_left` -5 and `thoracic_rotation_left` -8, held from 2 to 4 s. The chest ends 31° from square and the pressing hand 213 mm nearer the anchor | `neck_rotation_left` +24 keeps the face within 7° of forward | `lumbar_rotation_left`, 15° |
+| 26. Hips ride high | A list: `hip_flexion_L/R` +24 and `pelvis_anterior_tilt` +15.7 from 1.5 to 4.5 s, and about 60% of that at 0.5 and 5 s. The pelvis sits 131 mm higher | `ankle_dorsiflexion_L/R` -25.3 lets the heels rise 25 mm over toes that stay. `shoulder_flexion_L/R` up to +15.6, `elbow_flexion_L/R` up to +9.1 and under 1° at `shoulder_abduction_L/R` and `hip_abduction_L/R` keep the hands and toes. The head ends 46 mm lower | `pelvis_anterior_tilt`, 22° |
+| 27. Knees move inward on landing | `kneeIn` 13° on both sides, held from 2.6 to 4.2 s. Each knee joint moves 52 mm toward the midline, and the knees stay more than 100 mm apart | None. The same turn about the line from hip to ankle as pairs 8 and 15 | No joint change is named, and the solver reports no clamp |
+| 28. Shoulders stay near the ears | `clavicle_elevation_L/R` +22, held from 1.8 to 2.5 s. A draws the collarbones from 26° at the hang to -4° at the top. B reaches 18° there, so the whole body hangs 55 mm lower from the same grip | None | `clavicle_elevation_L/R`, 9°, at A's own hang |
+| 29. Chest lifts as the weights come up | `pelvis_anterior_tilt` -18 with `hip_flexion_L/R` -18 at 1.38 s, so both legs stay where A has them. The upper chest sits 116 mm higher and 84 mm farther back, and the weights 71 mm higher | `neck_flexion` +8 limits the head tip | No joint ends nearer a limit than in A |
+| 30. Knees keep bending | `knee_flexion_L/R` +36 with `hip_flexion_L/R` +18 and `ankle_dorsiflexion_L/R` +18, held from 2.5 to 3.5 s. The knees travel 121 mm forward. The pelvis, trunk and head sink 89 mm together at A's trunk angle and A's distance from the wall | None | `ankle_dorsiflexion_L/R`, 21° |
+
+Largest distance from A at any point in the clip, over 91 samples:
+
+| Pair | Contact | Distance |
+| --- | --- | --- |
+| 23 | Both feet | 0 mm |
+| 23 | Hands on the bell | 1.7 mm at the named moment. 8.8 mm at 1.75 s, between keys, while the bell is in the air |
+| 24 | Both feet, pelvis | 0 mm |
+| 25 | Both feet | 2.1 mm. The right foot rides that far above the floor and the left 0.6 mm |
+| 26 | Toes | 1.2 mm |
+| 26 | Hands | 1.8 mm while a hand is down. A tapping hand strays up to 11 mm while it is off the floor |
+| 27 | Both feet | 0.4 mm. The pelvis does not move |
+| 28 | Both hands on the bar | 0 mm |
+| 29 | Both feet | 0 mm. The pelvis moves 7.9 mm |
+| 30 | Both feet | 0.3 mm |
+
+Two test allowances are new, and both are in the [tests](../../viewer/test/compensations.test.mjs), not in the viewer. A tapping hand counts as a contact only while it is down. A body that hangs from a bar is checked for staying clear of the floor, in place of the lowest-skin comparison, because in pair 28 the feet hang lower by design.
+
+**What playback showed.** The question for each pair was whether B shows a second change that the label does not name.
+
+| Pair | At 1x | Second change |
+| --- | --- | --- |
+| 23 | B's hips are higher from about 0.2 to 1.1 s. B matches A from 1.55 s on, through the draw and the whole way down | None seen |
+| 24 | The lean grows with the sit, peaks from 1.1 to 2 s and is gone by 2.9 s. The hips and legs match throughout | None seen |
+| 25 | B is turned from about 0.6 to 4.5 s, with the feet where A has them | None seen. The hand goes with the turn, which the note says |
+| 26 | The hips are high from the first tap to the last. Hands lift and return as in A | None seen. The hips come up in the first half second and settle in the last second of each loop, because the change must be zero at the loop seam |
+| 27 | The knees are in on landing and stay in through the stick | Yes, a small one. The knees also come in about a third as far at the bottom of the take-off squat. See below |
+| 28 | The head and chest stop lower at the top, and the hang matches at both ends | None seen |
+| 29 | The chest is up from about 0.65 to 1.55 s and matches A again by 2.45 s | None seen |
+| 30 | The knees bend and the hips sink as the chest lowers, then return by 5 s | None seen. An earlier draft also held the trunk 20° more upright. That was removed |
+
+**What the clips could not show.**
+
+- **Pair 27 starts early.** `kneeIn` takes one number and follows the ramp from the start of the clip to the named moment. At the bottom of the take-off squat, 1.1 s, the ramp is at 0.38, so the knees are already about 20 mm in. A landing-only change needs `kneeIn` to accept one value per key, as joint changes do. That is viewer logic and was out of scope here.
+- **Pair 25 is clearest from above.** The turn is about a vertical line, so the front view hides most of it. The three-quarter view is used because no other example opens from above. The close view from **See the change** shows it better than the whole figure.
+- **Pair 28 is quiet in the whole figure.** The rig frame fills the phone view. The example opens in its close view for that reason.
+- **Pair 26 is a pike, not a sag.** Pair 4 already shows a sag in `forearm-plank`, so this plank shows the opposite change.
+- **Pair 30 keeps A's trunk.** The knee and hip numbers carry the change. In a probe, moving the ankle value from 18 to 0 left the feet and the trunk angle where they were and moved the pelvis 6 mm.
+
+**Proposed and not built.**
+
+| Proposal | Why not |
+| --- | --- |
+| `slow-eccentric-squat`, low back rounds at the bottom | Built and dropped. At `lumbar_flexion` +50, 10° from the limit, with the pelvis tucked 46°, the curve showed in the desktop close-up and stayed quiet at 390 px. The clip has four keys, so the rounding also grew through the whole 4 s descent instead of arriving at the bottom |
+| `barbell-romanian-deadlift`, head tips up | Built and dropped. Every hinge clip checked already holds the neck about 20° back at the bottom, so A is not in line to begin with and 25° remain. At `neck_flexion` -22 and `head_flexion` -24 the head moved 24 mm, and the plates drew the eye at phone size |
+| `barbell-back-squat` and `barbell-front-squat`, hips rise first | From the side the plates and the rack cover the hips and trunk. The kettlebell lift in pair 23 shows the same change in the open |
+| `side-plank`, hips sink | The clip places the pelvis with an offset at each key. The overlay changes joint angles only, so it cannot lower the hips here. It would need a pelvis offset in the overlay |
+| `kneeling-forearm-plank`, hips ride high | `floor` contact fixes the pelvis from front to back, so the knees slid 45 mm when the hips rose |
+| `incline-push-up`, hips ride high | The per-key solve for hands and toes did not settle, and the hands stayed up to 32 mm off the bench |
+| `two-leg-snap-down-to-stick`, knees move inward | `kneeIn` acts on planted feet. This clip uses `floor` contact, so it had no effect. Pair 27 uses `squat-jump-to-stick` |
+
 ### Weight drifts to the heels is not kept
 
 ![A squat with the centre of mass near the heels, hard to tell from the original](compensations/weight-to-heels-not-kept.jpg)
@@ -439,16 +575,19 @@ The prototype added 6° of hip bend and took 6° from the knees at the same dept
 
 ## For the maintainer to decide
 
-1. **Whether pairs 1 to 3 and 11 to 22 stay as built.** Pairs 4 to 10 are decided above.
+1. **Whether pairs 1 to 3 and 11 to 30 stay as built.** Pairs 4 to 10 are decided above.
 2. **How large B may be.** Recommended: large enough to see on a phone, with "enlarged" in the caption.
 3. **Whether heel weight stays out.** Its prototype was hard to see, so a reserve is built instead. Recommended: leave it out.
 4. **Which way the carry leans.** Studies saw both directions. Toward the weight is drafted because the bell stays clearer of the leg.
 5. **Marker in both panes or B only.** Recommended: both, so the eye can compare the same spot.
 6. **What happens to the existing reach variation.** Recommended: turn it into pair 2 with the new wording.
+7. **Whether the pull family keeps two pairs.** Pairs 28 and 29 show different changes on different clips. Recommended: keep both.
+8. **Which view opens the rotation pair.** Three-quarter is drafted. From above shows the turn best and would be the only example that opens that way.
+9. **Whether `kneeIn` should take one value per key.** It would let pair 27 show the knees on landing only.
 
 ## Sources
 
-Checked on 2026-12-31. **Read** says what was actually read: an abstract, selected passages of the full text, or the page. Claims above stay within that. Where only an abstract was read, check the paper before using more detail.
+Sources 1 to 49 were checked on 2026-12-31 and sources 50 to 57 on 2027-01-02. **Read** says what was actually read: an abstract, selected passages of the full text, or the page. Claims above stay within that. Where only an abstract was read, check the paper before using more detail.
 
 ### Measured in a study
 
@@ -479,6 +618,9 @@ Checked on 2026-12-31. **Read** says what was actually read: an abstract, select
 | 23 | Fenwick CM, Brown SH, McGill SM (2009). Comparison of different rowing exercises. *J Strength Cond Res* 23(2):350-358. [doi](https://doi.org/10.1519/JSC.0b013e3181942019) | Abstract | One-arm cable row demands twist control |
 | 24 | Jang TJ, Jeon IC (2024). Effects of pelvic tilt control using visual biofeedback during three different bridge exercises. *Physiother Theory Pract* 40(12):2795-2804. [doi](https://doi.org/10.1080/09593985.2023.2297001) | Abstract | Pelvic tilt in a bridge can be varied on purpose |
 | 25 | Worst H, Henderson N (2026). Establishing normative values and clinician assessment accuracy for the single leg bridge endurance test. *Int J Sports Phys Ther* 21(1):34-40. [doi](https://doi.org/10.26603/001c.154592) | Full text, method | Level pelvis used as a form criterion |
+| 50 | Hales ME, Johnson BF, Johnson JT (2009). Kinematic analysis of the powerlifting style squat and the conventional deadlift during competition. *J Strength Cond Res* 23(9):2574-2580. [doi](https://doi.org/10.1519/JSC.0b013e3181bc1d2a) | Abstract | In 25 competition lifters the squat looked simultaneous and the deadlift sequential. It does not measure hips rising first as a habit |
+| 51 | McGill SM, Karpowicz A, Fenwick CM, Brown SH (2009). Exercises for the torso performed in a standing posture: spine and hip motion and motor patterns and spine load. *J Strength Cond Res* 23(2):455-464. [doi](https://doi.org/10.1519/JSC.0b013e3181a0227e) | Abstract | Standing cable pushes and walkouts measured in eight men as tasks for the whole trunk. It gives no rate for turning |
+| 52 | Padua DA and others (2009). The Landing Error Scoring System (LESS) is a valid and reliable clinical assessment tool of jump-landing biomechanics. *Am J Sports Med* 37(10):1996-2002. [doi](https://doi.org/10.1177/0363546509343200) | Abstract | Landings scored from front and side video in 2,691 people, with good to excellent rater agreement. The abstract does not list the scored items |
 
 ### Reviews
 
@@ -520,6 +662,11 @@ These are instructions written by professional bodies. They show what coaches lo
 | 47 | NASM, [Floor Bridge](https://www.nasm.org/resource-center/exercise-library/floor-bridge) | Arching or sagging |
 | 48 | NASM, [Pull-Up](https://www.nasm.org/resource-center/exercise-library/pull-up) | No kipping |
 | 49 | World Rugby, [Scoring the Screen](https://passport.world.rugby/conditioning-for-rugby/introduction-to-conditioning-youth/functional-screening/test-implementation/scoring-the-screen/) | Heels and trunk in an overhead squat |
+| 53 | ACE, [Side Lunge](https://www.acefitness.org/resources/everyone/exercise-library/50/side-lunge/) | Hips back, weight over the stepping foot, knee over the foot. No trunk cue |
+| 54 | ACE, [Bent-Over Row](https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/) | Forward bend from the hips with a flat back held through the pull |
+| 55 | ACE, [Standing Anti-Rotation Press](https://www.acefitness.org/resources/everyone/exercise-library/332/standing-anti-rotation-press/) | Cable parallel with the chest, back tall while pressing |
+| 56 | ACE, [The Buzz About Anti-rotation Core Training](https://www.acefitness.org/continuing-education/certified/special-dec-2018-issue/7142/the-buzz-about-anti-rotation-core-training/) | Hips and shoulders stay parallel, no turn toward the anchor, and turning drills keep their place |
+| 57 | NASM, [Best Abs Exercises](https://www.nasm.org/resource-center/blog/training/best-abs-exercises) | Ribs over pelvis, no turn toward the resistance |
 
 Several NASM and ACE pages also explain *why* a change happens by naming tight or weak muscles. Those explanations are not used here.
 
@@ -527,5 +674,6 @@ Several NASM and ACE pages also explain *why* a change happens by naming tight o
 
 - No study was found that compared what people thought they were doing with what they did in these exercises.
 - No source was found that gives a reliable rate for most of these changes in ordinary exercisers.
-- The single-arm row twist, loaded lean-back, knees bending in a hinge, and knees drifting apart in a bridge rest on coaching lore.
+- The single-arm row twist, loaded lean-back, knees bending in a hinge, and knees drifting apart in a bridge rest on coaching lore. So do hips rising first, a sideways lean in a lateral squat and the chest lifting in a bent-over row.
+- No study was found that measured how often the hips turn in an anti-rotation press. The family rests on coaching guidance.
 - NSCA website articles, Mayo Clinic, ExRx and StatPearls pages could not be opened, so they are not cited. Only one textbook excerpt was available to read.
