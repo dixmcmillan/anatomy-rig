@@ -1,0 +1,124 @@
+{
+ "sheets": {
+  "hands": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.26, -0.03, 0.08, 0.012, -0.085, 0.0], "label": "Back of the hand", "at": "hand_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.08, -0.05, 0.27, 0.012, -0.085, 0.0], "label": "Hand from the front", "at": "hand_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [-0.1, -0.07, 0.24, 0.012, -0.085, 0.0], "label": "Palm, left as it was", "at": "hand_L"},
+   {"clip": "hand-grip-articulation", "t": 4.4, "view": [0.2, 0.08, 0.12, 0.0, 0.0, 0.0], "label": "Closed hand, knuckles", "at": "middle_01_L"},
+   {"clip": "hand-grip-articulation", "t": 4.4, "view": [0.04, 0.2, 0.14, 0.0, 0.0, 0.0], "label": "Closed hand from above", "at": "middle_01_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.24, 0.02, -0.12, 0.0, -0.03, 0.0], "label": "Wrist and ulna", "at": "hand_L"}
+  ]},
+  "feet": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.3, 0.04, -0.2, 0.0, -0.025, 0.03], "label": "Outer ankle and heel", "at": "hindfoot_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.03, 0.05, -0.3, 0.0, -0.01, 0.0], "label": "Heel and tendon from behind", "at": "hindfoot_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.4, 0.0, 0.0, 0.0, -0.02, 0.02], "label": "Heel from the side", "at": "hindfoot_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [-0.09, 0.06, 0.33, -0.01, -0.035, 0.07], "label": "Inner ankle and arch", "at": "hindfoot_L"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.1, 0.22, 0.2, 0.0, 0.0, 0.03], "label": "Toes", "at": "forefoot_L"},
+   {"clip": "straight-knee-heel-drop-off-a-step", "t": 5.75, "view": [0.35, 0.05, -0.2, 0.0, 0.0, 0.03], "label": "Heel raised on a step", "at": "hindfoot_R"}
+  ]},
+  "neck": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.06, 0.04, 0.48, 0.0, -0.03, 0.03], "label": "Neck and collarbones", "at": "neck_lower"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.34, 0.06, 0.34, 0.0, -0.02, 0.02], "label": "Three quarter", "at": "neck_lower"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.5, 0.03, 0.0, 0.0, 0.0, 0.02], "label": "From the side", "at": "neck_lower"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.07, 0.06, -0.48, 0.0, -0.02, 0.0], "label": "From behind", "at": "neck_lower"},
+   {"clip": "scalene-stretch", "t": 2, "view": [0.1, 0.04, 0.5, 0.0, -0.02, 0.02], "label": "Head tilted, hands on the chest", "at": "neck_lower"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.06, 0.04, 0.48, 0.0, -0.03, 0.03], "label": "Dark theme", "at": "neck_lower", "theme": "dark"}
+  ]},
+  "pelvis": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.06, 0.05, 0.62, 0.0, 0.02, 0.0], "label": "Pelvis from the front", "at": "pelvis"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.44, 0.05, 0.44, 0.0, 0.02, 0.0], "label": "Three quarter", "at": "pelvis"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.62, 0.03, 0.0, 0.0, 0.02, 0.0], "label": "From the side", "at": "pelvis"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.06, 0.05, -0.62, 0.0, 0.03, 0.0], "label": "From behind, left as it was", "at": "pelvis"},
+   {"clip": "barbell-romanian-deadlift", "t": 2.2, "view": [0.7, 0.05, 0.0, 0.0, 0.0, 0.0], "label": "Hip hinge from the side", "at": "pelvis"},
+   {"clip": "bodyweight-squat", "t": 0, "view": [0.44, 0.05, 0.44, 0.0, 0.02, 0.0], "label": "Dark theme", "at": "pelvis", "theme": "dark"}
+  ]},
+  "figure": {"width": 300, "height": 460, "scale": 1.5, "columns": 4, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": "front", "label": "Front, light"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "side_right", "label": "Side, light"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "back", "label": "Back, light"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Three quarter, light"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "front", "label": "Front, dark", "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "side_right", "label": "Side, dark", "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "back", "label": "Back, dark", "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Three quarter, dark", "theme": "dark"}
+  ]},
+  "highlights": {"width": 300, "height": 460, "scale": 1.5, "columns": 4, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": "front", "label": "Front, light, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"]},
+   {"clip": "bodyweight-squat", "t": 0, "view": "side_right", "label": "Side, light, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"]},
+   {"clip": "bodyweight-squat", "t": 0, "view": "back", "label": "Back, light, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"]},
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Three quarter, light, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"]},
+   {"clip": "bodyweight-squat", "t": 0, "view": "front", "label": "Front, dark, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"], "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "side_right", "label": "Side, dark, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"], "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "back", "label": "Back, dark, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"], "theme": "dark"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Three quarter, dark, highlights on", "highlight": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "abdominals", "erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R", "calves_L", "calves_R", "trapezius_upper_L", "trapezius_upper_R", "tibialis_anterior_L", "foot_intrinsics_L", "forearm_flexors_L"], "theme": "dark"}
+  ]},
+  "phone": {"width": 390, "height": 720, "columns": 2, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Standing, phone width"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": "three_quarter", "label": "Squat, phone width, dark", "theme": "dark"},
+   {"clip": "half-kneeling-single-arm-dumbbell-press", "t": 2, "view": "front", "label": "Half kneeling press, phone width"},
+   {"clip": "glute-bridge", "t": 2, "view": "side_right", "label": "Bridge, phone width, dark", "theme": "dark"}
+  ]},
+  "poses": {"width": 300, "height": 300, "scale": 1.5, "columns": 3, "frames": [
+   {"clip": "bodyweight-squat", "t": 0, "view": "three_quarter", "label": "Standing"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": "three_quarter", "label": "Deep squat"},
+   {"clip": "barbell-romanian-deadlift", "t": 2.2, "view": "side_right", "label": "Hinge with a barbell"},
+   {"clip": "half-kneeling-single-arm-dumbbell-press", "t": 2, "view": "three_quarter", "label": "Half kneeling press"},
+   {"clip": "bird-dog", "t": 2, "view": "side_right", "label": "Quadruped"},
+   {"clip": "glute-bridge", "t": 0, "view": "side_right", "label": "Supine"},
+   {"clip": "side-lying-clamshell", "t": 0, "view": "front", "label": "Side-lying"},
+   {"clip": "seated-dumbbell-shoulder-press", "t": 1.4, "view": "three_quarter", "label": "Dumbbells overhead, seated"},
+   {"clip": "overhead-press", "t": 0, "view": "front", "label": "Barbell in the rack position"},
+   {"clip": "kettlebell-goblet-squat", "t": 1.9, "view": "three_quarter", "label": "Kettlebell goblet squat"},
+   {"clip": "wall-push-up", "t": 2.1, "view": "side_right", "label": "Hands on a wall"},
+   {"clip": "scalene-stretch", "t": 2, "view": "front", "label": "Hands pinned to the chest"},
+   {"clip": "straight-knee-heel-drop-off-a-step", "t": 2.375, "view": "side_right", "label": "Forefoot on a step"},
+   {"clip": "bench-sit-to-stand", "t": 0, "view": "side_right", "label": "Seated on a bench"},
+   {"clip": "push-up", "t": 1.65, "view": "side_right", "label": "Push-up, bottom"},
+   {"clip": "kneeling-knee-flexion-pails-rails", "t": 2, "view": "side_right", "label": "Kneeling, knees fully bent"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": "three_quarter", "label": "Fuller build, deep squat", "build": "fuller"},
+   {"clip": "bodyweight-squat", "t": 0, "view": "front", "label": "Female frame build, standing", "build": "female"}
+  ]},
+  "contacts": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "overhead-press", "t": 0, "view": [0.1, 0.1, 0.4, 0.0, 0.0, 0.0], "label": "Barbell grip", "at": "hand_L"},
+   {"clip": "barbell-romanian-deadlift", "t": 2.2, "view": [0.3, 0.1, 0.3, 0.0, 0.0, 0.0], "label": "Barbell grip in the hinge", "at": "hand_L"},
+   {"clip": "kettlebell-goblet-squat", "t": 0, "view": [0.15, 0.05, 0.45, -0.1, 0.0, 0.0], "label": "Kettlebell grip", "at": "hand_L"},
+   {"clip": "seated-dumbbell-shoulder-press", "t": 1.4, "view": [0.25, 0.0, 0.3, 0.0, 0.0, 0.0], "label": "Dumbbell grip overhead", "at": "hand_L"},
+   {"clip": "wall-push-up", "t": 2.1, "view": [0.35, 0.05, -0.1, 0.0, 0.0, 0.0], "label": "Palm on the wall", "at": "hand_L"},
+   {"clip": "push-up", "t": 1.65, "view": [0.3, 0.12, 0.25, 0.0, -0.02, 0.0], "label": "Palm on the floor", "at": "hand_L"},
+   {"clip": "scalene-stretch", "t": 2, "view": [0.05, 0.05, 0.45, -0.05, 0.0, 0.0], "label": "Hand pinned to the chest", "at": "hand_L"},
+   {"clip": "single-knee-to-chest", "t": 2.5, "view": [0.3, 0.3, 0.3, 0.0, 0.0, 0.0], "label": "Hands on the knee", "at": "hand_L"},
+   {"clip": "straight-knee-heel-drop-off-a-step", "t": 2.375, "view": [0.4, 0.05, 0.1, 0.0, 0.0, 0.03], "label": "Forefoot on the step", "at": "forefoot_R"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": [0.35, 0.08, 0.3, 0.0, 0.0, 0.03], "label": "Foot on the floor in the squat", "at": "hindfoot_L"},
+   {"clip": "kneeling-knee-flexion-pails-rails", "t": 2, "view": [0.45, 0.08, 0.2, 0.0, -0.05, 0.0], "label": "Shins and feet on the floor, kneeling", "at": "shin_L"},
+   {"clip": "glute-bridge", "t": 2, "view": [0.4, 0.06, -0.1, 0.0, 0.0, 0.03], "label": "Heel on the floor in the bridge", "at": "hindfoot_L"}
+  ]},
+  "folds": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "kneeling-knee-flexion-pails-rails", "t": 2, "view": [0.55, 0.05, 0.0, 0, 0, 0], "label": "Knee at 145, side", "at": "shin_L"},
+   {"clip": "kneeling-knee-flexion-pails-rails", "t": 2, "view": [0.32, 0.1, 0.32, 0, 0, 0], "label": "Knee at 145, front and outside", "at": "shin_L"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": [0.32, 0.1, 0.32, 0, 0, 0], "label": "Squat knee, front and outside", "at": "shin_L"},
+   {"clip": "single-knee-to-chest", "t": 2, "view": [-0.65, 0.1, 0.15, 0, 0.05, 0.05], "label": "Hip at 134", "at": "thigh_R"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": [0.55, 0.1, 0.45, 0, 0.0, 0.05], "label": "Squat bottom, hip crease", "at": "thigh_L"},
+   {"clip": "bodyweight-squat", "t": 2.0, "view": [0.05, 0.1, 0.6, 0, 0.0, 0.0], "label": "Squat bottom, waist and groin", "at": "pelvis"},
+   {"clip": "boxing-jab", "t": 0, "view": [0.45, 0.05, 0.25, 0, 0, 0], "label": "Elbow at 145", "at": "forearm_L"},
+   {"clip": "boxing-jab", "t": 0, "view": [-0.15, 0.05, 0.5, 0, 0, 0], "label": "Elbow at 145, inside", "at": "forearm_L"},
+   {"clip": "boxing-jab", "t": 0, "view": [0.4, -0.05, 0.2, 0, -0.06, 0.0], "label": "Armpit in guard", "at": "upper_arm_L"},
+   {"clip": "overhead-press", "t": 1.5, "view": [0.4, -0.05, 0.2, 0, -0.06, 0.0], "label": "Armpit overhead, side", "at": "upper_arm_L"},
+   {"clip": "overhead-press", "t": 1.5, "view": [0.25, -0.05, -0.38, 0, -0.06, 0.0], "label": "Armpit overhead, behind", "at": "upper_arm_L"},
+   {"clip": "dumbbell-lateral-raise", "t": 1.3, "view": [0.25, -0.05, -0.38, 0, -0.06, 0.0], "label": "Arm out to the side, behind", "at": "upper_arm_L"}
+  ]},
+  "newest": {"width": 300, "height": 300, "columns": 3, "frames": [
+   {"clip": "seated-hip-ir-liftoff", "t": 3.8, "view": [0.28, 0.18, 0.3, 0, 0, 0], "label": "Left palm on the block, seated liftoff", "at": "hand_L"},
+   {"clip": "seated-hip-ir-liftoff", "t": 3.8, "view": [-0.3, 0.1, 0.25, 0, 0, 0], "label": "Right palm on the block", "at": "hand_R"},
+   {"clip": "seated-hip-ir-liftoff", "t": 3.8, "view": [0.0, 0.9, 1.3, 0, 0.1, 0], "label": "Both hands on the blocks", "at": "pelvis"},
+   {"clip": "neutral-grip-pull-up", "t": 0, "view": [0.22, -0.28, 0.22, 0, 0, 0], "label": "Neutral grip on the tower, hanging, from below", "at": "hand_L"},
+   {"clip": "neutral-grip-pull-up", "t": 2.65, "view": [-0.05, 0.1, 0.4, 0, 0, 0], "label": "Neutral grip at the top", "at": "hand_L"},
+   {"clip": "neutral-grip-pull-up", "t": 0, "view": [0.05, -0.2, -0.32, 0, 0, 0], "label": "Right hand from behind and below", "at": "hand_R"},
+   {"clip": "parallel-bar-dip", "t": 0, "view": [0.3, 0.12, 0.28, 0, 0, 0], "label": "Palm on the dip bar, arms straight", "at": "hand_L"},
+   {"clip": "parallel-bar-dip", "t": 2.4, "view": [0.3, 0.12, 0.28, 0, 0, 0], "label": "Palm on the dip bar, bottom", "at": "hand_L"},
+   {"clip": "parallel-bar-dip", "t": 2.4, "view": [-0.05, 0.25, -0.35, 0, 0, 0], "label": "Right hand from behind and above", "at": "hand_R"},
+   {"clip": "half-kneeling-pole-shoulder-opener", "t": 3.4, "view": [-0.28, 0.12, 0.3, 0, 0, 0], "label": "Palm on top of the pole", "at": "hand_R"},
+   {"clip": "half-kneeling-pole-shoulder-opener", "t": 3.4, "view": [0.25, 0.2, 0.25, 0, 0, 0], "label": "Palm on the pole from the inside", "at": "hand_R"},
+   {"clip": "half-kneeling-pole-shoulder-opener", "t": 3.4, "view": [-1.2, 0.9, 1.6, 0, 0.7, 0], "label": "Whole pose"}
+  ]}
+ }
+}

@@ -28,7 +28,24 @@ All armature bones use `QUATERNION` rotation mode with deterministic anterior `-
 
 `refine_landmarks` in [build_rig.py](../scripts/build_rig.py) shapes shallow relief on the existing 1.75 m mesh in its bind pose. It defines the knuckles and backs of the hands, hollows above the clavicles, sides of the neck, pelvic crests, hip and knee folds, ankles and insteps. Coordinates refer to this specific neutral source. Recheck them before replacing the source mesh.
 
-Run `refine_shoulder` before baking the muscle mask. Run `refine_landmarks` after the bake because zone classification uses vertex positions. Build corrective shapes on the refined surface. They keep vertex indices, weights and UVs, and taper away from the soles and fingertips. The viewer uses a side key and softer ambient light to reveal curvature when highlights are off. Both clay finishes shade the hollow above the clavicle in bind space, beneath the muscle colors. Keep its slope in `viewer.ts` aligned with `refine_landmarks` when changing the mesh. Check both palettes with the hand grip and pinch, a heel drop, a squat, the loaded press and the shoulder demonstrations. Check compiled contacts separately from floor shadows.
+Four region functions add finer relief on top. `sculpt_surface` runs them. Each reads the same unsculpted surface and returns offsets, so removing one from `SCULPT_REGIONS` drops that region without shifting another.
+
+| Function | Shapes | Leaves alone |
+| --- | --- | --- |
+| `sculpt_hands` | Valleys between the knuckles, finger joints, the head of the ulna, rounder fingertips | Palms, finger pads, the index knuckle |
+| `sculpt_feet` | The hollow behind and below the outer ankle bone, the Achilles tendon, the inner arch, toe joints, rounder toenails | Soles, the back of the heel, the instep, the inner ankle |
+| `sculpt_neck` | Neck muscles, the notch between the collarbones, the nape, hollows above and below the collarbone | |
+| `sculpt_pelvis` | The hollow around the front point of the pelvis, the groin line | The seat, the small of the back, the lower belly, the outer hip |
+
+The regions follow three rules that keep clips and contacts valid:
+
+- **Take material away only.** A landmark is a hollow around skin that stays where it was. `sculpt_surface` drops any part of a region's offset that points out of the surface, so a hand, prop or floor that rested on the old surface cannot end up inside the new one.
+- **Leave skin that rests on something.** The contact tests allow about 1 mm, and a hollow opens a gap just as a bump sinks in. The right-hand column lists the skin each region skips because a floor, bench, step or hand rests on it somewhere in the library. Before sculpting a new patch, compare `node scripts/audit/run.mjs` before and after with [compare.py](figure-sculpt/compare.py).
+- **Stay wider than the mesh.** A feature narrower than the local edge length shades as a facet. Edges run about 3 to 4 mm on the fingers, 14 mm at the heel, 20 mm on the shin and trunk and 25 mm on the thigh. Topology, weights and UVs stay fixed, so the optional builds and the muscle mask still apply.
+
+The armpit, the elbow and the front of the fully bent knee are not sculpted. See [the sculpt evidence](figure-sculpt/README.md) for what was tried there, the matched before and after sheets and the contact measurements.
+
+Run `refine_shoulder` before baking the muscle mask. Run `sculpt_surface`, which applies `refine_landmarks` and the regions, after the bake because zone classification uses vertex positions. Build corrective shapes on the refined surface. They keep vertex indices, weights and UVs, and taper away from the soles and fingertips. The viewer uses a side key and softer ambient light to reveal curvature when highlights are off. Both clay finishes shade the hollow above the clavicle in bind space, beneath the muscle colors. Keep its slope in `viewer.ts` aligned with `refine_landmarks` when changing the mesh. Check both palettes with the hand grip and pinch, a heel drop, a squat, the loaded press and the shoulder demonstrations. Check compiled contacts separately from floor shadows.
 
 ## Shoulder deformation
 
