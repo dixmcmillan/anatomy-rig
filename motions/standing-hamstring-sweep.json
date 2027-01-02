@@ -3,7 +3,7 @@
   "name": "Standing Hamstring Sweep",
   "description": "Keep the right heel ahead and the toes raised. Hinge over the extended leg, sweep the arms down and forward, then stand. Repeat with the left heel ahead.",
   "fps": 24,
-  "duration_s": 4.1667,
+  "duration_s": 4.4167,
   "loop": true,
   "ground_contact": "none",
   "category": "mobility",
@@ -90,10 +90,190 @@
       }
     },
     {
-      "t": 1.0417,
+      "t": 0.8333,
       "label": "Hinge",
       "cue": "Hips back.",
-      "easing": "ease_in",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.040517, -0.028608],
+      "dofs": {
+        "pelvis_anterior_tilt": 6.411,
+        "spine_flexion": 0.044,
+        "neck_flexion": -0.044,
+        "hip_flexion_R": 26.597,
+        "hip_abduction_R": 1.061,
+        "knee_flexion_R": 4.022,
+        "ankle_dorsiflexion_R": 5.835,
+        "hip_external_rotation_R": -0.39,
+        "ankle_inversion_R": 1.091,
+        "tibial_external_rotation_R": 0.425,
+        "hip_flexion_L": 22.271,
+        "hip_abduction_L": -3.077,
+        "knee_flexion_L": 28.818,
+        "ankle_dorsiflexion_L": 12.982,
+        "hip_external_rotation_L": 0.874,
+        "ankle_inversion_L": -3.199,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -0.306,
+        "shoulder_flexion_R": -0.306,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0,
+        "shoulder_abduction_L": -1.944,
+        "shoulder_abduction_R": -1.944
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.9167,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.041767, -0.029408],
+      "dofs": {
+        "pelvis_anterior_tilt": 7.644,
+        "spine_flexion": 0.178,
+        "neck_flexion": -0.178,
+        "hip_flexion_R": 27.99,
+        "hip_abduction_R": 1.061,
+        "knee_flexion_R": 4.089,
+        "ankle_dorsiflexion_R": 5.742,
+        "hip_external_rotation_R": -0.393,
+        "ankle_inversion_R": 1.091,
+        "tibial_external_rotation_R": 0.425,
+        "hip_flexion_L": 23.764,
+        "hip_abduction_L": -3.075,
+        "knee_flexion_L": 29.099,
+        "ankle_dorsiflexion_L": 13.003,
+        "hip_external_rotation_L": 0.889,
+        "ankle_inversion_L": -3.201,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -1.222,
+        "shoulder_flexion_R": -1.222,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0,
+        "shoulder_abduction_L": -1.778,
+        "shoulder_abduction_R": -1.778
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.04385, -0.03074],
+      "dofs": {
+        "pelvis_anterior_tilt": 9.7,
+        "spine_flexion": 0.4,
+        "neck_flexion": -0.4,
+        "hip_flexion_R": 30.312,
+        "hip_abduction_R": 1.06,
+        "knee_flexion_R": 4.2,
+        "ankle_dorsiflexion_R": 5.587,
+        "hip_external_rotation_R": -0.399,
+        "ankle_inversion_R": 1.091,
+        "tibial_external_rotation_R": 0.426,
+        "hip_flexion_L": 26.253,
+        "hip_abduction_L": -3.072,
+        "knee_flexion_L": 29.566,
+        "ankle_dorsiflexion_L": 13.037,
+        "hip_external_rotation_L": 0.913,
+        "ankle_inversion_L": -3.205,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -2.75,
+        "shoulder_flexion_R": -2.75,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0,
+        "shoulder_abduction_L": -1.5,
+        "shoulder_abduction_R": -1.5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.0833,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.046767, -0.032606],
+      "dofs": {
+        "pelvis_anterior_tilt": 12.578,
+        "spine_flexion": 0.711,
+        "neck_flexion": -0.711,
+        "hip_flexion_R": 33.562,
+        "hip_abduction_R": 1.059,
+        "knee_flexion_R": 4.356,
+        "ankle_dorsiflexion_R": 5.37,
+        "hip_external_rotation_R": -0.406,
+        "ankle_inversion_R": 1.092,
+        "tibial_external_rotation_R": 0.427,
+        "hip_flexion_L": 29.737,
+        "hip_abduction_L": -3.067,
+        "knee_flexion_L": 30.22,
+        "ankle_dorsiflexion_L": 13.086,
+        "hip_external_rotation_L": 0.947,
+        "ankle_inversion_L": -3.211,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -4.889,
+        "shoulder_flexion_R": -4.889,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0,
+        "shoulder_abduction_L": -1.111,
+        "shoulder_abduction_R": -1.111
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.1667,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.050517, -0.035004],
+      "dofs": {
+        "pelvis_anterior_tilt": 16.278,
+        "spine_flexion": 1.111,
+        "neck_flexion": -1.111,
+        "hip_flexion_R": 37.741,
+        "hip_abduction_R": 1.058,
+        "knee_flexion_R": 4.556,
+        "ankle_dorsiflexion_R": 5.092,
+        "hip_external_rotation_R": -0.416,
+        "ankle_inversion_R": 1.092,
+        "tibial_external_rotation_R": 0.428,
+        "hip_flexion_L": 34.217,
+        "hip_abduction_L": -3.061,
+        "knee_flexion_L": 31.061,
+        "ankle_dorsiflexion_L": 13.148,
+        "hip_external_rotation_L": 0.991,
+        "ankle_inversion_L": -3.219,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -7.639,
+        "shoulder_flexion_R": -7.639,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0,
+        "shoulder_abduction_L": -0.611,
+        "shoulder_abduction_R": -0.611
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0551, -0.037936],
       "dofs": {
         "pelvis_anterior_tilt": 20.8,
@@ -124,7 +304,43 @@
       }
     },
     {
-      "t": 1.25,
+      "t": 1.375,
+      "label": "Hinge",
+      "cue": "Hips back.",
+      "easing": "linear",
+      "pelvis_offset_m": [0.035, 0.063172, -0.044212],
+      "dofs": {
+        "pelvis_anterior_tilt": 28.765,
+        "spine_flexion": 2.461,
+        "neck_flexion": -2.461,
+        "hip_flexion_R": 51.821,
+        "hip_abduction_R": 1.055,
+        "knee_flexion_R": 5.231,
+        "ankle_dorsiflexion_R": 4.174,
+        "hip_external_rotation_R": -0.449,
+        "ankle_inversion_R": 1.095,
+        "tibial_external_rotation_R": 0.431,
+        "hip_flexion_L": 49.218,
+        "hip_abduction_L": -3.039,
+        "knee_flexion_L": 33.685,
+        "ankle_dorsiflexion_L": 13.263,
+        "hip_external_rotation_L": 1.134,
+        "ankle_inversion_L": -3.245,
+        "tibial_external_rotation_L": 0.0,
+        "shoulder_flexion_L": -12.345,
+        "shoulder_flexion_R": -12.345,
+        "shoulder_abduction_L": 0.897,
+        "shoulder_abduction_R": 0.897,
+        "elbow_flexion_L": 5.0,
+        "elbow_flexion_R": 5.0
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_maximus_L"],
+        "secondary": ["quadriceps_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.5,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -160,7 +376,7 @@
       }
     },
     {
-      "t": 1.2917,
+      "t": 1.5417,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -196,7 +412,7 @@
       }
     },
     {
-      "t": 1.3333,
+      "t": 1.5833,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -232,7 +448,7 @@
       }
     },
     {
-      "t": 1.375,
+      "t": 1.625,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -268,7 +484,7 @@
       }
     },
     {
-      "t": 1.4583,
+      "t": 1.7083,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -304,7 +520,7 @@
       }
     },
     {
-      "t": 1.5833,
+      "t": 1.8333,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -340,7 +556,7 @@
       }
     },
     {
-      "t": 1.625,
+      "t": 1.875,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -376,7 +592,7 @@
       }
     },
     {
-      "t": 1.6667,
+      "t": 1.9167,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -410,7 +626,7 @@
       }
     },
     {
-      "t": 1.75,
+      "t": 2.0,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -446,7 +662,7 @@
       }
     },
     {
-      "t": 1.8333,
+      "t": 2.0833,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -482,7 +698,7 @@
       }
     },
     {
-      "t": 1.875,
+      "t": 2.125,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -518,7 +734,7 @@
       }
     },
     {
-      "t": 1.9167,
+      "t": 2.1667,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -554,7 +770,7 @@
       }
     },
     {
-      "t": 1.9583,
+      "t": 2.2083,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -590,7 +806,7 @@
       }
     },
     {
-      "t": 2.0,
+      "t": 2.25,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -626,7 +842,7 @@
       }
     },
     {
-      "t": 2.0417,
+      "t": 2.2917,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -662,7 +878,7 @@
       }
     },
     {
-      "t": 2.125,
+      "t": 2.375,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -698,7 +914,7 @@
       }
     },
     {
-      "t": 2.3333,
+      "t": 2.5833,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -734,7 +950,7 @@
       }
     },
     {
-      "t": 2.5417,
+      "t": 2.7917,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -770,7 +986,7 @@
       }
     },
     {
-      "t": 2.625,
+      "t": 2.875,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -806,7 +1022,7 @@
       }
     },
     {
-      "t": 2.6667,
+      "t": 2.9167,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -842,7 +1058,7 @@
       }
     },
     {
-      "t": 2.75,
+      "t": 3.0,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -878,7 +1094,7 @@
       }
     },
     {
-      "t": 2.875,
+      "t": 3.125,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -914,7 +1130,7 @@
       }
     },
     {
-      "t": 2.9583,
+      "t": 3.2083,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -950,7 +1166,7 @@
       }
     },
     {
-      "t": 3.0,
+      "t": 3.25,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -986,7 +1202,7 @@
       }
     },
     {
-      "t": 3.0417,
+      "t": 3.2917,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1020,7 +1236,7 @@
       }
     },
     {
-      "t": 3.0833,
+      "t": 3.3333,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1056,7 +1272,7 @@
       }
     },
     {
-      "t": 3.1667,
+      "t": 3.4167,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1092,7 +1308,7 @@
       }
     },
     {
-      "t": 3.2083,
+      "t": 3.4583,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1128,7 +1344,7 @@
       }
     },
     {
-      "t": 3.2917,
+      "t": 3.5417,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1164,7 +1380,7 @@
       }
     },
     {
-      "t": 3.3333,
+      "t": 3.5833,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1200,7 +1416,7 @@
       }
     },
     {
-      "t": 3.875,
+      "t": 4.125,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1236,7 +1452,7 @@
       }
     },
     {
-      "t": 4.1667,
+      "t": 4.4167,
       "label": "Heel forward",
       "cue": "Steady.",
       "easing": "ease_out",

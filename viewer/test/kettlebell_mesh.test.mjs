@@ -121,17 +121,17 @@ for (const id of [partial, full, windmill, block, swing]) {
           }
           continue;
         }
-        if (phase <= 88 || id === partial) assert.ok(low(elbow) < 0.004, where + " elbow");
-        if (phase === (id === partial ? 48 : 64)) assert.ok(bone("upper_arm_L").y > 0.26, where + " rise to elbow");
-        if (phase <= 140) assert.ok(low(seat) < 0.004, where + " seated");
-        if (phase <= 169) assert.ok(low(left) < 0.004, where + " long leg");
-        if (phase <= 252) assert.ok(low(palm) < 0.005, where + " palm");
-        if (phase >= 183 && phase <= 213) {
+        if (phase <= 94 || id === partial) assert.ok(low(elbow) < 0.004, where + " elbow");
+        if (phase === (id === partial ? 48 : 70)) assert.ok(bone("upper_arm_L").y > 0.26, where + " rise to elbow");
+        if (phase <= 152) assert.ok(low(seat) < 0.004, where + " seated");
+        if (phase <= 187) assert.ok(low(left) < 0.004, where + " long leg");
+        if (phase <= 276) assert.ok(low(palm) < 0.005, where + " palm");
+        if (phase >= 204 && phase <= 234) {
           assert.ok(low(left) > 0.012 && low(seat) > 0.18 && low(knee) > 0.025, where + " leg sweep");
         }
-        if (phase >= 228 && phase <= 332) assert.ok(low(knee) < 0.004, where + " kneeling");
-        if (phase >= 284 && phase <= 332) assert.ok(low(palm) > 0.3, where + " hand release");
-        if (phase >= 385) assert.ok(low(left) < 0.003 && center.y > 1.85, where + " tall stance");
+        if (phase >= 252 && phase <= 362) assert.ok(low(knee) < 0.004, where + " kneeling");
+        if (phase >= 311 && phase <= 362) assert.ok(low(palm) > 0.3, where + " hand release");
+        if (phase >= 421) assert.ok(low(left) < 0.003 && center.y > 1.85, where + " tall stance");
       }
     });
   }
