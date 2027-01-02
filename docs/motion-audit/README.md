@@ -12,6 +12,8 @@
 
 **[A still knee block, a visible tuck, a pole to press on and a resting hand](review-fixes-0102/README.md)** braces the seated hip rotation lift-off on a block under each palm and keeps the block between the knees still, gives the pelvic tuck its own beat in the half-kneeling hip extension, turns the pole shoulder opener into a press down with a forward lean, and wraps the hand round the thigh in the supine straight-knee hold.
 
+**[A crawl that plants each step and a pull-apart that turns out from the start](review-fixes-0102c/README.md)** lands the stepping hand and knee ahead of and behind the start in the crawl, and spreads the outward turn of the band pull-apart through the pull with the shoulders kept low.
+
 **Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
 
 **Start with the two seated turns and the slider plank.** In one turn the foot disappears below the floor entirely between two good foot positions. In the plank both hands leave the floor as a foot separates from its slider.

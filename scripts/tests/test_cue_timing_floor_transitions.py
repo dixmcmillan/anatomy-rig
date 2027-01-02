@@ -43,18 +43,35 @@ class FloorTransitionTimingTests(unittest.TestCase):
                 for field in ("label", "cue", "active_muscles"):
                     self.assertEqual(at[ascent][field], at[descent][field])
 
-    def test_crawl_reverses_each_diagonal_at_peak_flexion(self):
-        # The lift runs on waypoints, so find the start, peak and finish of each diagonal by time.
-        at = {k["t"]: k for k in keys("crawl-in-place")}
-        for start, hand, knee in ((0, "right", "left"), (1.6, "left", "right")):
-            up, down, finish = (at[round(start + dt, 1)] for dt in (0, 0.8, 1.6))
+    def test_crawl_steps_each_diagonal_forward_then_back_past_the_start(self):
+        # Each diagonal runs on waypoints, so find its stops by time: the plant ahead, the plant behind and the finish.
+        frames = keys("crawl-in-place")
+        half = frames[-1]["t"] / 2
+
+        def at(t):
+            return min(frames, key=lambda k: abs(k["t"] - t))
+
+        for start, hand, knee in ((0, "right", "left"), (half, "left", "right")):
+            up, ahead, back, behind, home, finish = (
+                at(start + frame / 30) for frame in (0, 28, 40, 80, 92, 130))
             self.assertEqual(up["label"], f"{hand.title()} hand and {knee} knee")
             self.assertIn("Lift", up["cue"])
-            self.assertIn("Lower", down["cue"])
-            for joint, side in (("elbow", hand), ("hip", knee)):
+            self.assertIn("forward", up["cue"])
+            self.assertEqual(back["label"], "Crawl back")
+            self.assertIn("back", back["cue"])
+            self.assertEqual(home["label"], "Return")
+            # The trunk goes as far behind the start as ahead of it. Blender's -Y is forward.
+            self.assertAlmostEqual(ahead["pelvis_offset_m"][1], -0.1)
+            self.assertAlmostEqual(behind["pelvis_offset_m"][1], 0.1)
+            # The stepping hand reaches ahead of its shoulder, then sits behind it. The knee does the same under the hip.
+            for joint, side in (("shoulder", hand), ("hip", knee)):
                 dof = f"{joint}_flexion_{side[0].upper()}"
-                self.assertGreater(down["dofs"][dof], up["dofs"][dof])
+                self.assertGreater(ahead["dofs"][dof], up["dofs"][dof] + 10)
+                self.assertLess(behind["dofs"][dof], up["dofs"][dof] - 10)
                 self.assertEqual(finish["dofs"][dof], up["dofs"][dof])
+            # Each plant holds still long enough to take weight.
+            self.assertEqual(ahead["dofs"], back["dofs"])
+            self.assertEqual(behind["dofs"], home["dofs"])
 
     def test_shin_box_glutes_follow_the_rise_and_controlled_return(self):
         for k in keys("shin-box-switch"):
