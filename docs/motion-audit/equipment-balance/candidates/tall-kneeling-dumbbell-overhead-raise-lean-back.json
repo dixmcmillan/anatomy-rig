@@ -1,0 +1,275 @@
+{
+  "id": "tall-kneeling-dumbbell-overhead-raise-lean-back",
+  "name": "Tall Kneeling Dumbbell Overhead Raise, Lean Back",
+  "description": "Option B. Kneel tall and lean back from the knees in one line. Hold the weights forward at shoulder level, then raise both arms overhead.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-extension",
+    "trunk-control",
+    "dumbbell-grip",
+    "prototype"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "deltoid_L",
+      "deltoid_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel tall and hold the weights forward at shoulder level.",
+    "watch_for": [
+      "Keep your ribs over your hips as you lift both weights and lower them to shoulder level."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise both arms without arching your back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "pelvis_anterior_tilt": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep your ribs over your hips. Breathe.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "shoulder_flexion_L": 161,
+        "shoulder_flexion_R": 161,
+        "pelvis_anterior_tilt": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Return the weights to shoulder level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "shoulder_flexion_L": 161,
+        "shoulder_flexion_R": 161,
+        "pelvis_anterior_tilt": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Lift",
+      "cue": "Raise both arms without arching your back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "pelvis_anterior_tilt": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ]
+}
