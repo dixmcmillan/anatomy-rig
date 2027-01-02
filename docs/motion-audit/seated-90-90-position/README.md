@@ -66,6 +66,20 @@ Recommended build order. Each step is useful on its own.
 
 The full list with goals, regressions and progressions is in the [Exercise map](#exercise-map).
 
+## Watch them
+
+The four candidates and the base seat choice now play in the viewer as five clips in `motions/`. Each is tagged `prototype`, so it stays out of the library, search and finder and opens only by its link. They settle nothing above and change no listed clip. They were written after this page, so where they differ from the text or numbers below, the clip is the newer version. The files in `candidates/` are left as the record of the stills.
+
+Add the query to the viewer address. The links below assume the local preview from `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --strictPort`. The camera numbers give the low view from behind, the side view and the three-quarter view used in the stills.
+
+| Clip | Watch for | Query |
+| --- | --- | --- |
+| Base seats A, B and C, 22 s. Holds A at 0 to 3 s, B at 5.5 to 8.5 s, C at 11 to 14 s, then returns through B | Which seat reads as sitting on the floor from low behind. A and C keep the floating and sunk contacts measured above. During each shift the feet dip into the floor | [`?motion=seated-90-90-base-seats&t=0&view=-0.85_0.14_-1.7_0_0.25_0`](http://localhost:4173/?motion=seated-90-90-base-seats&t=0&view=-0.85_0.14_-1.7_0_0.25_0) ([stills](24-prototype-base-seats.jpg)) |
+| Tall hold with breathing, palms on 15 cm blocks, 8 s | Whether the blocks read as support. The rear-side block sits just in front of the rear thigh, because a flat palm did not fit on a block behind it | [`?motion=seated-90-90-tall-hold&t=4.5&view=1.22_0.78_1.5_0_0.32_0.1`](http://localhost:4173/?motion=seated-90-90-tall-hold&t=4.5&view=1.22_0.78_1.5_0_0.32_0.1) ([stills](20-prototype-tall-hold.jpg)) |
+| Forward hinge over the front shin, hands to 23 cm blocks, 9.1 s | The pelvis tipping with a long back, and the hands arriving on the blocks | [`?motion=seated-90-90-forward-hinge&t=3.9&view=-2.1_0.5_0.1_0_0.32_0.1`](http://localhost:4173/?motion=seated-90-90-forward-hinge&t=3.9&view=-2.1_0.5_0.1_0_0.32_0.1) ([stills](22-prototype-forward-hinge.jpg)) |
+| Trunk rotation toward the front leg, 7 s | The ribs turning over hips that stay still, and the hand crossing to the front thigh | [`?motion=seated-90-90-trunk-rotation&t=3&view=1.22_0.78_1.5_0_0.32_0.1`](http://localhost:4173/?motion=seated-90-90-trunk-rotation&t=3&view=1.22_0.78_1.5_0_0.32_0.1) ([stills](21-prototype-trunk-rotation.jpg)) |
+| Rear foot lift-off, 5.4 s. The switch is left out until it can be made to look right | The rear foot lifting while the knee, the seat and the trunk stay still | [`?motion=seated-90-90-liftoff&t=2.4&view=-0.85_0.14_-1.7_0_0.25_0`](http://localhost:4173/?motion=seated-90-90-liftoff&t=2.4&view=-0.85_0.14_-1.7_0_0.25_0) ([stills](23-prototype-liftoff.jpg)) |
+
 ## Inventory
 
 Every clip that uses a seated 90/90 or a close relative, at its start pose.
