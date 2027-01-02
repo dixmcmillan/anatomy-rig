@@ -1,6 +1,6 @@
 # Which compensations are worth showing side by side?
 
-This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Ten pairs are built as drafts](#built). The maintainer has reviewed pairs 4 to 10 and kept all seven, two of them with changes.
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Twenty-two pairs are built as drafts](#built). The maintainer has reviewed pairs 4 to 10 and kept all seven, two of them with changes. Pairs 11 to 22 are a [second batch](#second-batch-pairs-11-to-22) that has not been reviewed.
 
 **Start with the [first batch of ten](#first-batch).** Four points shape it:
 
@@ -236,7 +236,7 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 
 ## Built
 
-All ten pairs open from **See a compensation** in View. The maintainer has decided pairs 4 to 10. Every example still carries its Draft label. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
+All 22 pairs open from **See a compensation** in View. The maintainer has decided pairs 4 to 10. Pairs 11 to 22 are a second batch and are undecided. Every example still carries its Draft label. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
 
 Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
 
@@ -327,6 +327,110 @@ Largest distance from A at any point in the clip, over 91 samples:
 | 9 | Standing foot | 0 mm |
 | 10 | Both feet | 0.1 mm |
 
+### Second batch, pairs 11 to 22
+
+Twelve more pairs, chosen from the [candidates](#candidates-by-movement-family) for changes a person is unlikely to feel and a viewer can see in one still. They add feet, a knee, the head and a standing hip to the first batch, and they cover the squat, hinge, lunge, step-up, press, push-up, bridge, single-leg and carry families. None has been reviewed. Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
+
+**Pair 11.** `kettlebell-goblet-squat`
+
+![Heels lift, 1.65 s](compensations/heels-lift.jpg)
+
+**Pair 12.** `conventional-barbell-deadlift`
+
+![Body leans back at the top, 2.5 s](compensations/body-leans-back-deadlift.jpg)
+
+**Pair 13.** `half-kneeling-single-arm-dumbbell-press`
+
+![Front ribs lift, 2 s](compensations/front-ribs-lift.jpg)
+
+**Pair 14.** `reverse-lunge`
+
+![Front heel lifts, 2.4 s](compensations/front-heel-lifts.jpg)
+
+**Pair 15.** `split-squat`
+
+![Front knee drifts inward, 1.95 s](compensations/front-knee-drifts.jpg)
+
+**Pair 16.** `forward-step-up`
+
+![Chest stays tipped forward, 1.98 s](compensations/chest-stays-tipped.jpg)
+
+**Pair 17.** `standing-hip-abduction-hold`
+
+![Body leans over the standing leg, 2 s](compensations/body-leans-over-standing-leg.jpg)
+
+**Pair 18.** `push-up`
+
+![Head drops toward the floor, 0.85 s](compensations/head-drops.jpg)
+
+**Pair 19.** `bridge-march`
+
+![Lifted-side hip drops, 2 s](compensations/lifted-side-hip-drops.jpg)
+
+**Pair 20.** `dumbbell-front-rack-carry`
+
+![Body leans back, 0.6 s](compensations/body-leans-back-carry.jpg)
+
+**Pair 21.** `single-leg-romanian-deadlift`
+
+![Hips turn open, 3.98 s](compensations/hips-turn-open.jpg)
+
+**Pair 22.** `farmers-walk`
+
+![Shoulders rise toward the ears, 0.6 s](compensations/shoulders-rise-carry.jpg)
+
+Degrees are added to A at the named moment and were tuned by eye, as before. Where a list is given, the entry holds one value per source key and the table shows the largest.
+
+| Pair | Built | Other joints that moved | Least room to a limit |
+| --- | --- | --- | --- |
+| 11. Heels lift | `foot_roll_L/R` +22, held from 1.65 to 2.3 s. The heels and the whole body ride 42 mm higher | None | `foot_roll_L/R`, 25° |
+| 12. Body leans back at the top | `lumbar_flexion` -16, `thoracic_flexion` -4, `pelvis_anterior_tilt` -6 and `hip_flexion_L/R` -6, held from 2.5 to 2.83 s. The upper chest moves 147 mm back | `shoulder_flexion_L/R` up to -7.1 keeps the bar as far forward as A has it, and the hands ride 47 mm higher. `neck_flexion` +16 limits the head tip | `lumbar_flexion`, 14° |
+| 13. Front ribs lift | `lumbar_flexion` -26 and `pelvis_anterior_tilt` +12, held from 2 to 4 s. The head moves 103 mm back | `hip_flexion_L` +11.9 and `_R` +12.7, with under 1° at the knees and ankles, keep the knee and both feet down. `shoulder_flexion_R` -14 keeps the arm near vertical. `neck_flexion` +10 limits the head tip | `lumbar_flexion`, 4° |
+| 14. Front heel lifts | `foot_roll_L` +22 at 2.4 s. The front heel and the body ride 42 mm higher | `knee_flexion_R` up to -6.2, `ankle_dorsiflexion_R` up to -9.2 and `hip_flexion_R` up to -1.2 keep the rear toes where A has them | `knee_flexion_R`, 3° |
+| 15. Front knee drifts inward | `kneeIn` 18° on the left, held from 1.95 to 2.4 s. The knee joint moves 84 mm toward the midline | None. The same turn about the line from hip to ankle as pair 8 | No joint change is named, and the solver reports no clamp |
+| 16. Chest stays tipped forward | `pelvis_anterior_tilt` +24 with `hip_flexion_L/R` +24 at the top key, 2 s, so both legs stay where A has them. The upper chest sits 187 mm farther forward | `neck_flexion` -10 keeps the face forward | `hip_flexion_R`, 27° |
+| 17. Body leans over the standing leg | `pelvis_lateral_tilt` +12 with `hip_abduction_R` +12, held from 2 to 5 s, so the standing leg stays. `hip_abduction_L` -12 takes the same amount from the lifted hip. The upper chest moves 97 mm toward the standing side | `neck_lateral_flexion_left` +8 limits the head tip. The lifted foot ends 49 mm higher than in A | `hip_abduction_R`, 25° |
+| 18. Head drops toward the floor | `neck_flexion` +36 and `head_flexion` +14 on the way down and up, and a quarter of that at the bottom, held from 0.85 to 3.05 s. The head sits 49 mm lower at 0.85 s | None | `neck_flexion`, 12° |
+| 19. Lifted-side hip drops | `pelvis_rotation_left` -18, held from 2 to 3 s. The right hip joint sits 67 mm lower | `hip_external_rotation_L` +18.1 and `hip_flexion_L` +2.2 keep the planted leg. `lumbar_rotation_left` +9, `thoracic_rotation_left` +9, `thoracic_flexion` -6, `pelvis_anterior_tilt` +4 and `lumbar_flexion` +2.5 keep the shoulders and head down. Five more joints move under 1° | `pelvis_anterior_tilt`, 9° |
+| 20. Body leans back | `lumbar_flexion` -16 and `thoracic_flexion` -4, held from 0.6 to 3.64 s. The upper chest sits 101 mm farther back | `neck_flexion` +8 limits the head tip. The weights travel back with the chest | `lumbar_flexion`, 14° |
+| 21. Hips turn open | `pelvis_rotation_left` +22 at the bottom key, 4 s. The hip joint of the lifted leg sits 76 mm higher | `hip_abduction_R` +21, `hip_external_rotation_R` +6.5 and `hip_flexion_R` -0.8 keep the standing leg. `shoulder_abduction_L` -43.4 and `_R` +22.5 keep the hands as high as A has them | `hip_abduction_R`, 26° |
+| 22. Shoulders rise toward the ears | `clavicle_elevation_L/R` +22, held from 0.6 to 3.64 s. The shoulders and the weights ride 56 mm higher | None | `clavicle_elevation_L/R`, 10° |
+
+Largest distance from A at any point in the clip, over 91 samples:
+
+| Pair | Contact | Distance |
+| --- | --- | --- |
+| 11 | Toe joints | 7.6 mm. A lifting heel rolls over the ball of the foot, which carries the toe joints forward. The ball of the foot sits 0.8 mm into the floor |
+| 12 | Both feet | 0 mm. The pelvis moves 2.6 mm |
+| 13 | Both feet, the knee on the floor | 0.9 mm |
+| 14 | Front toe joints | 7.6 mm, as in pair 11 |
+| 14 | Rear toes | 2.1 mm |
+| 15 | Both feet, pelvis | 0 mm |
+| 16 | Both feet | 0 mm |
+| 17 | Standing foot | 0 mm |
+| 18 | Hands, feet, pelvis | 0 mm. The head stays above the floor through the bottom |
+| 19 | Planted heel and toes | 0.5 mm |
+| 19 | Shoulders, head | 2.4 mm |
+| 20 | Both feet, pelvis | 0 mm |
+| 21 | Standing foot | 0 mm |
+| 22 | Both feet, pelvis, head | 0 mm |
+
+The tests now also compare the lowest point of the skin in A and B through each clip, for all 22 pairs. A lowered head had passed the floor check while dipping below the floor at the bottom of the push-up, which is why pair 18 uses a smaller drop there.
+
+**What the clips could not show.**
+
+- **Pair 16 has one moment.** The step-up has three keys, so the tip can only be added at the top. The example shows a finish that stays tipped, and it cannot show the chest dropping on the way up.
+- **Pair 21 sways between keys.** The clip has three keys. At the named moment the standing leg matches A. On the way down and up, the standing hip strays up to 66 mm to the side and the knee up to 31 mm before returning. Removing that needs keys inside the lowering phase.
+- **Pair 13 is the quietest.** The low back has 4° left, so the lift cannot grow.
+- **A change at the loop seam cannot be shown.** The overlay is zero at the first and last key. `barbell-romanian-deadlift` stands tall at its seam, so leaning back at the top moved to `conventional-barbell-deadlift`, where the top is mid-clip.
+
+**Proposed and not built.**
+
+| Proposal | Why not |
+| --- | --- |
+| `band-pull-apart`, shoulders rise toward the ears | The arms start raised, and the clip does not name the collarbone at each key. An added lift would jump at the loop seam. The same holds for every row clip checked, so the pull family has no pair in this batch. The carry in pair 22 shows the same change with the arms down. Separately, the band in this clip passes through the chest at the end of the pull in A |
+| `high-plank-shoulder-taps`, hips roll | At 20° it was hard to see in a phone-sized still from any preset view. At 30° the feet slid up to 10 mm between keys, because the clip has no key inside the weight shift |
+
 ### Weight drifts to the heels is not kept
 
 ![A squat with the centre of mass near the heels, hard to tell from the original](compensations/weight-to-heels-not-kept.jpg)
@@ -335,7 +439,7 @@ The prototype added 6° of hip bend and took 6° from the knees at the same dept
 
 ## For the maintainer to decide
 
-1. **Whether pairs 1 to 3 stay as built.** Pairs 4 to 10 are decided above.
+1. **Whether pairs 1 to 3 and 11 to 22 stay as built.** Pairs 4 to 10 are decided above.
 2. **How large B may be.** Recommended: large enough to see on a phone, with "enlarged" in the caption.
 3. **Whether heel weight stays out.** Its prototype was hard to see, so a reserve is built instead. Recommended: leave it out.
 4. **Which way the carry leans.** Studies saw both directions. Toward the weight is drafted because the bell stays clearer of the leg.

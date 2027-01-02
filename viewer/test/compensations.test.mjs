@@ -95,6 +95,58 @@ const shows = {
     assert.ok(Math.abs(b.pelvis.y - a.pelvis.y) < 0.005, "the depth matches");
     b.knees.forEach((knee, i) => assert.ok(Math.abs(knee.x - b.contacts[i].x) < 0.03, "the knees stay over the feet"));
   },
+  "kettlebell-goblet-squat": ({ a, b }) => {
+    for (const i of [0, 1]) assert.ok(b.heels[i].y - a.heels[i].y > 0.035, "the heels come up");
+    assert.ok(Math.abs(b.pelvis.z - a.pelvis.z) < 0.001, "the hips stay over the same spot");
+  },
+  "conventional-barbell-deadlift": ({ a, b }) => {
+    assert.ok(a.bend - b.bend > 0.18, "the low back arches");
+    assert.ok(a.chest.z - b.chest.z > 0.12, "the chest goes behind the hips");
+    b.hands.forEach((hand, j) => assert.ok(Math.abs(hand.z - a.hands[j].z) < 0.003, "the bar stays as far forward"));
+  },
+  "half-kneeling-single-arm-dumbbell-press": ({ a, b }) => {
+    assert.ok(a.bend - b.bend > 0.28, "the low back arches");
+    const reach = ({ hands, shoulders }) => Math.atan2(hands[1].z - shoulders[1].z, hands[1].y - shoulders[1].y);
+    assert.ok(Math.abs(reach(b) - reach(a)) < 0.03, "the arm points the same way");
+  },
+  "reverse-lunge": ({ a, b }) => {
+    assert.ok(b.heels[0].y - a.heels[0].y > 0.035, "the front heel comes up");
+    assert.ok(b.toes[1].distanceTo(a.toes[1]) < 0.003, "the back toes stay where they are");
+  },
+  "split-squat": ({ a, b }) => {
+    assert.ok(a.knees[0].x - b.knees[0].x > 0.07, "the front knee moves in");
+    assert.ok(b.pelvis.distanceTo(a.pelvis) < 0.001, "the hips stay where they are");
+  },
+  "forward-step-up": ({ a, b }) => {
+    assert.ok(b.chest.z - a.chest.z > 0.15, "the chest stays ahead of the hips");
+    assert.ok(b.knees[0].distanceTo(a.knees[0]) < 0.001, "the standing leg matches");
+  },
+  "standing-hip-abduction-hold": ({ a, b }) => {
+    assert.ok(a.chest.x - b.chest.x > 0.08, "the chest tips toward the standing side");
+    assert.ok(b.heels[0].y - a.heels[0].y > 0, "the lifted foot gets at least as high");
+    assert.ok(b.knees[1].distanceTo(a.knees[1]) < 0.001, "the standing leg matches");
+  },
+  "push-up": ({ a, b }) => {
+    assert.ok(a.head.y - b.head.y > 0.04, "the head hangs lower");
+    assert.ok(b.chest.distanceTo(a.chest) < 0.001, "the chest is as high");
+  },
+  "bridge-march": ({ a, b }) => {
+    assert.ok(a.hips[1].y - b.hips[1].y > 0.05, "the lifted side sinks");
+    assert.ok(b.hips[0].distanceTo(a.hips[0]) < 0.004, "the planted side stays up");
+  },
+  "dumbbell-front-rack-carry": ({ a, b }) => {
+    assert.ok(a.bend - b.bend > 0.18, "the low back arches");
+    assert.ok(a.chest.z - b.chest.z > 0.08, "the chest sits behind the hips");
+  },
+  "single-leg-romanian-deadlift": ({ a, b }) => {
+    const open = ({ hips: [l, r] }) => l.y - r.y;
+    assert.ok(Math.abs(open(a)) < 0.005 && open(b) > 0.06, "the lifted side of the pelvis turns up");
+    assert.ok(b.knees[1].distanceTo(a.knees[1]) < 0.002, "the standing leg matches");
+    b.hands.forEach((hand, j) => assert.ok(Math.abs(hand.y - a.hands[j].y) < 0.01, "the hands stay as high"));
+  },
+  "farmers-walk": ({ a, b }) => {
+    for (const i of [0, 1]) assert.ok(a.neck[i] - b.neck[i] > 0.04, "the shoulder nears the ear");
+  },
 };
 // What stays put, and how closely in metres. Most examples keep both feet within 1 mm.
 const feet = ["hindfoot_L", "hindfoot_R", "toe_1_02_L", "toe_1_02_R"];
@@ -105,7 +157,20 @@ const held = {
   "suitcase-carry": [0.001, ...feet, "pelvis"],
   "lateral-step-down": [0.001, ...feet, "pelvis"],
   "single-leg-balance": [0.001, "hindfoot_R", "toe_1_02_R"],
+  // A heel that lifts rolls over the ball of the foot, which carries the toe joints forward.
+  "kettlebell-goblet-squat": [0.008, "toe_1_02_L", "toe_1_02_R"],
+  "reverse-lunge": [0.008, "toe_1_02_L", "toe_1_02_R"],
+  "half-kneeling-single-arm-dumbbell-press": [0.002, ...feet, "shin_R"],
+  "split-squat": [0.001, ...feet, "pelvis"],
+  "standing-hip-abduction-hold": [0.001, "hindfoot_R", "toe_1_02_R"],
+  "push-up": [0.001, ...feet, "hand_L", "hand_R", "pelvis"],
+  "bridge-march": [0.004, "hindfoot_L", "toe_1_02_L", "upper_arm_L", "upper_arm_R", "head"],
+  "dumbbell-front-rack-carry": [0.001, ...feet, "pelvis"],
+  "single-leg-romanian-deadlift": [0.001, "hindfoot_R", "toe_1_02_R"],
+  "farmers-walk": [0.001, ...feet, "pelvis"],
 };
+// A lifted heel presses the ball of the foot under 1 mm into the floor.
+const sinks = { "kettlebell-goblet-squat": 0.002, "reverse-lunge": 0.002 };
 const { scene } = existsSync(base)
   ? await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "") : {};
 // The solver reads its rest pose on construction, so build it once, before any posing.
@@ -133,7 +198,8 @@ for (const example of compensations) {
       const { clampedDofs, minFloorZ } = solver.applyMotionAt(doc, anchors.get(doc), t);
       assert.deepEqual(clampedDofs, [], "limits at " + t);
       return {
-        floor: minFloorZ, pelvis: point("pelvis"), hands: sides("hand"),
+        floor: minFloorZ, low: solver.computeMinZ(), pelvis: point("pelvis"), hands: sides("hand"),
+        heels: sides("hindfoot"), toes: sides("toe_1_02"),
         contacts: contacts.map(point), shoulders: sides("upper_arm"), elbows: sides("forearm"),
         hips: sides("thigh"), knees: sides("shin"), head: point("head"), waist: point("spine_lumbar_upper"), chest: point("spine_thoracic_upper"),
         bend: pitch("spine_lumbar_upper", "spine_thoracic_mid") - pitch("pelvis", "spine_lumbar_upper"),
@@ -144,7 +210,8 @@ for (const example of compensations) {
       const t = source.duration_s * i / 20;
       const a = pose(source, t), b = pose(changed, t);
       b.contacts.forEach((p, j) => assert.ok(p.distanceTo(a.contacts[j]) < near, `${contacts[j]} at ${t}: ${p.distanceTo(a.contacts[j])}`));
-      assert.ok(Math.abs(a.floor - b.floor) < 0.001, "floor at " + t);
+      assert.ok(Math.abs(a.floor - b.floor) < (sinks[example.clip] ?? 0.001), "floor at " + t);
+      assert.ok(b.low > a.low - 0.001, `no skin lower than in the original at ${t}: ${b.low - a.low}`);
       if (i % 20 === 0) b.hands.forEach((hand, j) => assert.ok(hand.distanceTo(a.hands[j]) < 1e-6, "setup at " + t));
     }
     const a = pose(source, example.moment), b = pose(changed, example.moment);
