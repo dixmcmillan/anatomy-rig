@@ -163,6 +163,77 @@ def refine_landmarks(co: Vector) -> None:
         co.z += 0.0018 * instep * smoothstep((z - 0.035) / 0.022) * smoothstep((0.16 - z) / 0.03)
 
 
+class Surface:
+    """The bind surface before any sculpting. Every region reads this one
+    surface and returns offsets, so a region can be removed on its own.
+
+    Regions only take material away. A landmark is a hollow around skin that
+    stays where it was, so a hand, prop or floor that rested on the old
+    surface cannot end up inside the new one."""
+
+    def __init__(self, bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
+        self.co = [v.co.copy() for v in bm.verts]
+        self.normal = [v.normal.copy() for v in bm.verts]
+        self.weights = weights
+        self.adj = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
+        self.bones = {b["name"]: (Vector(b["head"]), Vector(b["tail"])) for b in rig_schema["bones"]}
+
+    def left(self, index: int) -> tuple[Vector, Vector, float]:
+        """Position and normal mirrored onto the left side, and the side sign."""
+        co, normal = self.co[index], self.normal[index]
+        side = math.copysign(1.0, co.x)
+        return Vector((abs(co.x), co.y, co.z)), Vector((side * normal.x, normal.y, normal.z)), side
+
+    def weight(self, index: int, prefixes: tuple[str, ...]) -> float:
+        return sum(w for name, w in self.weights[index].items() if name.startswith(prefixes))
+
+    def relax(self, mask: dict[int, float], passes: int) -> dict[int, Vector]:
+        """Average masked vertices toward their neighbours to soften facets."""
+        co = {i: self.co[i].copy() for i in mask}
+        for _ in range(passes):
+            moved = {}
+            for i, amount in mask.items():
+                ring = [co.get(j, self.co[j]) for j in self.adj[i]]
+                moved[i] = co[i].lerp(sum(ring, Vector()) / len(ring), 0.5 * amount)
+            co = moved
+        return {i: co[i] - self.co[i] for i in mask}
+
+
+def moat(a: float, spread: float = 1.8) -> float:
+    """A landmark that adds no material: zero on its high point, a hollow ring around it."""
+    return bell(a) - bell(a / spread)
+
+
+def mirrored(offset: Vector, side: float) -> Vector:
+    return Vector((side * offset.x, offset.y, offset.z))
+
+
+def segment_distance(point: Vector, start: Vector, end: Vector) -> tuple[float, float]:
+    """Distance to a segment and the position along it from 0 to 1."""
+    span = end - start
+    along = min(1.0, max(0.0, (point - start).dot(span) / span.length_squared))
+    return (point - start - span * along).length, along
+
+
+SCULPT_REGIONS = ()
+
+
+def sculpt_surface(bm: bmesh.types.BMesh, weights: list[dict[str, float]], rig_schema: dict) -> None:
+    surface = Surface(bm, weights, rig_schema)
+    offsets = []
+    for co in surface.co:
+        moved = co.copy()
+        refine_landmarks(moved)
+        offsets.append(moved - co)
+    for region in SCULPT_REGIONS:
+        for index, offset in region(surface).items():
+            # Take material away only. See Surface.
+            out = offset.dot(surface.normal[index])
+            offsets[index] += offset - surface.normal[index] * out if out > 0.0 else offset
+    for vertex, offset in zip(bm.verts, offsets):
+        vertex.co += offset
+
+
 def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
     """Keep the side of the chest on the ribs as the scapula moves overhead."""
     x, y, z = abs(co.x), co.y, co.z
@@ -272,8 +343,7 @@ def build_figure_mesh(
 
     # The zone classifier reads positions. Bake against the original surface
     # so local relief cannot move a muscle boundary on the shared UV map.
-    for vertex in bm.verts:
-        refine_landmarks(vertex.co)
+    sculpt_surface(bm, vert_bone_weights, rig_schema)
     bm.normal_update()
     bm.to_mesh(mesh)
     bm.free()
