@@ -83,4 +83,4 @@ These are stills and measurements. Playback was not watched in real time.
 ## Seen and not drawn up
 
 - **`seated-shoulder-extension-pails-rails`.** The figure sits cross-legged with its hands on a low bench behind. Both crossed feet stay 36 (right) and 48 (left) above the floor. Resting them means re-posing both legs, which was not tried.
-- **Five supine clips** hold the heel of the long leg 9 to 10 above the floor: `bent-knee-curl-up`, `supine-quad-set`, `supine-heel-slide`, `short-arc-knee-extension` and `supine-straight-knee-hip-flexion-pails-rails`. It is hard to see in a still.
+- **Five supine clips** hold the heel of the long leg 9 to 10 above the floor: `bent-knee-curl-up`, `supine-quad-set`, `supine-heel-slide`, `short-arc-knee-extension` and `supine-straight-knee-hip-flexion-pails-rails`. It is hard to see in a still. [Since fixed.](../fifth-pass/README.md#lying-on-the-back-not-on-the-head)

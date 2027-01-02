@@ -22,10 +22,10 @@ async function play(id, check) {
 // These clips lay on the back of the head, the hands or the working heel, whichever was lowest.
 // The back, the seat and the long left leg floated above that point.
 for (const [id, was] of [
-  ["bent-knee-curl-up", "12.4"],
-  ["supine-quad-set", "9.4"],
-  ["supine-heel-slide", "12.4"],
-  ["short-arc-knee-extension", "9.3"],
+  ["bent-knee-curl-up", "9.5"],
+  ["supine-quad-set", "12.4"],
+  ["supine-heel-slide", "15.6"],
+  ["short-arc-knee-extension", "10.5"],
   ["supine-straight-knee-hip-flexion-pails-rails", "9.6"],
 ])
   test(id + " rests the long leg's heel and the seat on the floor (heel was up to " + was + " mm up)", async t => {

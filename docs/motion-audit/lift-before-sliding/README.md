@@ -40,6 +40,8 @@ A search of every clip for the same pattern (a foot pin released at a key with t
 
 ## Left as they are
 
+**Since fixed.** `seated-hip-ir-liftoff`, `crawl-in-place`, `unloaded-step-and-hold` and `forward-step-up` are repaired in the [fifth pass](../fifth-pass/README.md). The table is as it was found.
+
 The other leads with the same verdict were traced the same way:
 
 | Clip | Reading | Why it stays |
