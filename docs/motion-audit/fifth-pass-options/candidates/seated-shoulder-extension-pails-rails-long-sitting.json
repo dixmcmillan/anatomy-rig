@@ -1,0 +1,156 @@
+{
+  "id": "seated-shoulder-extension-pails-rails-long-sitting",
+  "name": "Seated Shoulder Extension PAILs and RAILs",
+  "description": "Alternating downward pressure and active lift from a support behind the seated trunk.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["sit_bones"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.47, 0],
+      "size_m": [1.3, 0.24, 0.103]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": ["bench"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["prototype", "seated-shoulder-extension-pails-rails"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["triceps_L", "triceps_R", "pectoralis_L", "pectoralis_R"]
+  },
+  "duration_s": 5.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "PAILs",
+      "cue": "Press downward without shrugging.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90.91,
+        "hip_flexion_R": 90.91,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": -46.22,
+        "shoulder_flexion_R": -46.22,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "RAILs",
+      "cue": "Raise both arms behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90.91,
+        "hip_flexion_R": 90.91,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": -46.22,
+        "shoulder_flexion_R": -46.22,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Lower",
+      "cue": "Return both hands toward the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90.91,
+        "hip_flexion_R": 90.91,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": -53.22,
+        "shoulder_flexion_R": -53.22,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "clavicle_elevation_L": 5,
+        "clavicle_elevation_R": 5,
+        "clavicle_protraction_L": -7,
+        "clavicle_protraction_R": -7,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "PAILs",
+      "cue": "Press downward without shrugging.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90.91,
+        "hip_flexion_R": 90.91,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": -46.22,
+        "shoulder_flexion_R": -46.22,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}
