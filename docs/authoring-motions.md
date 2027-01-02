@@ -328,7 +328,7 @@ The viewer computes the furthest pull from the solved poses in Studio or the bak
 
 ### Cane with a planted tip
 
-[Cane-Assisted Walking](../motions/cane-assisted-walking.json) is a prototype. Its timing awaits clinical review, so the `prototype` tag keeps it out of the library and the search. Open it with `?motion=cane-assisted-walking` or through **Reviews**. After that review, remove the tag and add the clip to the [catalog](../viewer/src/catalog.ts) and [relationships](../viewer/src/relationships.ts).
+Search **Cane** or **Walking stick** for [Cane-Assisted Walking](../motions/cane-assisted-walking.json), or open it with `?motion=cane-assisted-walking`. It stayed out of the library behind the `prototype` tag until the gait and timing below had been watched and approved. It shows one sequence and gives no advice on fitting or using a cane.
 
 ![Two gait cycles from the right side and the front, labeled with each phase](cane-assisted-walking.jpg)
 

@@ -215,6 +215,8 @@ pair("boxing-step-and-drag", "boxing-jab", "Keep the left side leading while mov
 pair("boxing-jab", "boxing-rear-cross", "Compare the short lead punch with the larger hip and shoulder turn of the rear punch.");
 prepare("staggered-stance-trunk-turns", "boxing-rear-cross", "Practice turning the ribs before adding the rear heel lift and straight punch.");
 pair("walk-180-turn-and-walk-back", "figure-eight-walking", "Compare a single change of direction with linked left and right turns.");
+pair("walk-180-turn-and-walk-back", "cane-assisted-walking", "Compare an unaided forward walk with a slower walk supported by a cane.");
+pair("timed-up-and-go", "cane-assisted-walking", "The timed walk can be done with a usual walking aid. Compare its unaided walk with a walk supported by a cane.");
 prepare("lateral-weight-shift", "unloaded-lateral-walking", "Practice moving onto one foot before stepping sideways.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");

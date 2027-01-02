@@ -89,6 +89,7 @@ export const catalog: Record<string, Classification> = {
   "bulgarian-split-squat-two-dumbbells": ["Knee", "Standing", "Lunge", "Strength"],
   "calf-foam-roll": ["Ankle", "Seated", "Foam rolling", "Mobility"],
   "calf-hold-relax-at-a-wall": ["Ankle", "Standing", "Ankle motion", "Mobility", "Hold-relax"],
+  "cane-assisted-walking": ["Full body", "Standing", "Walk & carry", "Gait"],
   "cat-cow": ["Thoracic spine", "Quadruped", "Spinal flexion & extension", "Mobility", "Segmentation"],
   "cervical-car": ["Neck", "Standing", "Neck control", "Mobility", "CARs"],
   "cervical-retraction-into-extension": ["Neck", "Seated", "Neck control", "Motor control"],
