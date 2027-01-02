@@ -10,15 +10,18 @@ import { convex } from "./solids.mjs";
 const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
 const hands = ["hand_L", "hand_R"];
 const bar = { pullup_bar: hands };
+// The forearm lies on its pad while the hand holds the upright grip in front of it.
 const pads = {
-  tower_arm_pad_left: ["hand_L", "elbow_L"], tower_arm_pad_right: ["hand_R", "elbow_R"], tower_back_pad: ["trunk"],
+  tower_grip_left: ["hand_L"], tower_grip_right: ["hand_R"],
+  tower_arm_pad_left: ["elbow_L"], tower_arm_pad_right: ["elbow_R"], tower_back_pad: ["trunk"],
 };
-// Which skin regions rest on which part. A figure that faces the tower takes the far handle with each hand.
+// Which skin regions rest on which part.
 const clips = {
   "chin-up": bar, "hanging-straight-leg-raise": bar,
+  "neutral-grip-pull-up": { tower_neutral_left: ["hand_L"], tower_neutral_right: ["hand_R"] },
   "parallel-bar-dip": { tower_dip_left: ["hand_L"], tower_dip_right: ["hand_R"] },
   "supported-knee-raise": pads, "supported-straight-leg-raise": pads,
-  "handle-push-up": { tower_pushup_right: ["hand_L"], tower_pushup_left: ["hand_R"] },
+  "handle-push-up": { tower_pushup_left: ["hand_L"], tower_pushup_right: ["hand_R"] },
 };
 
 // All distances are in metres. TOWER_LOG=1 prints the extremes of each clip.
@@ -51,7 +54,7 @@ for (const [id, holds] of Object.entries(clips)) {
       const where = meshes.flat().map(m => m.matrixWorld.toArray());
       if (!t) {
         assert.deepEqual(viewer.getProps().map(p => p.label), ["Power tower"]);
-        assert.equal(groups.length, 9);
+        assert.equal(groups.length, 14);
         assert.ok(meshes.flat().every(m => new Box3().setFromObject(m, true).min.y > -0.001), "through the floor");
         solids = meshes.map(list => list.map(convex));
         placed = where;

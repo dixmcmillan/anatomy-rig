@@ -15,56 +15,88 @@
       "yaw_deg": 180
     },
     {
-      "id": "tower_dip_left",
+      "id": "tower_neutral_left",
       "kind": "bar",
-      "position_m": [0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
+      "position_m": [0.22, -0.373, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_neutral_right",
+      "kind": "bar",
+      "position_m": [-0.22, -0.373, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
       "yaw_deg": 90
     },
     {
-      "id": "tower_dip_right",
-      "kind": "bar",
-      "position_m": [-0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
-      "yaw_deg": -90
+      "id": "tower_skid_left",
+      "kind": "box",
+      "position_m": [0.3, -0.728, 0],
+      "size_m": [0.06, 1.67, 0.05]
+    },
+    {
+      "id": "tower_skid_right",
+      "kind": "box",
+      "position_m": [-0.3, -0.728, 0],
+      "size_m": [0.06, 1.67, 0.05]
     },
     {
       "id": "tower_back_pad",
       "kind": "box",
-      "position_m": [0, 0.35, 1.27],
+      "position_m": [0, -0.673, 1.27],
       "size_m": [0.3, 0.06, 0.5]
     },
     {
       "id": "tower_arm_pad_left",
       "kind": "box",
-      "position_m": [0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [0.25, -0.883, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
       "id": "tower_arm_pad_right",
       "kind": "box",
-      "position_m": [-0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [-0.25, -0.883, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
-      "id": "tower_base",
-      "kind": "box",
-      "position_m": [0, -0.15, 0],
-      "size_m": [0.99, 1.5, 0.05]
+      "id": "tower_grip_left",
+      "kind": "pole",
+      "position_m": [0.225, -1.123, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_grip_right",
+      "kind": "pole",
+      "position_m": [-0.225, -1.123, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.285, -1.333, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.285, -1.333, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": -90
     },
     {
       "id": "tower_pushup_left",
       "kind": "bar",
-      "position_m": [0.27, -0.86, 0.17],
+      "position_m": [0.3, -0.013, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": 90
     },
     {
       "id": "tower_pushup_right",
       "kind": "bar",
-      "position_m": [-0.27, -0.86, 0.17],
+      "position_m": [-0.3, -0.013, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": -90
     }
   ],
   "surface_pins": [
@@ -86,7 +118,7 @@
   "focus": ["upper_pull", "shoulder", "core"],
   "difficulty": "intermediate",
   "tags": ["prototype", "chin-up", "underhand", "supinated-grip", "bar", "hanging", "biceps", "lats"],
-  "recommended_views": ["three_quarter", "side_right", "front", "back"],
+  "recommended_views": ["side_right", "back", "three_quarter"],
   "muscles": {
     "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
     "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
@@ -95,7 +127,7 @@
     "status": "draft",
     "goal": "Build the strength to lift your body with your arms and back, with your palms facing you.",
     "why": "Turning your palms toward you lets the front of your upper arms help more, so most people find this the easier way to start pulling their own weight. Your elbows travel in front of you instead of out to the sides.",
-    "setup": "Take the bar with your palms facing you and your hands about shoulder-width apart. Hang with long arms and your legs slightly in front of you.",
+    "setup": "Face the frame and take the wide bar with your palms facing you and your hands about shoulder-width apart. Hang with long arms and your legs slightly in front of you.",
     "watch_for": ["Your shoulders drop away from your ears before your elbows bend.", "Your elbows stay in front of your ribs.", "Your chin clears the bar without your neck reaching for it."],
     "off_goal": "If your elbows swing out wide, the pull starts to look like an overhand pull-up. That is a different exercise, and the palms-in grip is not built for it.",
     "mistakes": [
@@ -142,7 +174,7 @@
         "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
         "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
       },
-      "best_view": "three_quarter"
+      "best_view": "side_right"
     },
     {
       "t": 0.6,

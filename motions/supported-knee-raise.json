@@ -1,7 +1,7 @@
 {
   "id": "supported-knee-raise",
   "name": "Supported Knee Raise",
-  "description": "Train the abdominals to curl the pelvis while the forearms and back stay supported. Lift both knees above the hips, then lower the legs without swinging.",
+  "description": "Train the abdominals to curl the pelvis while the forearms and back stay supported and the hands hold two upright grips. Lift both knees above the hips, then lower the legs without swinging.",
   "fps": 30,
   "duration_s": 4.8,
   "loop": true,
@@ -10,22 +10,34 @@
     {
       "id": "pullup_bar",
       "kind": "bar",
-      "position_m": [0, -0.063, 2.255],
-      "size_m": [1.1, 0.028, 0.028]
+      "position_m": [0, 0.96, 2.255],
+      "size_m": [1.1, 0.026, 0.026]
     },
     {
-      "id": "tower_dip_left",
+      "id": "tower_neutral_left",
       "kind": "bar",
-      "position_m": [0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
+      "position_m": [0.22, 0.65, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_neutral_right",
+      "kind": "bar",
+      "position_m": [-0.22, 0.65, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
       "yaw_deg": 90
     },
     {
-      "id": "tower_dip_right",
-      "kind": "bar",
-      "position_m": [-0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
-      "yaw_deg": -90
+      "id": "tower_skid_left",
+      "kind": "box",
+      "position_m": [0.3, 0.295, 0],
+      "size_m": [0.06, 1.67, 0.05]
+    },
+    {
+      "id": "tower_skid_right",
+      "kind": "box",
+      "position_m": [-0.3, 0.295, 0],
+      "size_m": [0.06, 1.67, 0.05]
     },
     {
       "id": "tower_back_pad",
@@ -36,48 +48,68 @@
     {
       "id": "tower_arm_pad_left",
       "kind": "box",
-      "position_m": [0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [0.25, 0.14, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
       "id": "tower_arm_pad_right",
       "kind": "box",
-      "position_m": [-0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [-0.25, 0.14, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
-      "id": "tower_base",
-      "kind": "box",
-      "position_m": [0, -0.15, 0],
-      "size_m": [0.99, 1.5, 0.05]
+      "id": "tower_grip_left",
+      "kind": "pole",
+      "position_m": [0.225, -0.1, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_grip_right",
+      "kind": "pole",
+      "position_m": [-0.225, -0.1, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.285, -0.31, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.285, -0.31, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": -90
     },
     {
       "id": "tower_pushup_left",
       "kind": "bar",
-      "position_m": [0.27, -0.86, 0.17],
+      "position_m": [0.3, 1.01, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": 90
     },
     {
       "id": "tower_pushup_right",
       "kind": "bar",
-      "position_m": [-0.27, -0.86, 0.17],
+      "position_m": [-0.3, 1.01, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": -90
     }
   ],
   "surface_pins": [
     {
       "effector": "hand_L",
-      "surface": "tower_arm_pad_left",
-      "contact": "palm",
-      "offset_m": [-0.02, -0.0541, 0]
+      "surface": "tower_grip_left",
+      "contact": "grip",
+      "offset_m": [0.008, 0.032, 0.0977]
     },
     {
       "effector": "hand_R",
-      "surface": "tower_arm_pad_right",
-      "contact": "palm",
-      "offset_m": [0.02, -0.0541, 0]
+      "surface": "tower_grip_right",
+      "contact": "grip",
+      "offset_m": [-0.008, 0.032, 0.0977]
     }
   ],
   "category": "strength",
@@ -94,7 +126,7 @@
     "status": "draft",
     "goal": "Learn to curl your pelvis toward your ribs with your abdominals.",
     "why": "Lifting the knees is the easy part. The curl at the top is what your abdominals add, and the pads hold the rest of you still so you can feel it.",
-    "setup": "Rest your forearms on the pads with your elbows under your shoulders and your back against the rest. Press down until your shoulders are away from your ears and let both legs hang.",
+    "setup": "Rest your forearms on the pads with your elbows under your shoulders and your back against the rest, and hold the upright grips. Press down until your shoulders are away from your ears and let both legs hang.",
     "watch_for": ["Your back stays on the rest.", "Your knees finish above your hips.", "Your tailbone tips forward at the top."],
     "off_goal": "If your knees rise and your pelvis stays still, you are mostly training the front of your hips.",
     "mistakes": [
@@ -120,12 +152,21 @@
         "knee_flexion_L": 6, "knee_flexion_R": 6,
         "ankle_dorsiflexion_L": -12, "ankle_dorsiflexion_R": -12,
         "hip_abduction_L": -2, "hip_abduction_R": -2,
-        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
-        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
-        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
-        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "shoulder_flexion_L": 1.09, "shoulder_flexion_R": 1.09,
+        "shoulder_abduction_L": 5, "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 88, "elbow_flexion_R": 88,
+        "forearm_pronation_L": 0, "forearm_pronation_R": 0,
         "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
-        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2,
+        "hand_grip_L": 56, "hand_grip_R": 56,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -147,12 +188,21 @@
         "knee_flexion_L": 6, "knee_flexion_R": 6,
         "ankle_dorsiflexion_L": -12, "ankle_dorsiflexion_R": -12,
         "hip_abduction_L": -2, "hip_abduction_R": -2,
-        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
-        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
-        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
-        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "shoulder_flexion_L": 1.09, "shoulder_flexion_R": 1.09,
+        "shoulder_abduction_L": 5, "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 88, "elbow_flexion_R": 88,
+        "forearm_pronation_L": 0, "forearm_pronation_R": 0,
         "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
-        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2,
+        "hand_grip_L": 56, "hand_grip_R": 56,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -173,12 +223,21 @@
         "knee_flexion_L": 106, "knee_flexion_R": 106,
         "ankle_dorsiflexion_L": -12, "ankle_dorsiflexion_R": -12,
         "hip_abduction_L": -2, "hip_abduction_R": -2,
-        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
-        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
-        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
-        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "shoulder_flexion_L": 1.09, "shoulder_flexion_R": 1.09,
+        "shoulder_abduction_L": 5, "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 88, "elbow_flexion_R": 88,
+        "forearm_pronation_L": 0, "forearm_pronation_R": 0,
         "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
-        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2,
+        "hand_grip_L": 56, "hand_grip_R": 56,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -199,12 +258,21 @@
         "knee_flexion_L": 106, "knee_flexion_R": 106,
         "ankle_dorsiflexion_L": -12, "ankle_dorsiflexion_R": -12,
         "hip_abduction_L": -2, "hip_abduction_R": -2,
-        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
-        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
-        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
-        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "shoulder_flexion_L": 1.09, "shoulder_flexion_R": 1.09,
+        "shoulder_abduction_L": 5, "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 88, "elbow_flexion_R": 88,
+        "forearm_pronation_L": 0, "forearm_pronation_R": 0,
         "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
-        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2,
+        "hand_grip_L": 56, "hand_grip_R": 56,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -225,12 +293,21 @@
         "knee_flexion_L": 6, "knee_flexion_R": 6,
         "ankle_dorsiflexion_L": -12, "ankle_dorsiflexion_R": -12,
         "hip_abduction_L": -2, "hip_abduction_R": -2,
-        "shoulder_flexion_L": 2, "shoulder_flexion_R": 2,
-        "shoulder_abduction_L": 14, "shoulder_abduction_R": 14,
-        "elbow_flexion_L": 86.4, "elbow_flexion_R": 86.4,
-        "forearm_pronation_L": 84, "forearm_pronation_R": 84,
+        "shoulder_flexion_L": 1.09, "shoulder_flexion_R": 1.09,
+        "shoulder_abduction_L": 5, "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 88, "elbow_flexion_R": 88,
+        "forearm_pronation_L": 0, "forearm_pronation_R": 0,
         "clavicle_elevation_L": -6, "clavicle_elevation_R": -6,
-        "scapula_protraction_L": 2, "scapula_protraction_R": 2
+        "scapula_protraction_L": 2, "scapula_protraction_R": 2,
+        "hand_grip_L": 56, "hand_grip_R": 56,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
         "primary": ["abdominals"],

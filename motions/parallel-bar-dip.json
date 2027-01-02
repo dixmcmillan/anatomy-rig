@@ -10,60 +10,92 @@
     {
       "id": "pullup_bar",
       "kind": "bar",
-      "position_m": [0, -0.063, 2.255],
-      "size_m": [1.1, 0.028, 0.028]
+      "position_m": [0, 0.91, 2.255],
+      "size_m": [1.1, 0.026, 0.026]
     },
     {
-      "id": "tower_dip_left",
+      "id": "tower_neutral_left",
       "kind": "bar",
-      "position_m": [0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
+      "position_m": [0.22, 0.6, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_neutral_right",
+      "kind": "bar",
+      "position_m": [-0.22, 0.6, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
       "yaw_deg": 90
     },
     {
-      "id": "tower_dip_right",
-      "kind": "bar",
-      "position_m": [-0.29, -0.36, 1],
-      "size_m": [0.4, 0.03, 0.03],
-      "yaw_deg": -90
+      "id": "tower_skid_left",
+      "kind": "box",
+      "position_m": [0.3, 0.245, 0],
+      "size_m": [0.06, 1.67, 0.05]
+    },
+    {
+      "id": "tower_skid_right",
+      "kind": "box",
+      "position_m": [-0.3, 0.245, 0],
+      "size_m": [0.06, 1.67, 0.05]
     },
     {
       "id": "tower_back_pad",
       "kind": "box",
-      "position_m": [0, 0.35, 1.27],
+      "position_m": [0, 0.3, 1.27],
       "size_m": [0.3, 0.06, 0.5]
     },
     {
       "id": "tower_arm_pad_left",
       "kind": "box",
-      "position_m": [0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [0.25, 0.09, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
       "id": "tower_arm_pad_right",
       "kind": "box",
-      "position_m": [-0.27, 0.025, 1.26],
-      "size_m": [0.12, 0.49, 0.04]
+      "position_m": [-0.25, 0.09, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
     },
     {
-      "id": "tower_base",
-      "kind": "box",
-      "position_m": [0, -0.15, 0],
-      "size_m": [0.99, 1.5, 0.05]
+      "id": "tower_grip_left",
+      "kind": "pole",
+      "position_m": [0.225, -0.15, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_grip_right",
+      "kind": "pole",
+      "position_m": [-0.225, -0.15, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.285, -0.36, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.285, -0.36, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": -90
     },
     {
       "id": "tower_pushup_left",
       "kind": "bar",
-      "position_m": [0.27, -0.86, 0.17],
+      "position_m": [0.3, 0.96, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": 90
     },
     {
       "id": "tower_pushup_right",
       "kind": "bar",
-      "position_m": [-0.27, -0.86, 0.17],
+      "position_m": [-0.3, 0.96, 0.17],
       "size_m": [0.16, 0.03, 0.03],
-      "yaw_deg": 180
+      "yaw_deg": -90
     }
   ],
   "surface_pins": [
@@ -94,7 +126,7 @@
     "status": "draft",
     "goal": "Build pressing strength in your chest, shoulders and the back of your arms.",
     "why": "Your arms carry your whole body here, so a small bend already asks a lot. Lowering under control is what builds the strength, so the way down matters as much as the press.",
-    "setup": "Stand between the handles and take one in each hand. Press up until your arms are straight, then bend your knees so your feet hang behind you.",
+    "setup": "Stand between the handles with your back to the frame and take one in each hand. Press up until your arms are straight, then bend your knees so your feet hang behind you.",
     "watch_for": ["Your forearms stay upright over the handles.", "Your shoulders stay away from your ears.", "Your chest tips forward a little as you lower."],
     "off_goal": "Staying very upright with your elbows close shifts more of the work to the back of your arms. That is a sound dip with a different emphasis.",
     "mistakes": [

@@ -1,0 +1,467 @@
+{
+  "id": "neutral-grip-pull-up",
+  "name": "Neutral-Grip Pull-Up",
+  "description": "Build pulling strength with the forearms in their middle position. Hang from two parallel handles with the palms facing each other, pull the elbows down beside the ribs until the chin reaches the handles, then lower slowly to long arms.",
+  "fps": 30,
+  "duration_s": 4.6,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "pullup_bar",
+      "kind": "bar",
+      "position_m": [0, 0.247, 2.255],
+      "size_m": [1.1, 0.026, 0.026]
+    },
+    {
+      "id": "tower_neutral_left",
+      "kind": "bar",
+      "position_m": [0.22, -0.063, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_neutral_right",
+      "kind": "bar",
+      "position_m": [-0.22, -0.063, 2.255],
+      "size_m": [0.24, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_skid_left",
+      "kind": "box",
+      "position_m": [0.3, -0.418, 0],
+      "size_m": [0.06, 1.67, 0.05]
+    },
+    {
+      "id": "tower_skid_right",
+      "kind": "box",
+      "position_m": [-0.3, -0.418, 0],
+      "size_m": [0.06, 1.67, 0.05]
+    },
+    {
+      "id": "tower_back_pad",
+      "kind": "box",
+      "position_m": [0, -0.363, 1.27],
+      "size_m": [0.3, 0.06, 0.5]
+    },
+    {
+      "id": "tower_arm_pad_left",
+      "kind": "box",
+      "position_m": [0.25, -0.573, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
+    },
+    {
+      "id": "tower_arm_pad_right",
+      "kind": "box",
+      "position_m": [-0.25, -0.573, 1.25],
+      "size_m": [0.11, 0.3, 0.05]
+    },
+    {
+      "id": "tower_grip_left",
+      "kind": "pole",
+      "position_m": [0.225, -0.813, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_grip_right",
+      "kind": "pole",
+      "position_m": [-0.225, -0.813, 1.23],
+      "size_m": [0.03, 0.03, 0.21]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.285, -1.023, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.285, -1.023, 1.2],
+      "size_m": [0.3, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_pushup_left",
+      "kind": "bar",
+      "position_m": [0.3, 0.297, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_pushup_right",
+      "kind": "bar",
+      "position_m": [-0.3, 0.297, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": -90
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "tower_neutral_left",
+      "contact": "grip",
+      "offset_m": [0, 0.0115, -0.0315]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "tower_neutral_right",
+      "contact": "grip",
+      "offset_m": [0, 0.0115, -0.0315]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "pullup_bar"],
+  "focus": ["upper_pull", "shoulder", "core"],
+  "difficulty": "intermediate",
+  "tags": ["prototype", "pull-up", "neutral-grip", "hammer-grip", "parallel-grip", "hanging", "biceps", "lats"],
+  "recommended_views": ["side_right", "back", "three_quarter"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+    "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+  },
+  "teaching": {
+    "status": "draft",
+    "goal": "Build the strength to lift your body with your arms and back, with your palms facing each other.",
+    "why": "Palms facing each other is the middle position for your forearms, and many people find it the kindest grip for wrists, elbows and shoulders. Your elbows travel down beside your ribs, so your back and the front of your upper arms share the work.",
+    "setup": "Face the frame and take the two short handles with your palms facing each other. Hang with long arms and your legs slightly in front of you.",
+    "watch_for": ["Your shoulders drop away from your ears before your elbows bend.", "Your elbows come down close to your ribs.", "Your head rises between the handles without your neck reaching up."],
+    "off_goal": "If your elbows swing out wide, the pull starts to look like an overhand pull-up. That is a different exercise, and it belongs on the wide bar.",
+    "mistakes": [
+      {
+        "mistake": "You drop quickly from the top.",
+        "fix": "Count three on the way down until your arms are long again."
+      }
+    ],
+    "support": "Keep your toes on a box and let your legs take some of your weight."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw down",
+      "cue": "Lift yourself with your arms and back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "neck_flexion": -4,
+        "hip_flexion_L": 8, "hip_flexion_R": 8,
+        "knee_flexion_L": 14, "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 26, "clavicle_elevation_R": 26,
+        "clavicle_posterior_rotation_L": 12, "clavicle_posterior_rotation_R": 12,
+        "scapula_upward_rotation_L": 36, "scapula_upward_rotation_R": 36,
+        "scapula_protraction_L": 3, "scapula_protraction_R": 3,
+        "scapula_posterior_tilt_L": 12, "scapula_posterior_tilt_R": 12,
+        "shoulder_flexion_L": 166, "shoulder_flexion_R": 166,
+        "shoulder_abduction_L": 6, "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 17, "elbow_flexion_R": 17,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      },
+      "best_view": "side_right"
+    },
+    {
+      "t": 0.6,
+      "label": "Pull",
+      "cue": "Lift yourself with your arms and back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "neck_flexion": -5,
+        "hip_flexion_L": 10, "hip_flexion_R": 10,
+        "knee_flexion_L": 16, "knee_flexion_R": 16,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 10, "clavicle_elevation_R": 10,
+        "clavicle_posterior_rotation_L": 10, "clavicle_posterior_rotation_R": 10,
+        "scapula_upward_rotation_L": 26, "scapula_upward_rotation_R": 26,
+        "scapula_protraction_L": -5, "scapula_protraction_R": -5,
+        "scapula_posterior_tilt_L": 10, "scapula_posterior_tilt_R": 10,
+        "shoulder_flexion_L": 160, "shoulder_flexion_R": 160,
+        "shoulder_abduction_L": 6, "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 19, "elbow_flexion_R": 19,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Pull",
+      "cue": "Lift yourself with your arms and back.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -5,
+        "neck_flexion": -6,
+        "hip_flexion_L": 12, "hip_flexion_R": 12,
+        "knee_flexion_L": 18, "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 7, "clavicle_elevation_R": 7,
+        "clavicle_posterior_rotation_L": 8, "clavicle_posterior_rotation_R": 8,
+        "scapula_upward_rotation_L": 20, "scapula_upward_rotation_R": 20,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 11, "scapula_posterior_tilt_R": 11,
+        "shoulder_flexion_L": 125.4, "shoulder_flexion_R": 125.4,
+        "shoulder_abduction_L": 7, "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 72.8, "elbow_flexion_R": 72.8,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.45,
+      "label": "Pull",
+      "cue": "Lift yourself with your arms and back.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -6,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": -6,
+        "neck_flexion": -6,
+        "hip_flexion_L": 15, "hip_flexion_R": 15,
+        "knee_flexion_L": 21, "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": -23, "ankle_dorsiflexion_R": -23,
+        "clavicle_elevation_L": 0, "clavicle_elevation_R": 0,
+        "clavicle_posterior_rotation_L": 3, "clavicle_posterior_rotation_R": 3,
+        "scapula_upward_rotation_L": 9, "scapula_upward_rotation_R": 9,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 13, "scapula_posterior_tilt_R": 13,
+        "shoulder_flexion_L": 87.1, "shoulder_flexion_R": 87.1,
+        "shoulder_abduction_L": 8, "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 119.8, "elbow_flexion_R": 119.8,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Hold",
+      "cue": "Chin to handles.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -7,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": -7,
+        "neck_flexion": -6,
+        "hip_flexion_L": 18, "hip_flexion_R": 18,
+        "knee_flexion_L": 24, "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -25, "ankle_dorsiflexion_R": -25,
+        "clavicle_elevation_L": -4, "clavicle_elevation_R": -4,
+        "clavicle_posterior_rotation_L": 0, "clavicle_posterior_rotation_R": 0,
+        "scapula_upward_rotation_L": 4, "scapula_upward_rotation_R": 4,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 14, "scapula_posterior_tilt_R": 14,
+        "shoulder_flexion_L": 34.5, "shoulder_flexion_R": 34.5,
+        "shoulder_abduction_L": 9, "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 144.6, "elbow_flexion_R": 144.6,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.65,
+      "label": "Lower",
+      "cue": "Lower slowly to long arms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -7,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": -7,
+        "neck_flexion": -6,
+        "hip_flexion_L": 18, "hip_flexion_R": 18,
+        "knee_flexion_L": 24, "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -25, "ankle_dorsiflexion_R": -25,
+        "clavicle_elevation_L": -4, "clavicle_elevation_R": -4,
+        "clavicle_posterior_rotation_L": 0, "clavicle_posterior_rotation_R": 0,
+        "scapula_upward_rotation_L": 4, "scapula_upward_rotation_R": 4,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 14, "scapula_posterior_tilt_R": 14,
+        "shoulder_flexion_L": 34.5, "shoulder_flexion_R": 34.5,
+        "shoulder_abduction_L": 9, "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 144.6, "elbow_flexion_R": 144.6,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Lower",
+      "cue": "Lower slowly to long arms.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -6,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": -6,
+        "neck_flexion": -6,
+        "hip_flexion_L": 15, "hip_flexion_R": 15,
+        "knee_flexion_L": 21, "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": -23, "ankle_dorsiflexion_R": -23,
+        "clavicle_elevation_L": 0, "clavicle_elevation_R": 0,
+        "clavicle_posterior_rotation_L": 3, "clavicle_posterior_rotation_R": 3,
+        "scapula_upward_rotation_L": 9, "scapula_upward_rotation_R": 9,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 13, "scapula_posterior_tilt_R": 13,
+        "shoulder_flexion_L": 87.1, "shoulder_flexion_R": 87.1,
+        "shoulder_abduction_L": 8, "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 119.8, "elbow_flexion_R": 119.8,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.95,
+      "label": "Lower",
+      "cue": "Lower slowly to long arms.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -5,
+        "neck_flexion": -6,
+        "hip_flexion_L": 12, "hip_flexion_R": 12,
+        "knee_flexion_L": 18, "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 7, "clavicle_elevation_R": 7,
+        "clavicle_posterior_rotation_L": 8, "clavicle_posterior_rotation_R": 8,
+        "scapula_upward_rotation_L": 20, "scapula_upward_rotation_R": 20,
+        "scapula_protraction_L": -6, "scapula_protraction_R": -6,
+        "scapula_posterior_tilt_L": 11, "scapula_posterior_tilt_R": 11,
+        "shoulder_flexion_L": 125.4, "shoulder_flexion_R": 125.4,
+        "shoulder_abduction_L": 7, "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 72.8, "elbow_flexion_R": 72.8,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Draw down",
+      "cue": "Lift yourself with your arms and back.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "neck_flexion": -4,
+        "hip_flexion_L": 8, "hip_flexion_R": 8,
+        "knee_flexion_L": 14, "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -20, "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 26, "clavicle_elevation_R": 26,
+        "clavicle_posterior_rotation_L": 12, "clavicle_posterior_rotation_R": 12,
+        "scapula_upward_rotation_L": 36, "scapula_upward_rotation_R": 36,
+        "scapula_protraction_L": 3, "scapula_protraction_R": 3,
+        "scapula_posterior_tilt_L": 12, "scapula_posterior_tilt_R": 12,
+        "shoulder_flexion_L": 166, "shoulder_flexion_R": 166,
+        "shoulder_abduction_L": 6, "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 17, "elbow_flexion_R": 17,
+        "hand_grip_L": 60, "hand_grip_R": 60,
+        "thumb_cmc_flexion_L": 26, "thumb_cmc_flexion_R": 26,
+        "thumb_cmc_abduction_L": 30, "thumb_cmc_abduction_R": 30,
+        "thumb_cmc_opposition_L": 45, "thumb_cmc_opposition_R": 45,
+        "thumb_mcp_flexion_L": 45, "thumb_mcp_flexion_R": 45,
+        "thumb_ip_flexion_L": 47, "thumb_ip_flexion_R": 47,
+        "pinky_mcp_flexion_L": 30, "pinky_mcp_flexion_R": 30,
+        "ring_mcp_flexion_L": 51, "ring_mcp_flexion_R": 51,
+        "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    }
+  ]
+}
