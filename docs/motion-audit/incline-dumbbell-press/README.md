@@ -1,12 +1,14 @@
-# Incline dumbbell press at 30°, awaiting review
+# Incline dumbbell press at 30°
 
-**`incline-dumbbell-bench-press` is a hidden prototype.** The library had no dumbbell press on an incline. The `prototype` tag keeps this one out of the library and search until a coach has looked at the pose. Open it with `?motion=incline-dumbbell-bench-press`.
+**`incline-dumbbell-bench-press` is in the library.** The library had no dumbbell press on an incline. This one stayed out of the library and search behind the `prototype` tag until a coach approved the pose. The tag is now removed, and the clip is linked to the flat dumbbell press, the incline barbell press and the seated shoulder press. Its teaching text is still a draft.
 
 ![Start, halfway, bottom and top from the side, front, three-quarter and close views](poses.jpg)
 
 It is the [flat dumbbell press](../../../motions/dumbbell-bench-press.json) with the trunk raised by 30° and the hips and shoulders bent 30° further. The thighs and arms keep their direction in the room, so the feet stay flat and the forearms stay vertical. The bench is the same `seat` and `backrest` pair as the incline barbell press, set to 30°. The viewer draws the pair as a [hinged bench](../../research/apparatus-next.md#the-hinged-look-built). The hands use the fitted dumbbell grip.
 
-## What to look at before the tag comes off
+## What the pose review was asked
+
+The pose was approved as built, so none of these changed.
 
 1. **Depth.** At the bottom the elbows are 98 mm below the shoulders, bent 113°, and the nearest weight is 96 mm from the chest. Is that deep enough?
 2. **Elbow angle.** From above, the upper arms point about 49° out from the trunk at the bottom. Should they be closer to the ribs?

@@ -325,6 +325,10 @@ pair("barbell-back-squat", "barbell-front-squat", "Compare the bar position, elb
 pair("offset-dumbbell-front-squat", "barbell-front-squat", "Compare a one-sided load with a bar across both shoulders.");
 pair("barbell-bench-press", "dumbbell-bench-press", "Compare the fixed grip width of the bar with two independent dumbbells.");
 pair("barbell-bench-press", "incline-barbell-bench-press", "Compare the bar path and upper back support on flat and inclined pads.");
+pair("dumbbell-bench-press", "incline-dumbbell-bench-press", "Compare pressing two dumbbells on a flat bench and on a 30° incline.");
+pair("incline-barbell-bench-press", "incline-dumbbell-bench-press", "Compare the fixed grip width of the bar with two independent dumbbells on an incline.");
+pair("incline-dumbbell-bench-press", "seated-dumbbell-shoulder-press", "Compare pressing from a 30° incline with pressing overhead against an upright back.");
+pair("half-kneeling-anti-rotation-row", "half-kneeling-anti-rotation-cable-row", "Compare a band that pulls harder as it stretches with a cable that pulls evenly.");
 pair("barbell-bench-press", "single-arm-floor-press", "Compare the elbow path on the bench with the shorter range of a floor press.");
 pair("kickstand-kettlebell-deadlift", "two-handed-floor-to-waist-kettlebell-lift", "Compare a staggered one-hand lift with a two-hand lift from an even stance.");
 pair("dumbbell-arm-bar-roll", "kettlebell-get-up-to-elbow", "Compare rolling under a dumbbell with rising to the elbow under a kettlebell.");
@@ -452,7 +456,7 @@ pair("forward-step-up", "forward-step-down", "Practice ascending and descending 
 pair("side-supported-hip-extension-adduction", "side-supported-hip-flexion", "Compare the free leg moving behind and in front of the body.");
 pair("quadruped-arm-reach", "quadruped-leg-extension", "Compare arm and leg reaches while on all fours.");
 
-alternatives("Hip rotation in 90/90", "90-90-front-hip-er-lift-off", "90-90-hip-pails-rails", "90-90-rear-hip-ir-lift-off", "90-90-rear-hip-ir-pails-rails", "modified-90-90-liftoff-rollover", "seated-shin-grab-stretch", "shin-box-switch");
+alternatives("Hip rotation in 90/90", "90-90-front-hip-er-lift-off", "90-90-hip-pails-rails", "90-90-rear-hip-ir-lift-off", "90-90-rear-hip-ir-pails-rails", "shin-box-switch");
 alternatives("Active hip rotation", "frog-hip-ir-pails-rails", "long-sitting-hip-rotations", "seated-hip-ir-er", "seated-hip-ir-liftoff", "side-lying-hip-internal-rotation", "side-lying-hip-ir-isometric");
 alternatives("Hip circles", "hip-car", "prone-ball-hip-car", "quadruped-hip-capsular-cars", "quadruped-hip-cars", "side-lying-hip-capsular-car", "supine-hip-capsular-car");
 alternatives("Hip abduction", "banded-seated-hip-abduction-hold", "bear-sit-hip-abduction-pails-rails", "side-lying-bent-knee-abduction", "side-lying-lateral-leg-raise", "standing-block-hip-abduction", "standing-hip-abduction-hold", "wall-hip-abduction-press");
@@ -518,12 +522,12 @@ alternatives("Scapular circles", "head-tilt-shoulder-roll", "quadruped-scapular-
 alternatives("Shoulder blade retraction", "band-pull-apart", "scapular-retraction-pails-rails", "standing-low-scapular-set");
 alternatives("Scapular protraction", "one-arm-kneeling-scapular-push-up", "quadruped-scapular-push-up", "scapular-protraction-pails-rails", "supine-serratus-punch");
 alternatives("Pulling from overhead", "pull-up", "suspension-lat-pull", "suspension-single-arm-lat-pull");
-alternatives("Horizontal row", "bench-supported-kettlebell-row", "dumbbell-bent-over-row", "half-kneeling-anti-rotation-row", "single-arm-dumbbell-row", "split-stance-horizontal-band-row", "split-stance-lateral-band-row", "split-stance-row-to-high-abduction", "trx-suspension-row");
+alternatives("Horizontal row", "bench-supported-kettlebell-row", "dumbbell-bent-over-row", "half-kneeling-anti-rotation-cable-row", "half-kneeling-anti-rotation-row", "single-arm-dumbbell-row", "split-stance-horizontal-band-row", "split-stance-lateral-band-row", "split-stance-row-to-high-abduction", "trx-suspension-row");
 alternatives("Fly variations", "floor-half-angel-fly", "single-arm-floor-fly", "suspension-iron-angels", "suspension-lunge-fly");
-alternatives("Overhead pressing", "half-kneeling-single-arm-dumbbell-press", "overhead-press");
+alternatives("Overhead pressing", "half-kneeling-single-arm-dumbbell-press", "overhead-press", "seated-dumbbell-shoulder-press");
 alternatives("Pullover", "heel-supported-dumbbell-pullover", "single-arm-pullover-hold");
 alternatives("Horizontal pressing", "double-push-up", "dumbbell-bench-press", "floor-press-hover-abduction", "floor-press-hover", "push-up", "single-arm-floor-press", "suspension-overhead-push-up", "wide-to-supinated-floor-press");
-alternatives("Anti-rotation", "half-kneeling-anti-rotation-row", "half-kneeling-band-press-hold", "standing-single-arm-anti-rotation-press");
+alternatives("Anti-rotation", "half-kneeling-anti-rotation-cable-row", "half-kneeling-anti-rotation-row", "half-kneeling-band-press-hold", "standing-single-arm-anti-rotation-press");
 alternatives("Plank stability", "balance-platform-plank-tilt", "balance-platform-push-up-hold", "kneeling-forearm-plank", "slider-mountain-climbers");
 alternatives("Quadruped stability", "bird-dog", "crawl-in-place", "loaded-bird-dog", "quadruped-arm-reach", "quadruped-hip-sweep", "quadruped-knee-to-elbow", "quadruped-leg-extension");
 alternatives("Elbow flexion", "band-resisted-elbow-flexion", "dumbbell-hammer-curl", "eccentric-dumbbell-curl", "hammer-curl-midpoint-hold", "seated-elbow-bend-and-straighten");

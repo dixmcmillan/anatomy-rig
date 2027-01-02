@@ -4,6 +4,8 @@
 
 Nothing is chosen here. Each clip has a strip of the shipped playback, a list of what reads as unnatural, a description of a clean repetition, and rendered options to pick from. The shipped clips are unchanged.
 
+**Both clips are shelved until the position itself is worked through.** No option below was applied. Each clip now carries the `prototype` tag, which keeps it out of the library, search and Related links while its file and its link (`?motion=modified-90-90-liftoff-rollover`, `?motion=seated-shin-grab-stretch`) keep working. The options stay here as input for the [in-depth pass on the seated 90/90 position](https://github.com/dixmcmillan/anatomy-rig/issues/448), which covers the position, which exercises belong to it, and modifications.
+
 | Clip | Options | Suggested pick |
 | --- | --- | --- |
 | [`modified-90-90-liftoff-rollover`](#modified-90-90-liftoff-rollover) | **A** tall seat, turn on the front heel. **B** trunk hinged toward the front hip. **C** tall seat, facing one way | A |
@@ -141,7 +143,7 @@ The five candidate motions are in [`candidates/`](candidates/), inside this fold
   python3 scripts/validate.py --stdin <id> < docs/motion-audit/seated-90-90-review/candidates/<id>.json
   ```
 
-- **To apply a pick,** copy its keyframes, duration, description and tags over the shipped clip in `motions/`, keep the shipped `id` and `name`, drop the `prototype` tag, and run `make validate` and `make build`.
+- **To apply a pick,** copy its keyframes, duration, description and tags over the shipped clip in `motions/`, keep the shipped `id` and `name`, drop the `prototype` tag, and run `make validate` and `make build`. To list the clip again, also add it back to the [catalog](../../../viewer/src/catalog.ts) and [relationships](../../../viewer/src/relationships.ts).
 
 ## Limits
 

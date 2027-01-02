@@ -10,7 +10,7 @@
   "equipment": ["bodyweight", "floor"],
   "focus": ["hip", "core"],
   "difficulty": "intermediate",
-  "tags": ["90-90", "lift-off", "roll-over", "hip-ir", "hip-er"],
+  "tags": ["prototype", "90-90", "lift-off", "roll-over", "hip-ir", "hip-er"],
   "recommended_views": ["front", "three_quarter", "side_right"],
   "muscles": {
     "primary": ["gluteus_medius_L", "gluteus_medius_R", "gluteus_maximus_L", "gluteus_maximus_R"],
