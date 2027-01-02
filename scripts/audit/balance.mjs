@@ -20,8 +20,8 @@ export function exemption({ prop, accessories = [], apparatus = [] }) {
   if (prop === "landmine") return "holds a bar that is anchored to the floor";
   if (accessories.some(a => a.kind === "sled")) return "leans into a sled harness";
   if (accessories.some(a => a.attach === "behind_shins")) return "a strap behind the shins holds the sit back";
-  // A rack's safeties are low bars too, and hold nobody.
-  if (apparatus.some(a => a.kind === "bar" && !a.id?.startsWith("rack_") && (a.position_m?.[2] ?? 0) < restraintBelow))
+  // A rack's safeties and a tower's push-up handles are low bars too, and hold nobody.
+  if (apparatus.some(a => a.kind === "bar" && !/^(rack|tower)_/.test(a.id) && (a.position_m?.[2] ?? 0) < restraintBelow))
     return "a bar or pad holds the legs down";
 }
 

@@ -1204,6 +1204,11 @@ APPARATUS_DEFAULTS: dict[str, dict] = {
 }
 
 
+# A hand that presses down on a bar tips this far over it, which stacks the wrist above the bar.
+SUPPORT_GRIP_COS = math.cos(math.radians(65.0))
+SUPPORT_GRIP_SIN = math.sin(math.radians(65.0))
+
+
 def _resolve_apparatus_map(motion: dict) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for item in motion.get("apparatus") or []:
@@ -2098,6 +2103,33 @@ def capture_pin_keyframes(
                     palm_nrm = (app["u"] * sx).normalized()
                     palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
                     wrist = grip_pt + palm_nrm * (pole_r + 0.014) - hand_fwd * palm_dist
+                    hands[side] = {
+                        "surface": sf_hand["surface"],
+                        "contact": sf_hand["contact"],
+                        "kind": app["kind"],
+                        "glide": False,
+                        "wrist": wrist,
+                        "grip_pt": grip_pt,
+                        "fwd": hand_fwd,
+                        "normal": palm_nrm,
+                        "flatten_thumb": False,
+                        "pole_mode": "fk",
+                        "weight": sf_hand["weight"],
+                        "offset_key": sf_hand["offset_key"],
+                    }
+                elif app["kind"] == "bar" and sf_hand["contact"] == "palm":
+                    # Support on top of a bar, as on dip or push-up handles. The hand presses
+                    # down and the fingers wrap over the bar's local -Y side, so yaw turns the grip.
+                    over = -app["v"]
+                    bar_up = app["n"]
+                    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+                    mid_pb = arm_obj.pose.bones[f"middle_01_{side}"]
+                    p_palm_fk = hand_pb.head * 0.6 + mid_pb.head * 0.4
+                    grip_pt = _apparatus_surface_point(app, p_palm_fk, sf_hand["has_offset"], sf_hand["offset_m"])
+                    hand_fwd = (over * SUPPORT_GRIP_COS - bar_up * SUPPORT_GRIP_SIN).normalized()
+                    palm_nrm = (bar_up * SUPPORT_GRIP_COS + over * SUPPORT_GRIP_SIN).normalized()
+                    palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
+                    wrist = grip_pt + palm_nrm * (app["radius"] + 0.014) - hand_fwd * palm_dist
                     hands[side] = {
                         "surface": sf_hand["surface"],
                         "contact": sf_hand["contact"],

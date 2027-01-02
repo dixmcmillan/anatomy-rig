@@ -337,6 +337,9 @@ interface RestFootAnchors {
 
 // Rigid rotation mapping glTF Y-up (+X left, +Y up, +Z ant) -> Blender Z-up (+X left, -Y ant, +Z up)
 const C_YUP_TO_ZUP = new THREE.Matrix3().set(1, 0, 0, 0, 0, -1, 0, 1, 0);
+// A hand that presses down on a bar tips this far over it, which stacks the wrist above the bar.
+const SUPPORT_GRIP_COS = Math.cos(THREE.MathUtils.degToRad(65));
+const SUPPORT_GRIP_SIN = Math.sin(THREE.MathUtils.degToRad(65));
 const IDENTITY_MAT3 = new THREE.Matrix3().identity();
 const IDENTITY_MAT4 = new THREE.Matrix4().identity();
 const TMP_MAT4 = new THREE.Matrix4();
@@ -2378,6 +2381,35 @@ export class RigSolver {
             const wrist = gripPt
               .clone()
               .addScaledVector(palmNrm, poleR + 0.014)
+              .addScaledVector(handFwd, -palmDist);
+            hands[side] = {
+              surface: sfHand.surface,
+              contact: sfHand.contact,
+              kind: app.kind,
+              glide: false,
+              wrist,
+              gripPt,
+              fwd: handFwd,
+              normal: palmNrm,
+              flattenThumb: false,
+              poleMode: "fk",
+              weight: sfHand.weight,
+              offsetKey: sfHand.offsetKey,
+            };
+          } else if (app.kind === "bar" && sfHand.contact === "palm") {
+            // Support on top of a bar, as on dip or push-up handles. The hand presses
+            // down and the fingers wrap over the bar's local -Y side, so yaw turns the grip.
+            const over = app.v.clone().negate();
+            const handInfo = this.boneInfos.get(`hand_${side}`)!;
+            const midInfo = this.boneInfos.get(`middle_01_${side}`)!;
+            const pPalmFk = this.getBoneHeadBl(`hand_${side}`).multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl(`middle_01_${side}`), 0.4);
+            const gripPt = this.apparatusSurfacePoint(app, pPalmFk, sfHand.hasOffset, sfHand.offsetM);
+            const handFwd = over.clone().multiplyScalar(SUPPORT_GRIP_COS).addScaledVector(app.n, -SUPPORT_GRIP_SIN).normalize();
+            const palmNrm = app.n.clone().multiplyScalar(SUPPORT_GRIP_COS).addScaledVector(over, SUPPORT_GRIP_SIN).normalize();
+            const palmDist = 0.4 * midInfo.restHeadBl.distanceTo(handInfo.restHeadBl);
+            const wrist = gripPt
+              .clone()
+              .addScaledVector(palmNrm, app.radius + 0.014)
               .addScaledVector(handFwd, -palmDist);
             hands[side] = {
               surface: sfHand.surface,

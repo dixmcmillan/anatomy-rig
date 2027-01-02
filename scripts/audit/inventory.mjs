@@ -35,7 +35,7 @@ export function inventory(source) {
 // Hints for manual review of phases without a named floor anchor. Keep
 // these separate from the detector: a description cannot prove contact.
 export function supportHint(motion) {
-  if (motion.apparatus?.some(a => a.id === "pullup_bar")) return "suspended by hands";
+  if (motion.equipment?.includes("pullup_bar") && motion.apparatus?.some(a => a.id === "pullup_bar")) return "suspended by hands";
   const text = [motion.id, ...motion.tags].join(" ");
   if (/get-up|sit-to|roll-over|segmental-roll|flow|crab-walk|crawl|ape-step/.test(text)) return "transfer, check changing supports";
   if (/jump|bound|skip|hop|running/.test(text)) return "flight possible";

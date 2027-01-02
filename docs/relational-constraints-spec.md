@@ -79,6 +79,7 @@ export interface SurfacePinSpec {
 
 - Default `contact` by `(effector, apparatus.kind)`:
   - `hand_*` on `bar` → `"grip"`; on `wall` / `bench` / `box` → `"palm"`.
+  - An explicit `"palm"` on a `bar` is a support grip: the hand presses down on top of the bar, as on dip or push-up handles, and the fingers wrap over its local `-Y` side.
   - `elbow_*` → `"elbow"`.
   - `foot_*` on `bench` → `"instep"` if behind pelvis (`y > 0.15`), else `"sole"`; on `box` / `slant_board` → `"sole"`.
   - `heel_*` → `"heel"`; `shin_*` → `"shin"`; `sit_bones` → `"sit"`.
