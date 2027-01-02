@@ -42,9 +42,10 @@ class FloorTransitionTimingTests(unittest.TestCase):
                     self.assertEqual(at[ascent][field], at[descent][field])
 
     def test_crawl_reverses_each_diagonal_at_peak_flexion(self):
-        frames = keys("crawl-in-place")
-        for i, hand, knee in ((0, "right", "left"), (2, "left", "right")):
-            up, down, finish = frames[i:i + 3]
+        # The lift runs on waypoints, so find the start, peak and finish of each diagonal by time.
+        at = {k["t"]: k for k in keys("crawl-in-place")}
+        for start, hand, knee in ((0, "right", "left"), (1.6, "left", "right")):
+            up, down, finish = (at[round(start + dt, 1)] for dt in (0, 0.8, 1.6))
             self.assertEqual(up["label"], f"{hand.title()} hand and {knee} knee")
             self.assertIn("Lift", up["cue"])
             self.assertIn("Lower", down["cue"])
