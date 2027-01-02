@@ -3392,8 +3392,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private getCurrentPhase(t: number): MotionPhase | null {
     if (!this.currentMotion || this.currentMotion.phases.length === 0) return null;
     let active = this.currentMotion.phases[0];
+    // A phase counts from just before its start. A loop wraps only at its
+    // exact end, so until then that end still belongs to the loop.
+    const loopEnd = this.loopRange && t <= this.loopRange.end + 1e-4 ? this.loopRange.end : Infinity;
     for (const p of this.currentMotion.phases) {
-      if (t >= p.t - (this.examiner ? 0 : 1e-4)) active = p;
+      if (t >= p.t - (this.examiner ? 0 : 1e-4) && p.t < loopEnd - 1e-4) active = p;
     }
     return active;
   }

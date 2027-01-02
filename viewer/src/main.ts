@@ -990,8 +990,12 @@ async function init(): Promise<void> {
   function findPhaseIndexAt(t: number): number {
     if (renderedPhases.length === 0) return 0;
     let activeIdx = 0;
+    // Like the caption, the end of a phase loop stays with the looped phase.
+    const loop = viewer.getLoopRange();
+    const loopEnd = loop && t <= loop.end + 1e-4 ? loop.end : Infinity;
     for (let i = 0; i < renderedPhases.length; i++) {
-      if (t >= renderedPhases[i].start - 1e-4) activeIdx = i;
+      const { start } = renderedPhases[i];
+      if (t >= start - 1e-4 && start < loopEnd - 1e-4) activeIdx = i;
     }
     return activeIdx;
   }
